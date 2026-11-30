@@ -7,6 +7,7 @@ NEXT RELEASE
   - Debian/Ubuntu APT
   - Apps with `Scan` are not always robots (by [Ana DuCristea](https://github.com/AnaCoda)).
   - Recognize Claude-User and Perplexity-User retrieval agents (by [Ana DuCristea](https://github.com/AnaCoda)).
+  - Cypress is a Testclient; AWS Kendra, Q Business, Quick and Bedrock crawlers and Lightpanda are robots (by [Ana DuCristea](https://github.com/AnaCoda)).
 
 v8.3.0
 ===
