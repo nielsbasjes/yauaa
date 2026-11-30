@@ -111,7 +111,7 @@
     <yauaa.version>${project.version}</yauaa.version>
 
     <kotlin.version>2.4.21</kotlin.version>
-    <quarkus.platform.version>3.28.4</quarkus.platform.version>
+    <quarkus.platform.version>4.0.1</quarkus.platform.version>
     <quarkus-plugin.version>${quarkus.platform.version}</quarkus-plugin.version>
 
     <scala-library.version>2.13.12</scala-library.version>
@@ -236,6 +236,15 @@
         <version>${log4j2.version}</version>
         <scope>import</scope>
         <type>pom</type>
+      </dependency>
+
+      <!-- Importing it here to make Renovate update the version. -->
+      <dependency>
+        <groupId>io.quarkus</groupId>
+        <artifactId>quarkus-universe-bom</artifactId>
+        <version>${quarkus.platform.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
       </dependency>
 
     </dependencies>
