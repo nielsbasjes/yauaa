@@ -74,6 +74,15 @@ config:
   # https://github.com/cypress-io/cypress
   # https://electronjs.org/apps/cypress
   # https://www.cypress.io/blog/2019/09/26/testing-electron-js-applications-using-cypress-alpha-release/
+  # It is built with Electron but it is a website testing tool, not a desktop app people browse with.
+- matcher:
+    variable:
+    - 'Cypress                           :agent.product.name="Cypress"^'
+    extract:
+    - 'AgentClass                        :     3200 :"Testclient"'
+    - 'AgentName                         :     3200 :"Cypress"'
+    - 'AgentVersion                      :     3200 :@Cypress.version'
+
 - test:
     input:
       user_agent_string: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_2) AppleWebKit/537.36 (KHTML, like Gecko) Cypress/3.8.1 Chrome/78.0.3904.130 Electron/7.1.4 Safari/537.36'
@@ -95,12 +104,40 @@ config:
       LayoutEngineVersionMajor             : '78'
       LayoutEngineNameVersion              : 'Blink 78.0'
       LayoutEngineNameVersionMajor         : 'Blink 78'
-      AgentClass                           : 'Desktop App'
+      AgentClass                           : 'Testclient'
       AgentName                            : 'Cypress'
       AgentVersion                         : '3.8.1'
       AgentVersionMajor                    : '3'
       AgentNameVersion                     : 'Cypress 3.8.1'
       AgentNameVersionMajor                : 'Cypress 3'
+
+- test:
+    input:
+      user_agent_string: 'Mozilla/5.0 (X11; Linux aarch64) AppleWebKit/537.36 (KHTML, like Gecko) Cypress/16.0.0 Chrome/146.0.7680.216 Electron/41.7.0 Safari/537.36'
+    expected:
+      DeviceClass                          : 'Desktop'
+      DeviceName                           : 'Linux Desktop'
+      DeviceBrand                          : 'Unknown'
+      DeviceCpu                            : 'AArch64'
+      DeviceCpuBits                        : '64'
+      OperatingSystemClass                 : 'Desktop'
+      OperatingSystemName                  : 'Linux'
+      OperatingSystemVersion               : '??'
+      OperatingSystemVersionMajor          : '??'
+      OperatingSystemNameVersion           : 'Linux ??'
+      OperatingSystemNameVersionMajor      : 'Linux ??'
+      LayoutEngineClass                    : 'Browser'
+      LayoutEngineName                     : 'Blink'
+      LayoutEngineVersion                  : '146.0'
+      LayoutEngineVersionMajor             : '146'
+      LayoutEngineNameVersion              : 'Blink 146.0'
+      LayoutEngineNameVersionMajor         : 'Blink 146'
+      AgentClass                           : 'Testclient'
+      AgentName                            : 'Cypress'
+      AgentVersion                         : '16.0.0'
+      AgentVersionMajor                    : '16'
+      AgentNameVersion                     : 'Cypress 16.0.0'
+      AgentNameVersionMajor                : 'Cypress 16'
 
 
 - test:
