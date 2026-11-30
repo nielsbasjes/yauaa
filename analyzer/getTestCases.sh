@@ -48,4 +48,4 @@ cat "${DIR}/target/temp-agents-list-1.txt" \
   sed "
     s@^@        \"@;
     s@\$@\",\n@;
-  " | grep . | mvn -q exec:java -pl ":yauaa-devtools-sortlines" -Dexec.mainClass="nl.basjes.utils.SortKt" > "${DIR}/target/temp-agents-list.txt"
+  " | grep . | ( ./mvnw -q exec:java -pl ":yauaa-devtools-sortlines" -Dexec.mainClass="nl.basjes.utils.SortKt" ) > "${DIR}/target/temp-agents-list.txt"
