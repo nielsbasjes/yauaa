@@ -103,6 +103,7 @@ So I classify all of them as hacking oriented tools.                            
 | Server            | Something running in a cloud that is intended to be Server-to-Server (so not a regular robot)          |
 | Email Client      | This is an email application that did the request                                                      |
 | Voice             | A voice driven 'browser' (i.e. ask a question and the page is read aloud). Like Alexa and Google Home. |
+| AI Agent          | An AI assistant that fetches a page because a person asked it to (i.e. ChatGPT-User). Not a crawler.   |
 | Special           | Something special we cannot fully classify                                                             |
 | Testclient        | A website testing tool                                                                                 |
 | Hacker            | A hacker, so it can really be anything.                                                                |

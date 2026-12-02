@@ -13829,6 +13829,35 @@ config:
       AgentInformationUrl                  : 'https://search.brave.com/help/brave-search-crawler'
 
 
+# =====================================================================
+# AI agents: an AI assistant that fetches a page because a person asked it to,
+# not a crawler. Like a Voice assistant, so they get their own AgentClass.
+# They stay a Robot in all other fields.
+- set:
+    name: 'AIAgents'
+    values:
+      - 'ChatGPT-User'     # https://platform.openai.com/docs/bots/
+      - 'Claude-User'      # https://support.claude.com/en/articles/8896518
+      - 'Perplexity-User'  # https://docs.perplexity.ai/guides/bots
+
+- matcher:
+    variable:
+    - 'AIAgent                             :agent.product.name?AIAgents'
+    extract:
+    - 'AgentClass                          :   400100 :"AI Agent"'
+
+- matcher:
+    variable:
+    - 'AIAgent                             :agent.(1-6)product.comments.entry.(1-2)product.name?AIAgents'
+    extract:
+    - 'AgentClass                          :   400100 :"AI Agent"'
+
+- matcher:
+    variable:
+    - 'AIAgent                             :agent.(1)text?AIAgents'
+    extract:
+    - 'AgentClass                          :   400100 :"AI Agent"'
+
 # 2025-01-02: https://platform.openai.com/docs/bots/
 #   ChatGPT-User is for user actions in ChatGPT and Custom GPTs. When users ask ChatGPT or a CustomGPT a question, it may visit
 #   a web page to help answer and include a link to the source in its response. ChatGPT users may also interact with external
@@ -13853,7 +13882,7 @@ config:
       LayoutEngineVersionMajor             : '1'
       LayoutEngineNameVersion              : 'ChatGPT-User 1.0'
       LayoutEngineNameVersionMajor         : 'ChatGPT-User 1'
-      AgentClass                           : 'Robot'
+      AgentClass                           : 'AI Agent'
       AgentName                            : 'ChatGPT-User'
       AgentVersion                         : '1.0'
       AgentVersionMajor                    : '1'
@@ -14550,7 +14579,7 @@ config:
       LayoutEngineVersionMajor             : '1'
       LayoutEngineNameVersion              : 'Claude-User 1.0'
       LayoutEngineNameVersionMajor         : 'Claude-User 1'
-      AgentClass                           : 'Robot'
+      AgentClass                           : 'AI Agent'
       AgentName                            : 'Claude-User'
       AgentVersion                         : '1.0'
       AgentVersionMajor                    : '1'
@@ -14578,7 +14607,7 @@ config:
       LayoutEngineVersionMajor             : '??'
       LayoutEngineNameVersion              : 'Claude-User ??'
       LayoutEngineNameVersionMajor         : 'Claude-User ??'
-      AgentClass                           : 'Robot'
+      AgentClass                           : 'AI Agent'
       AgentName                            : 'Claude-User'
       AgentVersion                         : '??'
       AgentVersionMajor                    : '??'
@@ -14606,7 +14635,7 @@ config:
       LayoutEngineVersionMajor             : '1'
       LayoutEngineNameVersion              : 'Perplexity-User 1.0'
       LayoutEngineNameVersionMajor         : 'Perplexity-User 1'
-      AgentClass                           : 'Robot'
+      AgentClass                           : 'AI Agent'
       AgentName                            : 'Perplexity-User'
       AgentVersion                         : '1.0'
       AgentVersionMajor                    : '1'
@@ -14690,7 +14719,7 @@ config:
       LayoutEngineVersionMajor             : '1'
       LayoutEngineNameVersion              : 'Claude-User 1.0'
       LayoutEngineNameVersionMajor         : 'Claude-User 1'
-      AgentClass                           : 'Robot'
+      AgentClass                           : 'AI Agent'
       AgentName                            : 'Claude-User'
       AgentVersion                         : '1.0'
       AgentVersionMajor                    : '1'
@@ -14774,7 +14803,7 @@ config:
       LayoutEngineVersionMajor             : '??'
       LayoutEngineNameVersion              : 'Claude-User ??'
       LayoutEngineNameVersionMajor         : 'Claude-User ??'
-      AgentClass                           : 'Robot'
+      AgentClass                           : 'AI Agent'
       AgentName                            : 'Claude-User'
       AgentVersion                         : '??'
       AgentVersionMajor                    : '??'
@@ -14801,7 +14830,7 @@ config:
       LayoutEngineVersionMajor             : '??'
       LayoutEngineNameVersion              : 'Perplexity-User ??'
       LayoutEngineNameVersionMajor         : 'Perplexity-User ??'
-      AgentClass                           : 'Robot'
+      AgentClass                           : 'AI Agent'
       AgentName                            : 'Perplexity-User'
       AgentVersion                         : '??'
       AgentVersionMajor                    : '??'
