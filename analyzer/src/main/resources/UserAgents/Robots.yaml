@@ -25,6 +25,15 @@ config:
     name: 'NamedRobots'
     map:
       'Amazon-Route53-Health-Check-Service' : 'Amazon|Amazon-Route53-Health-Check-Service'
+      # AWS enterprise search web crawlers. These send a bare name without a version.
+      # https://docs.aws.amazon.com/kendra/latest/dg/stop-web-crawler.html
+      # https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/stop-web-crawler.html
+      # https://docs.aws.amazon.com/quick/latest/userguide/web-crawler-integration.html
+      # https://docs.aws.amazon.com/bedrock/latest/userguide/webcrawl-data-source-connector.html
+      'amazon-kendra'                : 'Amazon|Amazon Kendra'
+      'amazon-QBusiness'             : 'Amazon|Amazon Q Business'
+      'amazon-Quick-on-behalf-of-'   : 'Amazon|Amazon Quick'
+      'amazon-bedrock-knowledgebase-on-behalf-of-' : 'Amazon|Amazon Bedrock Knowledge Bases'
       'Apache Nifi'                  : 'Apache|Apache Nifi'
       'Apache Beam'                  : 'Apache|Apache Beam'
       'Apache_Beam_SDK_for_'         : 'Apache|Apache Beam'
@@ -66,6 +75,7 @@ config:
       'Kapow Technologies RoboSuite' : 'Kapow|Kapow Technologies RoboSuite'
       'Keeper'                       : 'Keeper|Keeper'
       'lua-resty-http'               : 'LedgeTech|lua-resty-http'
+      'LightPanda'                   : 'LightPanda|LightPanda' # Headless browser for automation and AI agents: https://lightpanda.io/
       'LinkChecker'                  : 'LinkChecker|LinkChecker'
       'Mappy'                        : 'Mappy|Mappy'
       'MegaIndex.ru'                 : 'MegaIndex.ru|MegaIndex.ru'
@@ -359,6 +369,29 @@ config:
     require:
     - 'IsNull[agent.product.name?TagsKnownNotToBeRobots]'
     - 'IsNull[agent.(1-2)product.comments.entry.(1-2)product.name?TagsKnownNotToBeRobots]'
+    extract:
+    - '__Set_ALL_Fields__                  :   399911 :"<<<null>>>"' # Must be 1 lower than the rest (or you will wipe yourself too)
+    - 'DeviceClass                         :   400011 :"Robot"'
+    - 'DeviceBrand                         :   400011 :@RobotProduct[[1]]'
+    - 'DeviceName                          :   400011 :@RobotProduct[[2]]'
+    - 'OperatingSystemClass                :   400011 :"Cloud"'
+    - 'OperatingSystemName                 :   400011 :"Cloud"'
+    - 'OperatingSystemVersion              :   400010 :"<<<null>>>"'
+    - 'OperatingSystemVersionMajor         :   400010 :"<<<null>>>"'
+    - 'OperatingSystemNameVersion          :   400010 :"<<<null>>>"'
+    - 'OperatingSystemNameVersionMajor     :   400010 :"<<<null>>>"'
+    - 'LayoutEngineClass                   :   400011 :"Robot"'
+    - 'LayoutEngineName                    :   400011 :@RobotProduct[[2]]'
+    - 'LayoutEngineVersion                 :   399911 :"<<<null>>>"'
+    - 'AgentClass                          :   400011 :"Robot"'
+    - 'AgentName                           :   400011 :@RobotProduct[[2]]'
+    - 'AgentVersion                        :   399911 :"<<<null>>>"'
+
+# Named robots that append an id to their name and send nothing else
+# (i.e. amazon-Quick-on-behalf-of-<UUID>), so the whole useragent is plain text.
+- matcher:
+    variable:
+    - 'RobotProduct                        :LookUpPrefix[NamedRobots;agent.(1)text]'
     extract:
     - '__Set_ALL_Fields__                  :   399911 :"<<<null>>>"' # Must be 1 lower than the rest (or you will wipe yourself too)
     - 'DeviceClass                         :   400011 :"Robot"'
@@ -7134,9 +7167,6 @@ config:
 # FIXME: Nagios --> Monitoring tool ~ Robot ?
 #check_http/v2.1.3.git (nagios-plugins 2.1.3)
 
-# FIXME: Cypress is a testing framework
-# Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_2) AppleWebKit/537.36 (KHTML, like Gecko) Cypress/4.1.0 Chrome/78.0.3904.130 Electron/7.1.13 Safari/537.36
-
 
   # Default useragent for the Apache Nifi InvokeHTTP processor after https://issues.apache.org/jira/browse/NIFI-6666
 - test:
@@ -8987,6 +9017,137 @@ config:
       AgentNameVersionMajor                : 'Amazon-Route53-Health-Check-Service ??'
       AgentInformationUrl                  : 'http://amzn.to/1vsZADi'
       AgentUuid                            : 'd34006d5-e0af-47af-9569-e453d7a631f0'
+
+
+- test:
+    input:
+      user_agent_string: 'amazon-kendra'
+    expected:
+      DeviceClass                          : 'Robot'
+      DeviceName                           : 'Amazon Kendra'
+      DeviceBrand                          : 'Amazon'
+      OperatingSystemClass                 : 'Cloud'
+      OperatingSystemName                  : 'Cloud'
+      OperatingSystemVersion               : '??'
+      OperatingSystemVersionMajor          : '??'
+      OperatingSystemNameVersion           : 'Cloud ??'
+      OperatingSystemNameVersionMajor      : 'Cloud ??'
+      LayoutEngineClass                    : 'Robot'
+      LayoutEngineName                     : 'Amazon Kendra'
+      LayoutEngineVersion                  : '??'
+      LayoutEngineVersionMajor             : '??'
+      LayoutEngineNameVersion              : 'Amazon Kendra ??'
+      LayoutEngineNameVersionMajor         : 'Amazon Kendra ??'
+      AgentClass                           : 'Robot'
+      AgentName                            : 'Amazon Kendra'
+      AgentVersion                         : '??'
+      AgentVersionMajor                    : '??'
+      AgentNameVersion                     : 'Amazon Kendra ??'
+      AgentNameVersionMajor                : 'Amazon Kendra ??'
+
+- test:
+    input:
+      user_agent_string: 'amazon-QBusiness'
+    expected:
+      DeviceClass                          : 'Robot'
+      DeviceName                           : 'Amazon Q Business'
+      DeviceBrand                          : 'Amazon'
+      OperatingSystemClass                 : 'Cloud'
+      OperatingSystemName                  : 'Cloud'
+      OperatingSystemVersion               : '??'
+      OperatingSystemVersionMajor          : '??'
+      OperatingSystemNameVersion           : 'Cloud ??'
+      OperatingSystemNameVersionMajor      : 'Cloud ??'
+      LayoutEngineClass                    : 'Robot'
+      LayoutEngineName                     : 'Amazon Q Business'
+      LayoutEngineVersion                  : '??'
+      LayoutEngineVersionMajor             : '??'
+      LayoutEngineNameVersion              : 'Amazon Q Business ??'
+      LayoutEngineNameVersionMajor         : 'Amazon Q Business ??'
+      AgentClass                           : 'Robot'
+      AgentName                            : 'Amazon Q Business'
+      AgentVersion                         : '??'
+      AgentVersionMajor                    : '??'
+      AgentNameVersion                     : 'Amazon Q Business ??'
+      AgentNameVersionMajor                : 'Amazon Q Business ??'
+
+- test:
+    input:
+      user_agent_string: 'amazon-Quick-on-behalf-of-1a2b3c4d'
+    expected:
+      DeviceClass                          : 'Robot'
+      DeviceName                           : 'Amazon Quick'
+      DeviceBrand                          : 'Amazon'
+      OperatingSystemClass                 : 'Cloud'
+      OperatingSystemName                  : 'Cloud'
+      OperatingSystemVersion               : '??'
+      OperatingSystemVersionMajor          : '??'
+      OperatingSystemNameVersion           : 'Cloud ??'
+      OperatingSystemNameVersionMajor      : 'Cloud ??'
+      LayoutEngineClass                    : 'Robot'
+      LayoutEngineName                     : 'Amazon Quick'
+      LayoutEngineVersion                  : '??'
+      LayoutEngineVersionMajor             : '??'
+      LayoutEngineNameVersion              : 'Amazon Quick ??'
+      LayoutEngineNameVersionMajor         : 'Amazon Quick ??'
+      AgentClass                           : 'Robot'
+      AgentName                            : 'Amazon Quick'
+      AgentVersion                         : '??'
+      AgentVersionMajor                    : '??'
+      AgentNameVersion                     : 'Amazon Quick ??'
+      AgentNameVersionMajor                : 'Amazon Quick ??'
+
+- test:
+    input:
+      user_agent_string: 'amazon-bedrock-knowledgebase-on-behalf-of-5e6f7a8b'
+    expected:
+      DeviceClass                          : 'Robot'
+      DeviceName                           : 'Amazon Bedrock Knowledge Bases'
+      DeviceBrand                          : 'Amazon'
+      OperatingSystemClass                 : 'Cloud'
+      OperatingSystemName                  : 'Cloud'
+      OperatingSystemVersion               : '??'
+      OperatingSystemVersionMajor          : '??'
+      OperatingSystemNameVersion           : 'Cloud ??'
+      OperatingSystemNameVersionMajor      : 'Cloud ??'
+      LayoutEngineClass                    : 'Robot'
+      LayoutEngineName                     : 'Amazon Bedrock Knowledge Bases'
+      LayoutEngineVersion                  : '??'
+      LayoutEngineVersionMajor             : '??'
+      LayoutEngineNameVersion              : 'Amazon Bedrock Knowledge Bases ??'
+      LayoutEngineNameVersionMajor         : 'Amazon Bedrock Knowledge Bases ??'
+      AgentClass                           : 'Robot'
+      AgentName                            : 'Amazon Bedrock Knowledge Bases'
+      AgentVersion                         : '??'
+      AgentVersionMajor                    : '??'
+      AgentNameVersion                     : 'Amazon Bedrock Knowledge Bases ??'
+      AgentNameVersionMajor                : 'Amazon Bedrock Knowledge Bases ??'
+
+- test:
+    input:
+      user_agent_string: 'Lightpanda/1.0'
+    expected:
+      DeviceClass                          : 'Robot'
+      DeviceName                           : 'LightPanda'
+      DeviceBrand                          : 'LightPanda'
+      OperatingSystemClass                 : 'Cloud'
+      OperatingSystemName                  : 'Cloud'
+      OperatingSystemVersion               : '??'
+      OperatingSystemVersionMajor          : '??'
+      OperatingSystemNameVersion           : 'Cloud ??'
+      OperatingSystemNameVersionMajor      : 'Cloud ??'
+      LayoutEngineClass                    : 'Robot'
+      LayoutEngineName                     : 'LightPanda'
+      LayoutEngineVersion                  : '1.0'
+      LayoutEngineVersionMajor             : '1'
+      LayoutEngineNameVersion              : 'LightPanda 1.0'
+      LayoutEngineNameVersionMajor         : 'LightPanda 1'
+      AgentClass                           : 'Robot'
+      AgentName                            : 'LightPanda'
+      AgentVersion                         : '1.0'
+      AgentVersionMajor                    : '1'
+      AgentNameVersion                     : 'LightPanda 1.0'
+      AgentNameVersionMajor                : 'LightPanda 1'
 
 - test:
     input:
