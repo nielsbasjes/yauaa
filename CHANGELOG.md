@@ -8,6 +8,7 @@ NEXT RELEASE
   - Apps with `Scan` are not always robots (by [Ana DuCristea](https://github.com/AnaCoda)).
   - Recognize Claude-User and Perplexity-User retrieval agents (by [Ana DuCristea](https://github.com/AnaCoda)).
   - New AgentClass `AI Agent` for AI assistants that fetch a page because a person asked (ChatGPT-User, Claude-User, Perplexity-User). These were `Robot`; all other fields stay the same (by [Ana DuCristea](https://github.com/AnaCoda)).
+  - MistralAI-User and Meta-ExternalFetcher are now AgentClass `AI Agent` (by [Ana DuCristea](https://github.com/AnaCoda)).
 
 v8.3.0
 ===
