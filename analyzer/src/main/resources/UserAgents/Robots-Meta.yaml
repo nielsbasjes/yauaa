@@ -402,6 +402,64 @@ config:
       AgentInformationUrl                  : 'https://developers.facebook.com/docs/sharing/webmasters/crawler'
 
 
+# Meta-ExternalFetcher fetches individual links at a user's request, so it is an AI Agent.
+# https://developers.facebook.com/docs/sharing/webmasters/web-crawlers
+- test:
+    input:
+      User-Agent                           : 'meta-externalfetcher/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler)'
+    expected:
+      DeviceClass                          : 'Robot'
+      DeviceName                           : 'Meta ExternalFetcher'
+      DeviceBrand                          : 'Meta'
+      OperatingSystemClass                 : 'Cloud'
+      OperatingSystemName                  : 'Cloud'
+      OperatingSystemVersion               : '??'
+      OperatingSystemVersionMajor          : '??'
+      OperatingSystemNameVersion           : 'Cloud ??'
+      OperatingSystemNameVersionMajor      : 'Cloud ??'
+      LayoutEngineClass                    : 'Robot'
+      LayoutEngineName                     : 'Meta-ExternalFetcher'
+      LayoutEngineVersion                  : '1.1'
+      LayoutEngineVersionMajor             : '1'
+      LayoutEngineNameVersion              : 'Meta-ExternalFetcher 1.1'
+      LayoutEngineNameVersionMajor         : 'Meta-ExternalFetcher 1'
+      AgentClass                           : 'AI Agent'
+      AgentName                            : 'Meta-ExternalFetcher'
+      AgentVersion                         : '1.1'
+      AgentVersionMajor                    : '1'
+      AgentNameVersion                     : 'Meta-ExternalFetcher 1.1'
+      AgentNameVersionMajor                : 'Meta-ExternalFetcher 1'
+      AgentInformationUrl                  : 'https://developers.facebook.com/docs/sharing/webmasters/crawler'
+
+
+- test:
+    input:
+      User-Agent                           : 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 (compatible; meta-externalfetcher/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))'
+    expected:
+      DeviceClass                          : 'Robot'
+      DeviceName                           : 'Meta ExternalFetcher'
+      DeviceBrand                          : 'Meta'
+      OperatingSystemClass                 : 'Cloud'
+      OperatingSystemName                  : 'Cloud'
+      OperatingSystemVersion               : '??'
+      OperatingSystemVersionMajor          : '??'
+      OperatingSystemNameVersion           : 'Cloud ??'
+      OperatingSystemNameVersionMajor      : 'Cloud ??'
+      LayoutEngineClass                    : 'Robot'
+      LayoutEngineName                     : 'Meta-ExternalFetcher'
+      LayoutEngineVersion                  : '1.1'
+      LayoutEngineVersionMajor             : '1'
+      LayoutEngineNameVersion              : 'Meta-ExternalFetcher 1.1'
+      LayoutEngineNameVersionMajor         : 'Meta-ExternalFetcher 1'
+      AgentClass                           : 'AI Agent'
+      AgentName                            : 'Meta-ExternalFetcher'
+      AgentVersion                         : '1.1'
+      AgentVersionMajor                    : '1'
+      AgentNameVersion                     : 'Meta-ExternalFetcher 1.1'
+      AgentNameVersionMajor                : 'Meta-ExternalFetcher 1'
+      AgentInformationUrl                  : 'https://developers.facebook.com/docs/sharing/webmasters/crawler'
+
+
 
 - test:
     input:
