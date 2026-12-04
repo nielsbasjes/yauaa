@@ -649,6 +649,11 @@ public class ClientHintsAnalyzer extends ClientHintsHeadersParser {
         overrideValue(userAgent.get(AGENT_NAME_VERSION), agentName + " " + setVersion);
         overrideValue(userAgent.get(AGENT_VERSION_MAJOR), setMajorVersion);
         overrideValue(userAgent.get(AGENT_NAME_VERSION_MAJOR), agentName + " " + setMajorVersion);
+
+        // Headless Chrome is a Robot (same as when HeadlessChrome is in the User-Agent string)
+        if ("HeadlessChrome".equals(agentName)) {
+            overrideValue(userAgent.get(AGENT_CLASS), "Robot");
+        }
     }
 
     public void improveUsingBrandLookups(AnalyzerConfigHolder config, MutableUserAgent userAgent, ClientHints clientHints) {
