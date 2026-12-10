@@ -77,6 +77,7 @@ config:
       'ChatGPT-User'                 : 'Openai|ChatGPT-User'
       'Claude-User'                  : 'Anthropic|Claude-User'
       'Perplexity-User'              : 'Perplexity|Perplexity-User'
+      'MistralAI-User'               : 'Mistral|MistralAI-User'
       'OAI-SearchBot'                : 'Openai|OAI-SearchBot'
       'GPTBot'                       : 'Openai|GPTBot'
       'panscient.com'                : 'Panscient|Panscient'
@@ -13839,6 +13840,8 @@ config:
       - 'ChatGPT-User'     # https://platform.openai.com/docs/bots/
       - 'Claude-User'      # https://support.claude.com/en/articles/8896518
       - 'Perplexity-User'  # https://docs.perplexity.ai/guides/bots
+      - 'MistralAI-User'   # https://docs.mistral.ai/robots
+      - 'meta-externalfetcher' # https://developers.facebook.com/docs/sharing/webmasters/web-crawlers
 
 - matcher:
     variable:
@@ -14836,6 +14839,37 @@ config:
       AgentVersionMajor                    : '??'
       AgentNameVersion                     : 'Perplexity-User ??'
       AgentNameVersionMajor                : 'Perplexity-User ??'
+
+
+# 2026-12-04: https://docs.mistral.ai/robots
+#   MistralAI-User is for user actions in Vibe (formerly Le Chat). It is not used for crawling the web in any automatic fashion.
+#   MistralAI-Index is their crawler.
+- test:
+    input:
+      User-Agent                           : 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; MistralAI-User/1.0; +https://docs.mistral.ai/robots)'
+    expected:
+      DeviceClass                          : 'Robot'
+      DeviceName                           : 'Mistral AI-User'
+      DeviceBrand                          : 'Mistral'
+      OperatingSystemClass                 : 'Cloud'
+      OperatingSystemName                  : 'Cloud'
+      OperatingSystemVersion               : '??'
+      OperatingSystemVersionMajor          : '??'
+      OperatingSystemNameVersion           : 'Cloud ??'
+      OperatingSystemNameVersionMajor      : 'Cloud ??'
+      LayoutEngineClass                    : 'Robot'
+      LayoutEngineName                     : 'MistralAI-User'
+      LayoutEngineVersion                  : '1.0'
+      LayoutEngineVersionMajor             : '1'
+      LayoutEngineNameVersion              : 'MistralAI-User 1.0'
+      LayoutEngineNameVersionMajor         : 'MistralAI-User 1'
+      AgentClass                           : 'AI Agent'
+      AgentName                            : 'MistralAI-User'
+      AgentVersion                         : '1.0'
+      AgentVersionMajor                    : '1'
+      AgentNameVersion                     : 'MistralAI-User 1.0'
+      AgentNameVersionMajor                : 'MistralAI-User 1'
+      AgentInformationUrl                  : 'https://docs.mistral.ai/robots'
 
 
 - test:
