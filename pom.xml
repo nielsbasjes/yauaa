@@ -60,7 +60,7 @@
 
     <!-- Apache Drill -->
     <drill.version>1.22.0</drill.version>
-    <netty.version>4.1.75.Final</netty.version>
+    <netty.version>4.2.22.Final</netty.version>
 
     <!-- Apache Hadoop -->
     <hadoop.version>3.5.0</hadoop.version>
@@ -236,6 +236,14 @@
         <version>${log4j2.version}</version>
         <scope>import</scope>
         <type>pom</type>
+      </dependency>
+
+      <dependency>
+        <groupId>io.netty</groupId>
+        <artifactId>netty-bom</artifactId>
+        <version>${netty.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
       </dependency>
 
       <!-- Importing it here to make Renovate update the version. -->
