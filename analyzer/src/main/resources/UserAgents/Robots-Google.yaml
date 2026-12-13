@@ -67,8 +67,13 @@ config:
         'Google-Pinpoint'              : 'Google Pinpoint'
         'GoogleProducer'               : 'Google Publisher Center'
         'Google-Site-Verification'     : 'Google Site Verification'
+        'Google-analytics-postbacks'  : 'Google Analytics Postbacks'
+        'Google-Calendar-Importer'    : 'Google Calendar Importer'
+        'Google-Edu'                  : 'Google Edu'
+        'Pageburst'                   : 'Google Pageburst'
+        'PlayStore-Google'            : 'Google PlayStore'
 
-  # TODO: No documentation found so far. GUESS: This is a Google thing.
+#  TODO: No documentation found so far. GUESS: This is a Google thing.
         'Google-Adwords-DisplayAds-WebRender'  : 'Google Adwords DisplayAds WebRender'
         'Google-HotelAdsVerifier'              : 'Google Hotel Ads Verifier'
         'GoogleAssociationService'             : 'Google Association Service' # Fetches /.well-known/assetlinks.json from google-proxy-xxx-xxx-xxx-xxx.google.com.
@@ -1504,6 +1509,38 @@ config:
       AgentVersionMajor                    : '??'
       AgentNameVersion                     : 'Google AdSense crawler ??'
       AgentNameVersionMajor                : 'Google AdSense crawler ??'
+
+
+# https://developers.google.com/crawling/docs/crawlers-fetchers/google-special-case-crawlers
+# Mediapartners-Google
+# Mobile agent
+# (Various mobile device types) (compatible; Mediapartners-Google/2.1; +http://www.google.com/bot.html)
+- test:
+    input:
+      User-Agent                           : 'Mozilla/5.0 (Linux; Android 4.0.4; Galaxy Nexus Build/IMM76B) AppleWebKit/535.19 (KHTML, like Gecko) Chrome/18.0.1025.133 Mobile Safari/535.19 (compatible; Mediapartners-Google/2.1; +http://www.google.com/bot.html)'
+    expected:
+      DeviceClass                          : 'Robot Mobile'
+      DeviceName                           : 'Google Adsense Crawler'
+      DeviceBrand                          : 'Google'
+      OperatingSystemClass                 : 'Cloud'
+      OperatingSystemName                  : 'Google Cloud'
+      OperatingSystemVersion               : '2.1'
+      OperatingSystemVersionMajor          : '2'
+      OperatingSystemNameVersion           : 'Google Cloud 2.1'
+      OperatingSystemNameVersionMajor      : 'Google Cloud 2'
+      LayoutEngineClass                    : 'Robot'
+      LayoutEngineName                     : 'Google AdSense crawler'
+      LayoutEngineVersion                  : '2.1'
+      LayoutEngineVersionMajor             : '2'
+      LayoutEngineNameVersion              : 'Google AdSense crawler 2.1'
+      LayoutEngineNameVersionMajor         : 'Google AdSense crawler 2'
+      AgentClass                           : 'Robot'
+      AgentName                            : 'Google AdSense crawler'
+      AgentVersion                         : '2.1'
+      AgentVersionMajor                    : '2'
+      AgentNameVersion                     : 'Google AdSense crawler 2.1'
+      AgentNameVersionMajor                : 'Google AdSense crawler 2'
+      AgentInformationUrl                  : 'http://www.google.com/bot.html'
 
 
 # https://developers.google.com/search/docs/crawling-indexing/apis-user-agent
@@ -3047,3 +3084,269 @@ config:
       AgentVersionMajor                    : '??'
       AgentNameVersion                     : 'Google CloudVertexBot ??'
       AgentNameVersionMajor                : 'Google CloudVertexBot ??'
+
+
+# https://developers.google.com/crawling/docs/crawlers-fetchers/google-special-case-crawlers
+# The Google-analytics-postbacks user agent delivers attribution postback requests from Google Analytics to configured ad network endpoints when conversion events occur.
+- test:
+    input:
+      User-Agent                           : 'Google-analytics-postbacks'
+    expected:
+      DeviceClass                          : 'Robot'
+      DeviceName                           : 'Google Analytics Postbacks'
+      DeviceBrand                          : 'Google'
+      OperatingSystemClass                 : 'Cloud'
+      OperatingSystemName                  : 'Google Cloud'
+      OperatingSystemVersion               : '??'
+      OperatingSystemVersionMajor          : '??'
+      OperatingSystemNameVersion           : 'Google Cloud ??'
+      OperatingSystemNameVersionMajor      : 'Google Cloud ??'
+      LayoutEngineClass                    : 'Robot'
+      LayoutEngineName                     : 'Google Analytics Postbacks'
+      LayoutEngineVersion                  : '??'
+      LayoutEngineVersionMajor             : '??'
+      LayoutEngineNameVersion              : 'Google Analytics Postbacks ??'
+      LayoutEngineNameVersionMajor         : 'Google Analytics Postbacks ??'
+      AgentClass                           : 'Robot'
+      AgentName                            : 'Google Analytics Postbacks'
+      AgentVersion                         : '??'
+      AgentVersionMajor                    : '??'
+      AgentNameVersion                     : 'Google Analytics Postbacks ??'
+      AgentNameVersionMajor                : 'Google Analytics Postbacks ??'
+
+
+# https://developers.google.com/crawling/docs/crawlers-fetchers/google-special-case-crawlers
+# The Google-Calendar-Importer user agent periodically fetches and refreshes external calendar feeds (.ics) subscribed to by Google Calendar users.
+- test:
+    input:
+      User-Agent                           : 'Google-Calendar-Importer'
+    expected:
+      DeviceClass                          : 'Robot'
+      DeviceName                           : 'Google Calendar Importer'
+      DeviceBrand                          : 'Google'
+      OperatingSystemClass                 : 'Cloud'
+      OperatingSystemName                  : 'Google Cloud'
+      OperatingSystemVersion               : '??'
+      OperatingSystemVersionMajor          : '??'
+      OperatingSystemNameVersion           : 'Google Cloud ??'
+      OperatingSystemNameVersionMajor      : 'Google Cloud ??'
+      LayoutEngineClass                    : 'Robot'
+      LayoutEngineName                     : 'Google Calendar Importer'
+      LayoutEngineVersion                  : '??'
+      LayoutEngineVersionMajor             : '??'
+      LayoutEngineNameVersion              : 'Google Calendar Importer ??'
+      LayoutEngineNameVersionMajor         : 'Google Calendar Importer ??'
+      AgentClass                           : 'Robot'
+      AgentName                            : 'Google Calendar Importer'
+      AgentVersion                         : '??'
+      AgentVersionMajor                    : '??'
+      AgentNameVersion                     : 'Google Calendar Importer ??'
+      AgentNameVersionMajor                : 'Google Calendar Importer ??'
+
+
+# https://developers.google.com/crawling/docs/crawlers-fetchers/google-special-case-crawlers
+# The Google-Edu user agent verifies institutional domains submitted by administrators applying for Google Workspace for Education.
+- test:
+    input:
+      User-Agent                           : 'Google-Edu'
+    expected:
+      DeviceClass                          : 'Robot'
+      DeviceName                           : 'Google EDU'
+      DeviceBrand                          : 'Google'
+      OperatingSystemClass                 : 'Cloud'
+      OperatingSystemName                  : 'Google Cloud'
+      OperatingSystemVersion               : '??'
+      OperatingSystemVersionMajor          : '??'
+      OperatingSystemNameVersion           : 'Google Cloud ??'
+      OperatingSystemNameVersionMajor      : 'Google Cloud ??'
+      LayoutEngineClass                    : 'Robot'
+      LayoutEngineName                     : 'Google Edu'
+      LayoutEngineVersion                  : '??'
+      LayoutEngineVersionMajor             : '??'
+      LayoutEngineNameVersion              : 'Google Edu ??'
+      LayoutEngineNameVersionMajor         : 'Google Edu ??'
+      AgentClass                           : 'Robot'
+      AgentName                            : 'Google Edu'
+      AgentVersion                         : '??'
+      AgentVersionMajor                    : '??'
+      AgentNameVersion                     : 'Google Edu ??'
+      AgentNameVersionMajor                : 'Google Edu ??'
+
+
+# https://developers.google.com/crawling/docs/crawlers-fetchers/google-special-case-crawlers
+# The Google-Safety user agent handles abuse-specific crawling, such as malware discovery for publicly posted links on Google properties. As such it's unaffected by crawling preferences.
+- test:
+    input:
+      User-Agent                           : 'Google-Safety'
+    expected:
+      DeviceClass                          : 'Robot'
+      DeviceName                           : 'Google Safety'
+      DeviceBrand                          : 'Google'
+      OperatingSystemClass                 : 'Cloud'
+      OperatingSystemName                  : 'Google Cloud'
+      OperatingSystemVersion               : '??'
+      OperatingSystemVersionMajor          : '??'
+      OperatingSystemNameVersion           : 'Google Cloud ??'
+      OperatingSystemNameVersionMajor      : 'Google Cloud ??'
+      LayoutEngineClass                    : 'Robot'
+      LayoutEngineName                     : 'Google Safety'
+      LayoutEngineVersion                  : '??'
+      LayoutEngineVersionMajor             : '??'
+      LayoutEngineNameVersion              : 'Google Safety ??'
+      LayoutEngineNameVersionMajor         : 'Google Safety ??'
+      AgentClass                           : 'Robot'
+      AgentName                            : 'Google Safety'
+      AgentVersion                         : '??'
+      AgentVersionMajor                    : '??'
+      AgentNameVersion                     : 'Google Safety ??'
+      AgentNameVersionMajor                : 'Google Safety ??'
+
+
+# https://developers.google.com/crawling/docs/crawlers-fetchers/google-special-case-crawlers
+# Google StoreBot
+# Desktop agent
+- test:
+    input:
+      User-Agent                           : 'Mozilla/5.0 (X11; Linux x86_64; Storebot-Google/1.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.4.5.6 Safari/537.36'
+    expected:
+      DeviceClass                          : 'Robot'
+      DeviceName                           : 'Google Storebot'
+      DeviceBrand                          : 'Google'
+      OperatingSystemClass                 : 'Cloud'
+      OperatingSystemName                  : 'Google Cloud'
+      OperatingSystemVersion               : '1.0'
+      OperatingSystemVersionMajor          : '1'
+      OperatingSystemNameVersion           : 'Google Cloud 1.0'
+      OperatingSystemNameVersionMajor      : 'Google Cloud 1'
+      LayoutEngineClass                    : 'Robot'
+      LayoutEngineName                     : 'Google Storebot'
+      LayoutEngineVersion                  : '1.0'
+      LayoutEngineVersionMajor             : '1'
+      LayoutEngineNameVersion              : 'Google Storebot 1.0'
+      LayoutEngineNameVersionMajor         : 'Google Storebot 1'
+      AgentClass                           : 'Robot'
+      AgentName                            : 'Google Storebot'
+      AgentVersion                         : '1.0'
+      AgentVersionMajor                    : '1'
+      AgentNameVersion                     : 'Google Storebot 1.0'
+      AgentNameVersionMajor                : 'Google Storebot 1'
+
+
+# https://developers.google.com/crawling/docs/crawlers-fetchers/google-special-case-crawlers
+# Google StoreBot
+# Mobile agent
+- test:
+    input:
+      User-Agent: 'Mozilla/5.0 (Linux; Android 10.0; Pixel 2 Build/OPD3.170816.012; Storebot-Google/1.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.4.5.6 Mobile Safari/537.36'
+    expected:
+      DeviceClass                          : 'Robot Mobile'
+      DeviceName                           : 'Google Storebot'
+      DeviceBrand                          : 'Google'
+      OperatingSystemClass                 : 'Cloud'
+      OperatingSystemName                  : 'Google Cloud'
+      OperatingSystemVersion               : '1.0'
+      OperatingSystemVersionMajor          : '1'
+      OperatingSystemNameVersion           : 'Google Cloud 1.0'
+      OperatingSystemNameVersionMajor      : 'Google Cloud 1'
+      LayoutEngineClass                    : 'Robot'
+      LayoutEngineName                     : 'Google Storebot'
+      LayoutEngineVersion                  : '1.0'
+      LayoutEngineVersionMajor             : '1'
+      LayoutEngineNameVersion              : 'Google Storebot 1.0'
+      LayoutEngineNameVersionMajor         : 'Google Storebot 1'
+      AgentClass                           : 'Robot'
+      AgentName                            : 'Google Storebot'
+      AgentVersion                         : '1.0'
+      AgentVersionMajor                    : '1'
+      AgentNameVersion                     : 'Google Storebot 1.0'
+      AgentNameVersionMajor                : 'Google Storebot 1'
+
+
+# https://developers.google.com/crawling/docs/crawlers-fetchers/google-special-case-crawlers
+# The pageburst user agent renders web pages for Google Ads quality, landing-page safety, and page understanding. It's unaffected by crawling preferences.
+# Desktop agent
+- test:
+    input:
+      User-Agent                           : 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko; compatible; pageburst) Chrome/123.4.5.6 Safari/537.36'
+    expected:
+      DeviceClass                          : 'Robot'
+      DeviceName                           : 'Google Pageburst'
+      DeviceBrand                          : 'Google'
+      OperatingSystemClass                 : 'Cloud'
+      OperatingSystemName                  : 'Google Cloud'
+      OperatingSystemVersion               : '??'
+      OperatingSystemVersionMajor          : '??'
+      OperatingSystemNameVersion           : 'Google Cloud ??'
+      OperatingSystemNameVersionMajor      : 'Google Cloud ??'
+      LayoutEngineClass                    : 'Robot'
+      LayoutEngineName                     : 'Google Pageburst'
+      LayoutEngineVersion                  : '??'
+      LayoutEngineVersionMajor             : '??'
+      LayoutEngineNameVersion              : 'Google Pageburst ??'
+      LayoutEngineNameVersionMajor         : 'Google Pageburst ??'
+      AgentClass                           : 'Robot'
+      AgentName                            : 'Google Pageburst'
+      AgentVersion                         : '??'
+      AgentVersionMajor                    : '??'
+      AgentNameVersion                     : 'Google Pageburst ??'
+      AgentNameVersionMajor                : 'Google Pageburst ??'
+
+
+# https://developers.google.com/crawling/docs/crawlers-fetchers/google-special-case-crawlers
+# The pageburst user agent renders web pages for Google Ads quality, landing-page safety, and page understanding. It's unaffected by crawling preferences.
+# Mobile agent
+- test:
+    input:
+      User-Agent                           : 'Mozilla/5.0 (iPad; CPU OS 9_1 like Mac OS X) AppleWebKit/601.1 (KHTML, like Gecko; compatible; pageburst) CriOS/79.0.3945.117 Mobile/13B143 Safari/601.1.46'
+    expected:
+      DeviceClass                          : 'Robot'
+      DeviceName                           : 'Google Pageburst'
+      DeviceBrand                          : 'Google'
+      OperatingSystemClass                 : 'Cloud'
+      OperatingSystemName                  : 'Google Cloud'
+      OperatingSystemVersion               : '??'
+      OperatingSystemVersionMajor          : '??'
+      OperatingSystemNameVersion           : 'Google Cloud ??'
+      OperatingSystemNameVersionMajor      : 'Google Cloud ??'
+      LayoutEngineClass                    : 'Robot'
+      LayoutEngineName                     : 'Google Pageburst'
+      LayoutEngineVersion                  : '??'
+      LayoutEngineVersionMajor             : '??'
+      LayoutEngineNameVersion              : 'Google Pageburst ??'
+      LayoutEngineNameVersionMajor         : 'Google Pageburst ??'
+      AgentClass                           : 'Robot'
+      AgentName                            : 'Google Pageburst'
+      AgentVersion                         : '??'
+      AgentVersionMajor                    : '??'
+      AgentNameVersion                     : 'Google Pageburst ??'
+      AgentNameVersionMajor                : 'Google Pageburst ??'
+
+
+# https://developers.google.com/crawling/docs/crawlers-fetchers/google-special-case-crawlers
+# PlayStore-Google
+# The PlayStore-Google user agent fetches and validates various developer-submitted URLs in Google Play Store app listings.
+- test:
+    input:
+      User-Agent                           : 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.4.5.6 Safari/537.36 PlayStore-Google'
+    expected:
+      DeviceClass                          : 'Robot'
+      DeviceName                           : 'Google PlayStore'
+      DeviceBrand                          : 'Google'
+      OperatingSystemClass                 : 'Cloud'
+      OperatingSystemName                  : 'Google Cloud'
+      OperatingSystemVersion               : '??'
+      OperatingSystemVersionMajor          : '??'
+      OperatingSystemNameVersion           : 'Google Cloud ??'
+      OperatingSystemNameVersionMajor      : 'Google Cloud ??'
+      LayoutEngineClass                    : 'Robot'
+      LayoutEngineName                     : 'Google PlayStore'
+      LayoutEngineVersion                  : '??'
+      LayoutEngineVersionMajor             : '??'
+      LayoutEngineNameVersion              : 'Google PlayStore ??'
+      LayoutEngineNameVersionMajor         : 'Google PlayStore ??'
+      AgentClass                           : 'Robot'
+      AgentName                            : 'Google PlayStore'
+      AgentVersion                         : '??'
+      AgentVersionMajor                    : '??'
+      AgentNameVersion                     : 'Google PlayStore ??'
+      AgentNameVersionMajor                : 'Google PlayStore ??'

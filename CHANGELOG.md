@@ -15,7 +15,7 @@ NEXT RELEASE
   - Apple TV 4K (4th generation) (by [Mauro Piccotti](https://github.com/nonno)).
   - [Ladybird](https://ladybird.org) is a new browser with a new LayoutEngine.
   - The Google "user triggered fetchers" are classified as Robots.
-  - Some more Google Common Crawlers.
+  - Some more Google Common and Special case crawlers.
 
 v8.3.0
 ===
