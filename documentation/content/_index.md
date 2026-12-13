@@ -22,6 +22,12 @@ These are only the highlights for the last few releases, the full changelog can 
   - Debian/Ubuntu APT
   - Apps with `Scan` are not always robots (by [Ana DuCristea](https://github.com/AnaCoda)).
   - Recognize Claude-User and Perplexity-User retrieval agents (by [Ana DuCristea](https://github.com/AnaCoda)).
+  - New AgentClass `AI Agent` for AI assistants that fetch a page because a person asked (ChatGPT-User, Claude-User, Perplexity-User). These were `Robot`; all other fields stay the same (by [Ana DuCristea](https://github.com/AnaCoda)).
+  - Cypress is a Testclient; AWS Kendra, Q Business, Quick and Bedrock crawlers and Lightpanda are robots (by [Ana DuCristea](https://github.com/AnaCoda)).
+  - `HeadlessChrome` in the Client Hints (with a normal Chrome User-Agent) is now a `Robot` (by [Ana DuCristea](https://github.com/AnaCoda)).
+  - MistralAI-User and Meta-ExternalFetcher are now AgentClass `AI Agent` (by [Ana DuCristea](https://github.com/AnaCoda)).
+  - Classify a list of Robots and Crawlers, improve Nutch detection (by [Adi Buchmann](https://github.com/abuchmann-ga))
+  - Apple TV 4K (4th generation) (by [Mauro Piccotti](https://github.com/nonno))
 
 ### Version v8.3.0
 - Analyzer:
