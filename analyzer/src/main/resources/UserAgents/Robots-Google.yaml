@@ -22,7 +22,7 @@ config:
 - lookup:
     name: 'NamedGoogleRobots'
     map:
-        # Token  --> Google Robot name
+# Token  --> Google Robot name
         'APIs-Google'                  : 'Google APIs'
         'Mediapartners-Google'         : 'Google AdSense crawler'    # Normal/ Mobile
         'AdsBot-Google-Mobile'         : 'Google AdsBot'  #  (Checks Android/iPhone web page ad quality)
@@ -53,8 +53,19 @@ config:
         'Google-Food'                  : 'Google Food'
         'Google-Appointments'          : 'Google Appointments'
         'Google-BusinessLinkVerification' : 'Google Business Link Verification'
+        'Google-CWS'                   : 'Google Chrome Web Store'
+        'Google-Agent'                 : 'Google Agent'
+#        'Google-Apps-Script'           : 'Google Apps Script'
+        'Google-Cloud-Tasks'           : 'Google Cloud Tasks'
+        'ggpht.com'                    : 'Google Image Proxy'
+        'GoogleImageProxy'             : 'Google Image Proxy'
+        'Google-Lens'                  : 'Google Lens'
+        'GoogleMessages'               : 'Google Messages'
+        'Google-Pinpoint'              : 'Google Pinpoint'
+        'GoogleProducer'               : 'Google Publisher Center'
+        'Google-Site-Verification'     : 'Google Site Verification'
 
-        # TODO: No documentation found so far. GUESS: This is a Google thing.
+  # TODO: No documentation found so far. GUESS: This is a Google thing.
         'Google-Adwords-DisplayAds-WebRender'  : 'Google Adwords DisplayAds WebRender'
         'Google-HotelAdsVerifier'              : 'Google Hotel Ads Verifier'
         'GoogleAssociationService'             : 'Google Association Service' # Fetches /.well-known/assetlinks.json from google-proxy-xxx-xxx-xxx-xxx.google.com.
@@ -420,8 +431,6 @@ config:
 
 # https://developers.google.com/search/docs/advanced/crawling/overview-google-crawlers?hl=en
 # Googlebot Desktop
-# Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Googlebot/2.1; +http://www.google.com/bot.html) Chrome/W.X.Y.Z Safari/537.36
-
 - test:
     input:
       user_agent_string: 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Googlebot/2.1; +http://www.google.com/bot.html) Chrome/75.0.3761.0 Safari/537.36'
@@ -785,8 +794,8 @@ config:
     - 'AgentName                           :    99999 :@ToolName'
     - 'AgentVersion                        :    99999 :"<<<null>>>"'
 
-  # https://stackoverflow.com/questions/20750191/google-plus-crawler/20751481
-  # This was the Google Plus Snippet bot
+# https://stackoverflow.com/questions/20750191/google-plus-crawler/20751481
+# This was the Google Plus Snippet bot
 - test:
     input:
       user_agent_string: 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/56.0.2924.87 Safari/537.36 Google (+https://developers.google.com/+/web/snippet/)'
@@ -904,7 +913,7 @@ config:
     - 'OperatingSystemName                 :    20000 :"Google Cloud"'
     - 'OperatingSystemVersion              :    20000 :"<<<null>>>"'
 
-#Google AppEngine apps
+# Google AppEngine apps
 - test:
     input:
       user_agent_string: 'AppEngine-Google; (+http://code.google.com/appengine; appid: s~king4proxy)'
@@ -987,9 +996,9 @@ config:
       AgentInformationUrl                  : 'http://code.google.com/appengine'
 
 
-  #AppEngine-Google; (+http://code.google.com/appengine; appid: s~loa10167767606076078)
-#AppEngine-Google; (+http://code.google.com/appengine; appid: s~magicscrollreader234)
-#AppEngine-Google; (+http://code.google.com/appengine; appid: s~misterhac)
+# AppEngine-Google; (+http://code.google.com/appengine; appid: s~loa10167767606076078)
+# AppEngine-Google; (+http://code.google.com/appengine; appid: s~magicscrollreader234)
+# AppEngine-Google; (+http://code.google.com/appengine; appid: s~misterhac)
 
 # Google shopping quality checks
 
@@ -1091,8 +1100,8 @@ config:
       AgentNameVersionMajor                : 'Google-Shopping-Quality ??'
       AgentInformationUrl                  : 'http://www.google.com/merchants/tos/extend/NL/tos.html'
 
-#TODO: gfe means the Google Front End
-#Mozilla/5.0 (Windows NT 6.1; WOW64; rv:43.0) Gecko/20100101 Firefox/43.0,gzip(gfe) (via shopping.google.com)
+# TODO: gfe means the Google Front End
+# Mozilla/5.0 (Windows NT 6.1; WOW64; rv:43.0) Gecko/20100101 Firefox/43.0,gzip(gfe) (via shopping.google.com)
 # https://support.google.com/webmasters/answer/1061943?hl=en
 # http://stackoverflow.com/questions/2862874/what-is-gzipgfe
 
@@ -1463,40 +1472,6 @@ config:
     - 'DeviceClass                         :   300021 :"Robot Mobile"'
 
 
-  #- test: # TODO: Figure out how to classify this one
-#    input:
-#      user_agent_string: 'Mozilla/5.0 (compatible) Feedfetcher-Google; (+http://www.google.com/feedfetcher.html)'
-#    expected:
-#      DeviceClass                          : 'Robot'
-#      DeviceName                           : 'Google Appengine'
-#      DeviceBrand                          : 'Google'
-#      OperatingSystemClass                 : 'Cloud'
-#      OperatingSystemName                  : 'Google Cloud'
-#      OperatingSystemVersion               : '??'
-#      OperatingSystemNameVersion           : 'Google Cloud ??'
-#      OperatingSystemNameVersionMajor      : 'Google Cloud ??'
-#      LayoutEngineClass                    : 'Unknown'
-#      LayoutEngineName                     : 'Unknown'
-#      LayoutEngineVersion                  : '??'
-#      LayoutEngineVersionMajor             : '??'
-#      AgentClass                           : 'Cloud Application'
-#      AgentName                            : 'Feedfetcher'
-#      AgentVersion                         : '??'
-#      AgentVersionMajor                    : '??'
-#      AgentNameVersion                     : 'Feedfetcher ??'
-#      AgentNameVersionMajor                : 'Feedfetcher ??'
-#      AgentInformationUrl                  : 'http://www.google.com/feedfetcher.html'
-#
-#- test: # TODO: Implement
-#    input:
-#      user_agent_string: 'Mozilla/5.0 (compatible; Google-Site-Verification/1.0)'
-#
-#
-#- test: # TODO: Implement
-#    input:
-#      user_agent_string: 'Mozilla/5.0 (compatible; Google-Structured-Data-Testing-Tool +https://search.google.com/structured-data/testing-tool)'
-#
-#
 ## https://support.google.com/adsense/answer/10532?hl=en
 ## https://support.google.com/adsense/answer/99376
 ## = Google Adsense Crawler
@@ -2424,3 +2399,504 @@ config:
       AgentVersionMajor                    : '??'
       AgentNameVersion                     : 'Google Business Link Verification ??'
       AgentNameVersionMajor                : 'Google Business Link Verification ??'
+
+# https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers
+# APIs-Google delivers webhook push notifications configured by developers in Google Cloud and Google Workspace APIs,
+# such as Pub/Sub push subscriptions and Google Drive resource change notifications.
+- test:
+    input:
+      User-Agent                           : 'APIs-Google; (+https://developers.google.com/webmasters/APIs-Google.html)'
+    expected:
+      DeviceClass                          : 'Robot'
+      DeviceName                           : 'Google Apis'
+      DeviceBrand                          : 'Google'
+      OperatingSystemClass                 : 'Cloud'
+      OperatingSystemName                  : 'Google Cloud'
+      OperatingSystemVersion               : '??'
+      OperatingSystemVersionMajor          : '??'
+      OperatingSystemNameVersion           : 'Google Cloud ??'
+      OperatingSystemNameVersionMajor      : 'Google Cloud ??'
+      LayoutEngineClass                    : 'Robot'
+      LayoutEngineName                     : 'Google APIs'
+      LayoutEngineVersion                  : '??'
+      LayoutEngineVersionMajor             : '??'
+      LayoutEngineNameVersion              : 'Google APIs ??'
+      LayoutEngineNameVersionMajor         : 'Google APIs ??'
+      AgentClass                           : 'Robot'
+      AgentName                            : 'Google APIs'
+      AgentVersion                         : '??'
+      AgentVersionMajor                    : '??'
+      AgentNameVersion                     : 'Google APIs ??'
+      AgentNameVersionMajor                : 'Google APIs ??'
+      AgentInformationUrl                  : 'https://developers.google.com/webmasters/APIs-Google.html'
+
+# https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers
+# The Chrome Web Store fetcher requests URLs that developers provide in the metadata of their Chrome extensions and themes.
+- test:
+    input:
+      User-Agent                           : 'Mozilla/5.0 (compatible; Google-CWS)'
+    expected:
+      DeviceClass                          : 'Robot'
+      DeviceName                           : 'Google Chrome WEB Store'
+      DeviceBrand                          : 'Google'
+      OperatingSystemClass                 : 'Cloud'
+      OperatingSystemName                  : 'Google Cloud'
+      OperatingSystemVersion               : '??'
+      OperatingSystemVersionMajor          : '??'
+      OperatingSystemNameVersion           : 'Google Cloud ??'
+      OperatingSystemNameVersionMajor      : 'Google Cloud ??'
+      LayoutEngineClass                    : 'Robot'
+      LayoutEngineName                     : 'Google Chrome Web Store'
+      LayoutEngineVersion                  : '??'
+      LayoutEngineVersionMajor             : '??'
+      LayoutEngineNameVersion              : 'Google Chrome Web Store ??'
+      LayoutEngineNameVersionMajor         : 'Google Chrome Web Store ??'
+      AgentClass                           : 'Robot'
+      AgentName                            : 'Google Chrome Web Store'
+      AgentVersion                         : '??'
+      AgentVersionMajor                    : '??'
+      AgentNameVersion                     : 'Google Chrome Web Store ??'
+      AgentNameVersionMajor                : 'Google Chrome Web Store ??'
+
+# https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers
+# Google-Agent is used by agents hosted on Google infrastructure to navigate the web and perform actions upon user request.
+# Mobile agent
+- test:
+    input:
+      User-Agent                           : 'Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.4.5.6 Mobile Safari/537.36 (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)'
+    expected:
+      DeviceClass                          : 'Robot Mobile'
+      DeviceName                           : 'Google Agent'
+      DeviceBrand                          : 'Google'
+      OperatingSystemClass                 : 'Cloud'
+      OperatingSystemName                  : 'Google Cloud'
+      OperatingSystemVersion               : '??'
+      OperatingSystemVersionMajor          : '??'
+      OperatingSystemNameVersion           : 'Google Cloud ??'
+      OperatingSystemNameVersionMajor      : 'Google Cloud ??'
+      LayoutEngineClass                    : 'Robot'
+      LayoutEngineName                     : 'Google Agent'
+      LayoutEngineVersion                  : '??'
+      LayoutEngineVersionMajor             : '??'
+      LayoutEngineNameVersion              : 'Google Agent ??'
+      LayoutEngineNameVersionMajor         : 'Google Agent ??'
+      AgentClass                           : 'Robot'
+      AgentName                            : 'Google Agent'
+      AgentVersion                         : '??'
+      AgentVersionMajor                    : '??'
+      AgentNameVersion                     : 'Google Agent ??'
+      AgentNameVersionMajor                : 'Google Agent ??'
+      AgentInformationUrl                  : 'https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent'
+
+# https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers
+# Google-Agent is used by agents hosted on Google infrastructure to navigate the web and perform actions upon user request. It uses IP ranges from user-triggered-agents.json.
+# Desktop agent
+- test:
+    input:
+      User-Agent                           : 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko; compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent) Chrome/123.4.5.6 Safari/537.36'
+    expected:
+      DeviceClass                          : 'Robot'
+      DeviceName                           : 'Google Agent'
+      DeviceBrand                          : 'Google'
+      OperatingSystemClass                 : 'Cloud'
+      OperatingSystemName                  : 'Google Cloud'
+      OperatingSystemVersion               : '??'
+      OperatingSystemVersionMajor          : '??'
+      OperatingSystemNameVersion           : 'Google Cloud ??'
+      OperatingSystemNameVersionMajor      : 'Google Cloud ??'
+      LayoutEngineClass                    : 'Robot'
+      LayoutEngineName                     : 'Google Agent'
+      LayoutEngineVersion                  : '??'
+      LayoutEngineVersionMajor             : '??'
+      LayoutEngineNameVersion              : 'Google Agent ??'
+      LayoutEngineNameVersionMajor         : 'Google Agent ??'
+      AgentClass                           : 'Robot'
+      AgentName                            : 'Google Agent'
+      AgentVersion                         : '??'
+      AgentVersionMajor                    : '??'
+      AgentNameVersion                     : 'Google Agent ??'
+      AgentNameVersionMajor                : 'Google Agent ??'
+      AgentInformationUrl                  : 'https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent'
+
+# https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers
+# Google Apps Script fetches external URLs and APIs on behalf of user-created scripts calling the UrlFetchApp service across Google Workspace. To report abusive requests, use the Report suspected abuse on Google Cloud form and include the full User-Agent string (with id: SCRIPT_ID), source IP address, and timestamp.
+- test:
+    input:
+      User-Agent                           : 'Mozilla/5.0 (compatible; Google-Apps-Script; beanserver; +https://script.google.com; id: SCRIPT_ID)'
+    expected:
+      DeviceClass                          : 'Desktop'
+      DeviceName                           : 'Google Docs'
+      DeviceBrand                          : 'Google'
+      OperatingSystemClass                 : 'Cloud'
+      OperatingSystemName                  : 'Google Cloud'
+      OperatingSystemVersion               : '??'
+      OperatingSystemVersionMajor          : '??'
+      OperatingSystemNameVersion           : 'Google Cloud ??'
+      OperatingSystemNameVersionMajor      : 'Google Cloud ??'
+      LayoutEngineClass                    : 'Cloud'
+      LayoutEngineName                     : 'Cloud'
+      LayoutEngineVersion                  : '??'
+      LayoutEngineVersionMajor             : '??'
+      LayoutEngineNameVersion              : 'Cloud ??'
+      LayoutEngineNameVersionMajor         : 'Cloud ??'
+      AgentClass                           : 'Cloud Application'
+      AgentName                            : 'Google Docs Script'
+      AgentVersion                         : '??'
+      AgentVersionMajor                    : '??'
+      AgentNameVersion                     : 'Google Docs Script ??'
+      AgentNameVersionMajor                : 'Google Docs Script ??'
+      AgentInformationUrl                  : 'https://script.google.com'
+
+# https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers
+# Google Cloud Tasks dispatches asynchronous HTTP requests and scheduled webhooks to target endpoints configured by developers in Cloud Tasks HTTP target queues.
+
+- test:
+    input:
+      User-Agent                           : 'Google-Cloud-Tasks'
+    expected:
+      DeviceClass                          : 'Robot'
+      DeviceName                           : 'Google Cloud Tasks'
+      DeviceBrand                          : 'Google'
+      OperatingSystemClass                 : 'Cloud'
+      OperatingSystemName                  : 'Google Cloud'
+      OperatingSystemVersion               : '??'
+      OperatingSystemVersionMajor          : '??'
+      OperatingSystemNameVersion           : 'Google Cloud ??'
+      OperatingSystemNameVersionMajor      : 'Google Cloud ??'
+      LayoutEngineClass                    : 'Robot'
+      LayoutEngineName                     : 'Google Cloud Tasks'
+      LayoutEngineVersion                  : '??'
+      LayoutEngineVersionMajor             : '??'
+      LayoutEngineNameVersion              : 'Google Cloud Tasks ??'
+      LayoutEngineNameVersionMajor         : 'Google Cloud Tasks ??'
+      AgentClass                           : 'Robot'
+      AgentName                            : 'Google Cloud Tasks'
+      AgentVersion                         : '??'
+      AgentVersionMajor                    : '??'
+      AgentNameVersion                     : 'Google Cloud Tasks ??'
+      AgentNameVersionMajor                : 'Google Cloud Tasks ??'
+
+# https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers
+# Google Image Proxy fetches external images embedded in emails and documents when a user opens them (for example,
+# images in emails on Gmail to protect users from image-based security and privacy risks).
+- test:
+    input:
+      User-Agent                           : 'Mozilla/5.0 (Windows NT 5.1; rv:11.0) Gecko Firefox/11.0 (via ggpht.com GoogleImageProxy)'
+    expected:
+      DeviceClass                          : 'Robot'
+      DeviceName                           : 'Google Image Proxy'
+      DeviceBrand                          : 'Google'
+      OperatingSystemClass                 : 'Cloud'
+      OperatingSystemName                  : 'Google Cloud'
+      OperatingSystemVersion               : '??'
+      OperatingSystemVersionMajor          : '??'
+      OperatingSystemNameVersion           : 'Google Cloud ??'
+      OperatingSystemNameVersionMajor      : 'Google Cloud ??'
+      LayoutEngineClass                    : 'Robot'
+      LayoutEngineName                     : 'Google Image Proxy'
+      LayoutEngineVersion                  : '??'
+      LayoutEngineVersionMajor             : '??'
+      LayoutEngineNameVersion              : 'Google Image Proxy ??'
+      LayoutEngineNameVersionMajor         : 'Google Image Proxy ??'
+      AgentClass                           : 'Robot'
+      AgentName                            : 'Google Image Proxy'
+      AgentVersion                         : '??'
+      AgentVersionMajor                    : '??'
+      AgentNameVersion                     : 'Google Image Proxy ??'
+      AgentNameVersionMajor                : 'Google Image Proxy ??'
+      AgentInformationUrl                  : 'ggpht.com'
+
+# https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers
+# The Google-Lens fetcher requests URLs that users provide when searching with Google Lens and Google Search (for example, submitting an image URL as input).
+
+- test:
+    input:
+      User-Agent                           : 'Google-Lens'
+    expected:
+      DeviceClass                          : 'Robot'
+      DeviceName                           : 'Google Lens'
+      DeviceBrand                          : 'Google'
+      OperatingSystemClass                 : 'Cloud'
+      OperatingSystemName                  : 'Google Cloud'
+      OperatingSystemVersion               : '??'
+      OperatingSystemVersionMajor          : '??'
+      OperatingSystemNameVersion           : 'Google Cloud ??'
+      OperatingSystemNameVersionMajor      : 'Google Cloud ??'
+      LayoutEngineClass                    : 'Robot'
+      LayoutEngineName                     : 'Google Lens'
+      LayoutEngineVersion                  : '??'
+      LayoutEngineVersionMajor             : '??'
+      LayoutEngineNameVersion              : 'Google Lens ??'
+      LayoutEngineNameVersionMajor         : 'Google Lens ??'
+      AgentClass                           : 'Robot'
+      AgentName                            : 'Google Lens'
+      AgentVersion                         : '??'
+      AgentVersionMajor                    : '??'
+      AgentNameVersion                     : 'Google Lens ??'
+      AgentNameVersionMajor                : 'Google Lens ??'
+
+# https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers
+# Google Messages fetcher is used to generate link previews for URLs sent in chat messages.
+
+- test:
+    input:
+      User-Agent                           : 'GoogleMessages'
+    expected:
+      DeviceClass                          : 'Robot'
+      DeviceName                           : 'Google Messages'
+      DeviceBrand                          : 'Google'
+      OperatingSystemClass                 : 'Cloud'
+      OperatingSystemName                  : 'Google Cloud'
+      OperatingSystemVersion               : '??'
+      OperatingSystemVersionMajor          : '??'
+      OperatingSystemNameVersion           : 'Google Cloud ??'
+      OperatingSystemNameVersionMajor      : 'Google Cloud ??'
+      LayoutEngineClass                    : 'Robot'
+      LayoutEngineName                     : 'Google Messages'
+      LayoutEngineVersion                  : '??'
+      LayoutEngineVersionMajor             : '??'
+      LayoutEngineNameVersion              : 'Google Messages ??'
+      LayoutEngineNameVersionMajor         : 'Google Messages ??'
+      AgentClass                           : 'Robot'
+      AgentName                            : 'Google Messages'
+      AgentVersion                         : '??'
+      AgentVersionMajor                    : '??'
+      AgentNameVersion                     : 'Google Messages ??'
+      AgentNameVersionMajor                : 'Google Messages ??'
+
+# https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers
+# The Google-Pinpoint fetcher requests individual URLs that Pinpoint users specified as sources for their personal collections of documents.
+
+- test:
+    input:
+      User-Agent                           : 'Google-Pinpoint'
+    expected:
+      DeviceClass                          : 'Robot'
+      DeviceName                           : 'Google Pinpoint'
+      DeviceBrand                          : 'Google'
+      OperatingSystemClass                 : 'Cloud'
+      OperatingSystemName                  : 'Google Cloud'
+      OperatingSystemVersion               : '??'
+      OperatingSystemVersionMajor          : '??'
+      OperatingSystemNameVersion           : 'Google Cloud ??'
+      OperatingSystemNameVersionMajor      : 'Google Cloud ??'
+      LayoutEngineClass                    : 'Robot'
+      LayoutEngineName                     : 'Google Pinpoint'
+      LayoutEngineVersion                  : '??'
+      LayoutEngineVersionMajor             : '??'
+      LayoutEngineNameVersion              : 'Google Pinpoint ??'
+      LayoutEngineNameVersionMajor         : 'Google Pinpoint ??'
+      AgentClass                           : 'Robot'
+      AgentName                            : 'Google Pinpoint'
+      AgentVersion                         : '??'
+      AgentVersionMajor                    : '??'
+      AgentNameVersion                     : 'Google Pinpoint ??'
+      AgentNameVersionMajor                : 'Google Pinpoint ??'
+
+# https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers
+# Google Publisher Center fetches and processes feeds that publishers explicitly supplied for use in Google News landing pages.
+- test:
+    input:
+      User-Agent                           : 'GoogleProducer; (+https://developers.google.com/search/docs/crawling-indexing/google-producer)'
+    expected:
+      DeviceClass                          : 'Robot'
+      DeviceName                           : 'Google Publisher Center'
+      DeviceBrand                          : 'Google'
+      OperatingSystemClass                 : 'Cloud'
+      OperatingSystemName                  : 'Google Cloud'
+      OperatingSystemVersion               : '??'
+      OperatingSystemVersionMajor          : '??'
+      OperatingSystemNameVersion           : 'Google Cloud ??'
+      OperatingSystemNameVersionMajor      : 'Google Cloud ??'
+      LayoutEngineClass                    : 'Robot'
+      LayoutEngineName                     : 'Google Publisher Center'
+      LayoutEngineVersion                  : '??'
+      LayoutEngineVersionMajor             : '??'
+      LayoutEngineNameVersion              : 'Google Publisher Center ??'
+      LayoutEngineNameVersionMajor         : 'Google Publisher Center ??'
+      AgentClass                           : 'Robot'
+      AgentName                            : 'Google Publisher Center'
+      AgentVersion                         : '??'
+      AgentVersionMajor                    : '??'
+      AgentNameVersion                     : 'Google Publisher Center ??'
+      AgentNameVersionMajor                : 'Google Publisher Center ??'
+      AgentInformationUrl                  : 'https://developers.google.com/search/docs/crawling-indexing/google-producer'
+
+# https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers
+# Upon user request, Google Read Aloud fetches and reads out web pages using text-to-speech (TTS).
+#  Mobile agent
+- test:
+    input:
+      User-Agent                           : 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Mobile Safari/537.36 (compatible; Google-Read-Aloud; +https://support.google.com/webmasters/answer/1061943)'
+    expected:
+      DeviceClass                          : 'Robot Mobile'
+      DeviceName                           : 'Google Android Mobile'
+      DeviceBrand                          : 'Google'
+      OperatingSystemClass                 : 'Mobile'
+      OperatingSystemName                  : 'Android'
+      OperatingSystemVersion               : '??'
+      OperatingSystemVersionMajor          : '??'
+      OperatingSystemNameVersion           : 'Android ??'
+      OperatingSystemNameVersionMajor      : 'Android ??'
+      LayoutEngineClass                    : 'Robot'
+      LayoutEngineName                     : 'Google Read Aloud'
+      LayoutEngineVersion                  : '??'
+      LayoutEngineVersionMajor             : '??'
+      LayoutEngineNameVersion              : 'Google Read Aloud ??'
+      LayoutEngineNameVersionMajor         : 'Google Read Aloud ??'
+      AgentClass                           : 'Robot'
+      AgentName                            : 'Google Read Aloud'
+      AgentVersion                         : '??'
+      AgentVersionMajor                    : '??'
+      AgentNameVersion                     : 'Google Read Aloud ??'
+      AgentNameVersionMajor                : 'Google Read Aloud ??'
+      AgentInformationUrl                  : 'https://support.google.com/webmasters/answer/1061943'
+
+# https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers
+# Upon user request, Google Read Aloud fetches and reads out web pages using text-to-speech (TTS).
+#  Desktop agent
+- test:
+    input:
+      User-Agent                           : 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36 (compatible; Google-Read-Aloud; +https://support.google.com/webmasters/answer/1061943)'
+    expected:
+      DeviceClass                          : 'Robot'
+      DeviceName                           : 'Google Linux Desktop'
+      DeviceBrand                          : 'Google'
+      OperatingSystemClass                 : 'Desktop'
+      OperatingSystemName                  : 'Linux'
+      OperatingSystemVersion               : '??'
+      OperatingSystemVersionMajor          : '??'
+      OperatingSystemNameVersion           : 'Linux ??'
+      OperatingSystemNameVersionMajor      : 'Linux ??'
+      LayoutEngineClass                    : 'Robot'
+      LayoutEngineName                     : 'Google Read Aloud'
+      LayoutEngineVersion                  : '??'
+      LayoutEngineVersionMajor             : '??'
+      LayoutEngineNameVersion              : 'Google Read Aloud ??'
+      LayoutEngineNameVersionMajor         : 'Google Read Aloud ??'
+      AgentClass                           : 'Robot'
+      AgentName                            : 'Google Read Aloud'
+      AgentVersion                         : '??'
+      AgentVersionMajor                    : '??'
+      AgentNameVersion                     : 'Google Read Aloud ??'
+      AgentNameVersionMajor                : 'Google Read Aloud ??'
+      AgentInformationUrl                  : 'https://support.google.com/webmasters/answer/1061943'
+
+
+# https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers
+# Google Site Verifier fetches Search Console verification tokens.
+- test:
+    input:
+      User-Agent                           : 'Mozilla/5.0 (compatible; Google-Site-Verification/1.0)'
+    expected:
+      DeviceClass                          : 'Robot'
+      DeviceName                           : 'Google Site Verification'
+      DeviceBrand                          : 'Google'
+      OperatingSystemClass                 : 'Cloud'
+      OperatingSystemName                  : 'Google Cloud'
+      OperatingSystemVersion               : '1.0'
+      OperatingSystemVersionMajor          : '1'
+      OperatingSystemNameVersion           : 'Google Cloud 1.0'
+      OperatingSystemNameVersionMajor      : 'Google Cloud 1'
+      LayoutEngineClass                    : 'Robot'
+      LayoutEngineName                     : 'Google Site Verification'
+      LayoutEngineVersion                  : '1.0'
+      LayoutEngineVersionMajor             : '1'
+      LayoutEngineNameVersion              : 'Google Site Verification 1.0'
+      LayoutEngineNameVersionMajor         : 'Google Site Verification 1'
+      AgentClass                           : 'Robot'
+      AgentName                            : 'Google Site Verification'
+      AgentVersion                         : '1.0'
+      AgentVersionMajor                    : '1'
+      AgentNameVersion                     : 'Google Site Verification 1.0'
+      AgentNameVersionMajor                : 'Google Site Verification 1'
+
+# https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers
+# Google Web Preview fetches web pages on demand to generate link preview thumbnails when users attach or share URLs in Google products such as Google Classroom.
+- test:
+    input:
+      User-Agent                           : 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko; Google Web Preview) Chrome/123.4.5.6 Safari/537.36'
+    expected:
+      DeviceClass                          : 'Robot'
+      DeviceName                           : 'Google'
+      DeviceBrand                          : 'Google'
+      DeviceFirmwareVersion                : 'Google'
+      DeviceVersion                        : 'Google Web Preview'
+      OperatingSystemClass                 : 'Cloud'
+      OperatingSystemName                  : 'Google Cloud'
+      OperatingSystemVersion               : '??'
+      OperatingSystemVersionMajor          : '??'
+      OperatingSystemNameVersion           : 'Google Cloud ??'
+      OperatingSystemNameVersionMajor      : 'Google Cloud ??'
+      LayoutEngineClass                    : 'Robot'
+      LayoutEngineName                     : 'Google Web Preview'
+      LayoutEngineVersion                  : '??'
+      LayoutEngineVersionMajor             : '??'
+      LayoutEngineNameVersion              : 'Google Web Preview ??'
+      LayoutEngineNameVersionMajor         : 'Google Web Preview ??'
+      AgentClass                           : 'Robot'
+      AgentName                            : 'Google Web Preview'
+      AgentVersion                         : '??'
+      AgentVersionMajor                    : '??'
+      AgentNameVersion                     : 'Google Web Preview ??'
+      AgentNameVersionMajor                : 'Google Web Preview ??'
+
+# https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers
+# The PageSpeed Insights user agent fetches web pages and their subresources when a user runs a performance and
+# quality audit in PageSpeed Insights (pagespeed.web.dev).
+# Mobile agent
+- test:
+    input:
+      User-Agent                           : 'Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.4.5.6 Mobile Safari/537.36 Chrome-Lighthouse'
+    expected:
+      DeviceClass                          : 'Robot'
+      DeviceName                           : 'Google Chrome Lighthouse'
+      DeviceBrand                          : 'Google'
+      OperatingSystemClass                 : 'Cloud'
+      OperatingSystemName                  : 'Cloud'
+      OperatingSystemVersion               : '??'
+      OperatingSystemVersionMajor          : '??'
+      OperatingSystemNameVersion           : 'Cloud ??'
+      OperatingSystemNameVersionMajor      : 'Cloud ??'
+      LayoutEngineClass                    : 'Robot'
+      LayoutEngineName                     : 'Chrome Lighthouse'
+      LayoutEngineVersion                  : '??'
+      LayoutEngineVersionMajor             : '??'
+      LayoutEngineNameVersion              : 'Chrome Lighthouse ??'
+      LayoutEngineNameVersionMajor         : 'Chrome Lighthouse ??'
+      AgentClass                           : 'Robot'
+      AgentName                            : 'Chrome Lighthouse'
+      AgentVersion                         : '??'
+      AgentVersionMajor                    : '??'
+      AgentNameVersion                     : 'Chrome Lighthouse ??'
+      AgentNameVersionMajor                : 'Chrome Lighthouse ??'
+
+# https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers
+# The PageSpeed Insights user agent fetches web pages and their subresources when a user runs a performance and
+# quality audit in PageSpeed Insights (pagespeed.web.dev).
+# Desktop agent
+- test:
+    input:
+      User-Agent                           : 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.4.5.6 Safari/537.36 Chrome-Lighthouse'
+    expected:
+      DeviceClass                          : 'Robot'
+      DeviceName                           : 'Google Chrome Lighthouse'
+      DeviceBrand                          : 'Google'
+      OperatingSystemClass                 : 'Cloud'
+      OperatingSystemName                  : 'Cloud'
+      OperatingSystemVersion               : '??'
+      OperatingSystemVersionMajor          : '??'
+      OperatingSystemNameVersion           : 'Cloud ??'
+      OperatingSystemNameVersionMajor      : 'Cloud ??'
+      LayoutEngineClass                    : 'Robot'
+      LayoutEngineName                     : 'Chrome Lighthouse'
+      LayoutEngineVersion                  : '??'
+      LayoutEngineVersionMajor             : '??'
+      LayoutEngineNameVersion              : 'Chrome Lighthouse ??'
+      LayoutEngineNameVersionMajor         : 'Chrome Lighthouse ??'
+      AgentClass                           : 'Robot'
+      AgentName                            : 'Chrome Lighthouse'
+      AgentVersion                         : '??'
+      AgentVersionMajor                    : '??'
+      AgentNameVersion                     : 'Chrome Lighthouse ??'
+      AgentNameVersionMajor                : 'Chrome Lighthouse ??'
