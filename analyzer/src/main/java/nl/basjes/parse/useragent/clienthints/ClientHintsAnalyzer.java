@@ -448,7 +448,7 @@ public class ClientHintsAnalyzer extends ClientHintsHeadersParser {
         versionList.forEach(v -> versionMap.put(v.getName(), v));
 
          // Ladybird is NOT the Blink engine.
-        if (versionMap.containsKey("ladybird")) {
+        if (versionMap.containsKey("Ladybird")) {
             CHROMIUMNAMES.forEach(versionMap::remove);
         }
 
