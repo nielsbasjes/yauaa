@@ -29,6 +29,9 @@ config:
         'AdsBot-Google'                : 'Google AdsBot'  #  (Checks Desktop web page ad quality)
         'Storebot-Google'              : 'Google Storebot'
         'GoogleOther'                  : 'Google Generic Crawler'
+        'GoogleOther-Image'            : 'Google Generic Crawler Images'
+        'GoogleOther-Video'            : 'Google Generic Crawler Videos'
+        'Google-CloudVertexBot'        : 'Google CloudVertexBot'
         'Googlebot-Image'              : 'Google Images'
         'Googlebot Image'              : 'Google Images'
         'Googlebot-News'               : 'Google News'
@@ -2900,3 +2903,147 @@ config:
       AgentVersionMajor                    : '??'
       AgentNameVersion                     : 'Chrome Lighthouse ??'
       AgentNameVersionMajor                : 'Chrome Lighthouse ??'
+
+# https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers
+# GoogleOther is the generic crawler that may be used by various product teams for fetching publicly accessible content from sites.
+# For example, it may be used for one-off crawls for internal research and development.
+- test:
+    input:
+      User-Agent                           : 'Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.4.5.6 Mobile Safari/537.36 (compatible; GoogleOther)'
+    expected:
+      DeviceClass                          : 'Robot Mobile'
+      DeviceName                           : 'Google Generic Crawler'
+      DeviceBrand                          : 'Google'
+      OperatingSystemClass                 : 'Cloud'
+      OperatingSystemName                  : 'Google Cloud'
+      OperatingSystemVersion               : '??'
+      OperatingSystemVersionMajor          : '??'
+      OperatingSystemNameVersion           : 'Google Cloud ??'
+      OperatingSystemNameVersionMajor      : 'Google Cloud ??'
+      LayoutEngineClass                    : 'Robot'
+      LayoutEngineName                     : 'Google Generic Crawler'
+      LayoutEngineVersion                  : '??'
+      LayoutEngineVersionMajor             : '??'
+      LayoutEngineNameVersion              : 'Google Generic Crawler ??'
+      LayoutEngineNameVersionMajor         : 'Google Generic Crawler ??'
+      AgentClass                           : 'Robot'
+      AgentName                            : 'Google Generic Crawler'
+      AgentVersion                         : '??'
+      AgentVersionMajor                    : '??'
+      AgentNameVersion                     : 'Google Generic Crawler ??'
+      AgentNameVersionMajor                : 'Google Generic Crawler ??'
+
+- test:
+    input:
+      User-Agent                           : 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; GoogleOther) Chrome/123.4.5.6 Safari/537.36'
+    expected:
+      DeviceClass                          : 'Robot'
+      DeviceName                           : 'Google Generic Crawler'
+      DeviceBrand                          : 'Google'
+      OperatingSystemClass                 : 'Cloud'
+      OperatingSystemName                  : 'Google Cloud'
+      OperatingSystemVersion               : '??'
+      OperatingSystemVersionMajor          : '??'
+      OperatingSystemNameVersion           : 'Google Cloud ??'
+      OperatingSystemNameVersionMajor      : 'Google Cloud ??'
+      LayoutEngineClass                    : 'Robot'
+      LayoutEngineName                     : 'Google Generic Crawler'
+      LayoutEngineVersion                  : '??'
+      LayoutEngineVersionMajor             : '??'
+      LayoutEngineNameVersion              : 'Google Generic Crawler ??'
+      LayoutEngineNameVersionMajor         : 'Google Generic Crawler ??'
+      AgentClass                           : 'Robot'
+      AgentName                            : 'Google Generic Crawler'
+      AgentVersion                         : '??'
+      AgentVersionMajor                    : '??'
+      AgentNameVersion                     : 'Google Generic Crawler ??'
+      AgentNameVersionMajor                : 'Google Generic Crawler ??'
+
+# https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers
+# GoogleOther-Image
+# Crawling preferences addressed to the GoogleOther-Image user agent don't affect any specific product, similar to GoogleOther.
+# GoogleOther-Image is the version of GoogleOther optimized for fetching publicly accessible image URLs.
+- test:
+    input:
+      User-Agent                           : 'GoogleOther-Image/1.0'
+    expected:
+      DeviceClass                          : 'Robot'
+      DeviceName                           : 'Google Generic Crawler Images'
+      DeviceBrand                          : 'Google'
+      OperatingSystemClass                 : 'Cloud'
+      OperatingSystemName                  : 'Google Cloud'
+      OperatingSystemVersion               : '1.0'
+      OperatingSystemVersionMajor          : '1'
+      OperatingSystemNameVersion           : 'Google Cloud 1.0'
+      OperatingSystemNameVersionMajor      : 'Google Cloud 1'
+      LayoutEngineClass                    : 'Robot'
+      LayoutEngineName                     : 'Google Generic Crawler Images'
+      LayoutEngineVersion                  : '1.0'
+      LayoutEngineVersionMajor             : '1'
+      LayoutEngineNameVersion              : 'Google Generic Crawler Images 1.0'
+      LayoutEngineNameVersionMajor         : 'Google Generic Crawler Images 1'
+      AgentClass                           : 'Robot'
+      AgentName                            : 'Google Generic Crawler Images'
+      AgentVersion                         : '1.0'
+      AgentVersionMajor                    : '1'
+      AgentNameVersion                     : 'Google Generic Crawler Images 1.0'
+      AgentNameVersionMajor                : 'Google Generic Crawler Images 1'
+
+# https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers
+# GoogleOther-Video
+# Crawling preferences addressed to the GoogleOther-Video user agent don't affect any specific product, similar to GoogleOther.
+# GoogleOther-Video is the version of GoogleOther optimized for fetching publicly accessible video URLs.
+- test:
+    input:
+      User-Agent                           : 'GoogleOther-Video/1.0'
+    expected:
+      DeviceClass                          : 'Robot'
+      DeviceName                           : 'Google Generic Crawler Videos'
+      DeviceBrand                          : 'Google'
+      OperatingSystemClass                 : 'Cloud'
+      OperatingSystemName                  : 'Google Cloud'
+      OperatingSystemVersion               : '1.0'
+      OperatingSystemVersionMajor          : '1'
+      OperatingSystemNameVersion           : 'Google Cloud 1.0'
+      OperatingSystemNameVersionMajor      : 'Google Cloud 1'
+      LayoutEngineClass                    : 'Robot'
+      LayoutEngineName                     : 'Google Generic Crawler Videos'
+      LayoutEngineVersion                  : '1.0'
+      LayoutEngineVersionMajor             : '1'
+      LayoutEngineNameVersion              : 'Google Generic Crawler Videos 1.0'
+      LayoutEngineNameVersionMajor         : 'Google Generic Crawler Videos 1'
+      AgentClass                           : 'Robot'
+      AgentName                            : 'Google Generic Crawler Videos'
+      AgentVersion                         : '1.0'
+      AgentVersionMajor                    : '1'
+      AgentNameVersion                     : 'Google Generic Crawler Videos 1.0'
+      AgentNameVersionMajor                : 'Google Generic Crawler Videos 1'
+
+# https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers
+# Google-CloudVertexBot
+# No explicitly defined useragent examples, just the substring.
+- test:
+    input:
+      User-Agent                           : 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Google-CloudVertexBot) Chrome/123.4.5.6 Safari/537.36'
+    expected:
+      DeviceClass                          : 'Robot'
+      DeviceName                           : 'Google CloudVertexBot'
+      DeviceBrand                          : 'Google'
+      OperatingSystemClass                 : 'Cloud'
+      OperatingSystemName                  : 'Google Cloud'
+      OperatingSystemVersion               : '??'
+      OperatingSystemVersionMajor          : '??'
+      OperatingSystemNameVersion           : 'Google Cloud ??'
+      OperatingSystemNameVersionMajor      : 'Google Cloud ??'
+      LayoutEngineClass                    : 'Robot'
+      LayoutEngineName                     : 'Google CloudVertexBot'
+      LayoutEngineVersion                  : '??'
+      LayoutEngineVersionMajor             : '??'
+      LayoutEngineNameVersion              : 'Google CloudVertexBot ??'
+      LayoutEngineNameVersionMajor         : 'Google CloudVertexBot ??'
+      AgentClass                           : 'Robot'
+      AgentName                            : 'Google CloudVertexBot'
+      AgentVersion                         : '??'
+      AgentVersionMajor                    : '??'
+      AgentNameVersion                     : 'Google CloudVertexBot ??'
+      AgentNameVersionMajor                : 'Google CloudVertexBot ??'
