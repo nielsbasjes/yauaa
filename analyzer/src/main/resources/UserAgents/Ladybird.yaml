@@ -1,0 +1,167 @@
+# yaml-language-server: $schema=https://yauaa.basjes.nl/v1/YauaaConfig.json
+#
+# Yet Another UserAgent Analyzer
+# Copyright (C) 2013-2026 Niels Basjes
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+# https://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an AS IS BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+config:
+
+# From the Ladybird site https://ladybird.org/ :
+#   A truly independent web browser
+#   Ladybird is a new browser engine built from scratch, backed by a 501(c)(3) non-profit.
+# So even though it contains "Chrome" and "Chromium" the Layout Engine is a new one: Ladybird
+
+- matcher:
+    variable:
+    - 'LadybirdVersion                      :agent.product.name="Ladybird"^.version'
+    extract:
+    - 'LayoutEngineClass                   :     2150 :"Browser"'
+    - 'LayoutEngineName                    :     2150 :"Ladybird"'
+    - 'LayoutEngineVersion                 :     2150 :@LadybirdVersion'
+    - 'AgentClass                          :     2150 :"Browser"'
+    - 'AgentName                           :     2150 :"Ladybird"'
+    - 'AgentVersion                        :     2150 :@LadybirdVersion'
+
+- test:
+    input:
+      User-Agent                           : 'Mozilla/5.0 (X11; Linux x86_64) Ladybird/2026.48.1 AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.0.0 Safari/537.36'
+      Sec-Ch-Ua                            : '"Ladybird";v="2026", "Not_A Brand";v="8", "Chromium";v="153"'
+      Sec-Ch-Ua-Mobile                     : '?0'
+      Sec-Ch-Ua-Platform                   : '"Linux"'
+    expected:
+      DeviceClass                          : 'Desktop'
+      DeviceName                           : 'Linux Desktop'
+      DeviceBrand                          : 'Unknown'
+      DeviceCpu                            : 'Intel x86_64'
+      DeviceCpuBits                        : '64'
+      OperatingSystemClass                 : 'Desktop'
+      OperatingSystemName                  : 'Linux'
+      OperatingSystemVersion               : '??'
+      OperatingSystemVersionMajor          : '??'
+      OperatingSystemNameVersion           : 'Linux ??'
+      OperatingSystemNameVersionMajor      : 'Linux ??'
+      LayoutEngineClass                    : 'Browser'
+      LayoutEngineName                     : 'Ladybird'
+      LayoutEngineVersion                  : '2026.48.1'
+      LayoutEngineVersionMajor             : '2026'
+      LayoutEngineNameVersion              : 'Ladybird 2026.48.1'
+      LayoutEngineNameVersionMajor         : 'Ladybird 2026'
+      AgentClass                           : 'Browser'
+      AgentName                            : 'Ladybird'
+      AgentVersion                         : '2026.48.1'
+      AgentVersionMajor                    : '2026'
+      AgentNameVersion                     : 'Ladybird 2026.48.1'
+      AgentNameVersionMajor                : 'Ladybird 2026'
+      UAClientHintBrands_0_Brand           : 'Ladybird'
+      UAClientHintBrands_0_Version         : '2026'
+      UAClientHintBrands_1_Brand           : 'Chromium'
+      UAClientHintBrands_1_Version         : '153'
+      UAClientHintMobile                   : 'false'
+      UAClientHintPlatform                 : 'Linux'
+
+
+- test:
+    input:
+      User-Agent                           : 'Mozilla/5.0 (X11; Linux x86_64) Ladybird/2026.48.1 AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.0.0 Safari/537.36'
+    expected:
+      DeviceClass                          : 'Desktop'
+      DeviceName                           : 'Linux Desktop'
+      DeviceBrand                          : 'Unknown'
+      DeviceCpu                            : 'Intel x86_64'
+      DeviceCpuBits                        : '64'
+      OperatingSystemClass                 : 'Desktop'
+      OperatingSystemName                  : 'Linux'
+      OperatingSystemVersion               : '??'
+      OperatingSystemVersionMajor          : '??'
+      OperatingSystemNameVersion           : 'Linux ??'
+      OperatingSystemNameVersionMajor      : 'Linux ??'
+      LayoutEngineClass                    : 'Browser'
+      LayoutEngineName                     : 'Ladybird'
+      LayoutEngineVersion                  : '2026.48.1'
+      LayoutEngineVersionMajor             : '2026'
+      LayoutEngineNameVersion              : 'Ladybird 2026.48.1'
+      LayoutEngineNameVersionMajor         : 'Ladybird 2026'
+      AgentClass                           : 'Browser'
+      AgentName                            : 'Ladybird'
+      AgentVersion                         : '2026.48.1'
+      AgentVersionMajor                    : '2026'
+      AgentNameVersion                     : 'Ladybird 2026.48.1'
+      AgentNameVersionMajor                : 'Ladybird 2026'
+
+
+- test:
+    input:
+      User-Agent                           : 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Ladybird/2026.11.0 AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.0.0 Safari/537.36'
+      Sec-Ch-Ua                            : '"Ladybird";v="2026", "Not_A Brand";v="8", "Chromium";v="153"'
+      Sec-Ch-Ua-Mobile                     : '?0'
+      Sec-Ch-Ua-Platform                   : '"macOS"'
+    expected:
+      DeviceClass                          : 'Desktop'
+      DeviceName                           : 'Apple Macintosh'
+      DeviceBrand                          : 'Apple'
+      DeviceCpu                            : 'Intel'
+      DeviceCpuBits                        : '64'
+      OperatingSystemClass                 : 'Desktop'
+      OperatingSystemName                  : 'Mac OS'
+      OperatingSystemVersion               : '10.15.7'
+      OperatingSystemVersionMajor          : '10.15'
+      OperatingSystemNameVersion           : 'Mac OS 10.15.7'
+      OperatingSystemNameVersionMajor      : 'Mac OS 10.15'
+      LayoutEngineClass                    : 'Browser'
+      LayoutEngineName                     : 'Ladybird'
+      LayoutEngineVersion                  : '2026.11.0'
+      LayoutEngineVersionMajor             : '2026'
+      LayoutEngineNameVersion              : 'Ladybird 2026.11.0'
+      LayoutEngineNameVersionMajor         : 'Ladybird 2026'
+      AgentClass                           : 'Browser'
+      AgentName                            : 'Ladybird'
+      AgentVersion                         : '2026.11.0'
+      AgentVersionMajor                    : '2026'
+      AgentNameVersion                     : 'Ladybird 2026.11.0'
+      AgentNameVersionMajor                : 'Ladybird 2026'
+      UAClientHintBrands_0_Brand           : 'Ladybird'
+      UAClientHintBrands_0_Version         : '2026'
+      UAClientHintBrands_1_Brand           : 'Chromium'
+      UAClientHintBrands_1_Version         : '153'
+      UAClientHintMobile                   : 'false'
+      UAClientHintPlatform                 : 'macOS'
+
+
+- test:
+    input:
+      User-Agent                           : 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Ladybird/2026.11.0 AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.0.0 Safari/537.36'
+    expected:
+      DeviceClass                          : 'Desktop'
+      DeviceName                           : 'Apple Macintosh'
+      DeviceBrand                          : 'Apple'
+      DeviceCpu                            : 'Intel'
+      DeviceCpuBits                        : '64'
+      OperatingSystemClass                 : 'Desktop'
+      OperatingSystemName                  : 'Mac OS'
+      OperatingSystemVersion               : '10.15.7'
+      OperatingSystemVersionMajor          : '10.15'
+      OperatingSystemNameVersion           : 'Mac OS 10.15.7'
+      OperatingSystemNameVersionMajor      : 'Mac OS 10.15'
+      LayoutEngineClass                    : 'Browser'
+      LayoutEngineName                     : 'Ladybird'
+      LayoutEngineVersion                  : '2026.11.0'
+      LayoutEngineVersionMajor             : '2026'
+      LayoutEngineNameVersion              : 'Ladybird 2026.11.0'
+      LayoutEngineNameVersionMajor         : 'Ladybird 2026'
+      AgentClass                           : 'Browser'
+      AgentName                            : 'Ladybird'
+      AgentVersion                         : '2026.11.0'
+      AgentVersionMajor                    : '2026'
+      AgentNameVersion                     : 'Ladybird 2026.11.0'
+      AgentNameVersionMajor                : 'Ladybird 2026'

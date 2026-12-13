@@ -13,6 +13,7 @@ NEXT RELEASE
   - MistralAI-User and Meta-ExternalFetcher are now AgentClass `AI Agent` (by [Ana DuCristea](https://github.com/AnaCoda)).
   - Classify a list of Robots and Crawlers, improve Nutch detection (by [Adi Buchmann](https://github.com/abuchmann-ga))
   - Apple TV 4K (4th generation) (by [Mauro Piccotti](https://github.com/nonno))
+  - [Ladybird](https://ladybird.org) is a new browser with a new LayoutEngine
 
 v8.3.0
 ===
