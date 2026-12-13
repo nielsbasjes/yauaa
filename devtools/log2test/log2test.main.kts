@@ -17,7 +17,7 @@
  */
 
 @file:DependsOn("nl.basjes.parse.httpdlog:httpdlog-parser:6.0.0")
-@file:DependsOn("nl.basjes.parse.useragent:yauaa:8.3.0")
+@file:DependsOn("nl.basjes.parse.useragent:yauaa:8.3.0") // DONOTCOMMIT Because this will be replaced at startup
 @file:DependsOn("org.apache.logging.log4j:log4j-api:2.26.1")
 @file:DependsOn("org.apache.logging.log4j:log4j-core:2.26.1")
 @file:DependsOn("org.apache.logging.log4j:log4j-slf4j2-impl:2.26.1")
