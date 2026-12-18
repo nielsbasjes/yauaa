@@ -142,3 +142,17 @@ General considerations:
 To simplify it all I would
 - Ask for all of them (regardless if I say No above) because the browsers are currently in flux in what they put in these fields.
 - Persist all headers starting with `Sec-Ch-Ua` along with the `User-Agent`. The assumption is that later versions of browsers will change what they put in these fields which may yield possible analysis improvements.
+
+## Signature-Agent
+
+Some automated browsers send an ordinary browser User-Agent and a separate
+[Signature-Agent](https://datatracker.ietf.org/doc/draft-ietf-webbotauth-httpsig-protocol/) header.
+Pass it in the same request header map. It is independent of Client Hints.
+
+    requestHeaders.put("Signature-Agent", "\"https://chatgpt.com\"");
+
+For desktop Chrome this yields `AgentClass: AI Agent`, `AgentName: ChatGPT Agent` and `DeviceClass: Robot`.
+A single known origin (optionally labeled, e.g. `g="https://agent.bot.goog"`) can replace a
+Desktop, Mobile, Phone or Tablet identity. Other device classes keep their original classification.
+
+Anyone can send this header. Yauaa does not verify signatures. Never use this classification to grant access.
