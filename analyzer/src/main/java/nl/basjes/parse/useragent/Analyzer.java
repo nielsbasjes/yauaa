@@ -29,7 +29,8 @@ import static nl.basjes.parse.useragent.UserAgent.USERAGENT_HEADER;
 
 public interface Analyzer extends Serializable {
     /**
-     * Parses and analyzes the provided useragent string without looking at ClientHints
+     * Analyzes the User-Agent, optional Client Hints and any known Signature-Agent claim.
+     * A claimed identity is not proof of a valid HTTP message signature.
      * @param requestHeaders The map of all relevant request headers. This must include atleast the User-Agent.
      * @return An ImmutableUserAgent record that holds all of the results.
      */

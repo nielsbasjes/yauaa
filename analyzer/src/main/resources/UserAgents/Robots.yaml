@@ -20,6 +20,37 @@
 
 config:
 
+# Web Bot Auth claims for browser UAs. The origin identifies a claimed signer, not a verified request.
+# https://developers.openai.com/commerce/agent-access
+# https://developers.google.com/crawling/docs/crawlers-fetchers/allow-google-agent
+# https://crawler.exa.ai/
+# https://help.shopify.com/en/manual/intro-to-shopify/bots/cloudsurf
+# https://docs.arcjet.com/bot-protection/web-bot-auth/
+- lookup:
+    name: 'SignatureAgents'
+    map:
+      # Signing origin                         AgentClass | DeviceBrand | AgentName
+      'https://chatgpt.com'                  : 'AI Agent|Openai|ChatGPT Agent'
+      'https://agent.bot.goog'               : 'Robot|Google|Google Agent'
+      'https://assistbot.duckduckgo.com'     : 'AI Agent|DuckDuckGo|DuckAssistBot'
+      'https://bot.duckduckgo.com'           : 'Robot|DuckDuckGo|DuckDuckBot'
+      'https://api.manus.im'                 : 'AI Agent|Manus|Manus'
+      'https://muse.ai'                      : 'AI Agent|Meta|Meta Muse'
+      'https://exauser.crawler.exa.ai'       : 'AI Agent|Exa|ExaUser'
+      'https://crawler.exa.ai'               : 'Robot|Exa|ExaSearchBot'
+      'https://shap-user.parallel.ai'        : 'AI Agent|Parallel|Shap-User'
+      'https://shapbot.parallel.ai'          : 'Robot|Parallel|ShapBot'
+      'https://you.com'                      : 'Robot|You.com|YouBot'
+      'https://liner-user.liner.com'         : 'AI Agent|Liner|Liner-User'
+      'https://liner-bot.liner.com'          : 'Robot|Liner|LinerBot'
+      'https://context7.com'                 : 'Robot|Context7|Context7'
+      'https://ahrefs.com'                   : 'Robot|Ahrefs|AhrefsBot'
+      'https://cloudsurf.shopify.io'         : 'AI Agent|Shopify|Shopify Cloudsurf'
+      'https://www.browserbase.com'          : 'Robot|Browserbase|Browserbase'
+      'https://www.kernel.sh'                : 'Robot|Kernel|Kernel'
+      'https://search.bot.kernel.sh'         : 'Robot|Kernel|Kernel Search'
+      'https://web-bot-auth.cloudflare-browser-rendering-085.workers.dev' : 'Robot|Cloudflare|Cloudflare Browser Rendering'
+
 # These are known robots that do not have words like bot, crawler, spider in their name.
 - lookup:
     name: 'NamedRobots'
