@@ -54,6 +54,22 @@ public class AnalyzerBenchmarks {
         }
     }
 
+    @State(Scope.Benchmark)
+    public static class CachedState {
+        final UserAgentAnalyzer uaa = UserAgentAnalyzer.newBuilder().withCache(10).hideMatcherLoadStats().build();
+        final String userAgent = "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)";
+
+        public CachedState() {
+            uaa.parse(userAgent);
+        }
+    }
+
+    @Benchmark
+    @OutputTimeUnit(TimeUnit.NANOSECONDS)
+    public UserAgent cachedUserAgent(CachedState state) {
+        return state.uaa.parse(state.userAgent);
+    }
+
     @Benchmark
     public UserAgent android6Chrome46(ThreadState state) {
         return state.uaa.parse("Mozilla/5.0 (Linux; Android 6.0; Nexus 6 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) " +
