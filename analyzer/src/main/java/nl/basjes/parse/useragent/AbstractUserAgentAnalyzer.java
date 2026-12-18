@@ -216,7 +216,8 @@ public abstract class AbstractUserAgentAnalyzer extends AbstractUserAgentAnalyze
             cleanedHeaders.put(USERAGENT_HEADER, userAgent.getUserAgentString());
             for (Map.Entry<String, String> entry : userAgent.getHeaders().entrySet()) {
                 String headerName = entry.getKey();
-                if (isSupportedClientHintHeader(headerName)) {
+                if (isSupportedClientHintHeader(headerName) ||
+                    (SIGNATURE_AGENT_HEADER.equalsIgnoreCase(headerName) && signatureAgentLookup(entry.getValue()) != null)) {
                     cleanedHeaders.put(headerName.toLowerCase(Locale.ROOT), entry.getValue());
                 }
             }

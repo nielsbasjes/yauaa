@@ -90,6 +90,16 @@ abstract class AbstractParseServletGraphQlTests extends AbstractTestingBase {
     }
 
     @Test
+    public void testSignatureAgent() {
+        getGraphQLResponse(
+            "{ analyze(requestHeaders: {userAgent: \"" + TEST_USER_AGENT + "\", " +
+            "signatureAgent: \"\\\"https://chatgpt.com\\\"\"}) { agentName agentClass } }")
+            .statusCode(200)
+            .body("data.analyze.agentName", equalTo("ChatGPT Agent"))
+            .body("data.analyze.agentClass", equalTo("AI Agent"));
+    }
+
+    @Test
     public void testAnalyzeDirectField() {
         LOG.info("Testing GraphQL: direct field");
         getGraphQLResponse(
