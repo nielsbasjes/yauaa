@@ -19,6 +19,7 @@ package nl.basjes.parse.useragent;
 
 import org.junit.jupiter.api.Test;
 
+import java.util.HashMap;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -48,6 +49,40 @@ class TestSignatureAgent {
         assertEquals("Robot", google.getValue("AgentClass"));
         assertEquals("Google Agent", google.getValue("AgentName"));
         assertEquals("Chrome", analyzer.parse(Map.of("User-Agent", CHROME, "Accept", "*/*")).getValue("AgentName"));
+    }
+
+    @Test
+    void rejectedClaimsShareTheSameCacheEntry() {
+        Analyzer analyzer = UserAgentAnalyzer.newBuilder().withCache(10).build();
+        String atLimit = "a".repeat(256 - CHATGPT.length() - 1) + "=" + CHATGPT;
+        Map<String, String> headers = new HashMap<>();
+        headers.put("User-Agent", CHROME);
+        headers.put("Signature-Agent", atLimit);
+        assertEquals("ChatGPT Agent", analyzer.parse(headers).getValue("AgentName"));
+
+        headers.put("Signature-Agent", "a" + atLimit);
+        UserAgent browser = analyzer.parse(headers);
+        assertEquals("Chrome", browser.getValue("AgentName"));
+        headers.put("Signature-Agent", "\"https://unknown.example\"");
+        assertSame(browser, analyzer.parse(headers));
+        headers.put("Signature-Agent", null);
+        assertSame(browser, analyzer.parse(headers));
+    }
+
+    @Test
+    void incompleteLookupEntryLeavesBrowserUnchanged() {
+        Analyzer analyzer = UserAgentAnalyzerDirect.newBuilder()
+            .addYamlRule("""
+                config:
+                - lookup:
+                    name: 'SignatureAgents'
+                    map:
+                      'https://agent.example': 'AI Agent|Example'
+                """)
+            .build();
+        UserAgent agent = analyzer.parse(Map.of("User-Agent", CHROME, "Signature-Agent", "\"https://agent.example\""));
+        assertEquals("Chrome", agent.getValue("AgentName"));
+        assertEquals("Desktop", agent.getValue("DeviceClass"));
     }
 
     @Test
