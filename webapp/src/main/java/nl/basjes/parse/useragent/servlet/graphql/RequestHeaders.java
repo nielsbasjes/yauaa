@@ -20,6 +20,7 @@ package nl.basjes.parse.useragent.servlet.graphql;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.Accessors;
+import nl.basjes.parse.useragent.ParseSignatureAgent;
 import nl.basjes.parse.useragent.clienthints.parsers.ParseSecChUa;
 import nl.basjes.parse.useragent.clienthints.parsers.ParseSecChUaArch;
 import nl.basjes.parse.useragent.clienthints.parsers.ParseSecChUaBitness;
@@ -83,7 +84,7 @@ public class RequestHeaders {
     public Map<String, String> toMap() {
         Map<String, String> result = new TreeMap<>();
         result.put("User-Agent",                                        userAgent);
-        putIfNotNull(result, "Signature-Agent",                         signatureAgent);
+        putIfNotNull(result, ParseSignatureAgent.HEADER_FIELD,          signatureAgent);
         putIfNotNull(result, ParseSecChUa.HEADER_FIELD,                 secChUa);
         putIfNotNull(result, ParseSecChUaArch.HEADER_FIELD,             secChUaArch);
         putIfNotNull(result, ParseSecChUaBitness.HEADER_FIELD,          secChUaBitness);
