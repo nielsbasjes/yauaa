@@ -33,6 +33,7 @@ class TestSignatureAgent {
     @Test
     void separateClaimsInCache() {
         UserAgentAnalyzer analyzer = UserAgentAnalyzer.newBuilder().withCache(10).build();
+        assertEquals("signatureAgent", analyzer.getAllSupportedHeaders().get("Signature-Agent").getFieldName());
         assertFalse(analyzer.supportedClientHintHeaders().contains("Signature-Agent"));
         assertEquals("Chrome", analyzer.parse(CHROME).getValue("AgentName"));
         UserAgent chat = analyzer.parse(Map.of("User-Agent", CHROME, "signature-agent", CHATGPT));

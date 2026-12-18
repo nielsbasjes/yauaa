@@ -57,11 +57,9 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
-import java.util.regex.Pattern;
 
 import static nl.basjes.parse.useragent.UserAgent.DEVICE_CLASS;
 import static nl.basjes.parse.useragent.UserAgent.SET_ALL_FIELDS;
@@ -218,58 +216,13 @@ public abstract class AbstractUserAgentAnalyzerDirect implements Analyzer, Analy
 
             // Merge Client Hints before applying the claimed agent identity.
             userAgent = clientHintsAnalyzer.merge(this, userAgent, clientHints);
-            String signatureAgent = requestHeaders.get(SIGNATURE_AGENT_HEADER);
+            String signatureAgent = requestHeaders.get(ParseSignatureAgent.HEADER_FIELD);
             if (signatureAgent != null) {
-                applySignatureAgent(userAgent, signatureAgent);
+                ParseSignatureAgent.merge(this, userAgent, signatureAgent);
             }
         }
         userAgent = matchMaker.hardCodedPostProcessing(userAgent);
         return new ImmutableUserAgent(userAgent);
-    }
-
-    private static final Set<String> SIGNATURE_AGENT_DEVICES = Set.of("Desktop", "Mobile", "Phone", "Tablet");
-    static final String SIGNATURE_AGENT_HEADER = "Signature-Agent";
-
-    // A single quoted origin, optionally preceded by its signature label. Ignore ambiguous lists.
-    private static final Pattern SIGNATURE_AGENT = Pattern.compile(
-        "[ \\t]*(?:[a-z*][a-z0-9_.*-]*=)?\"(https://[A-Za-z0-9.-]+)\"[ \\t]*");
-
-    String signatureAgentLookup(String header) {
-        if (header == null || header.length() > 256) {
-            return null;
-        }
-        var match = SIGNATURE_AGENT.matcher(header);
-        if (!match.matches()) {
-            return null;
-        }
-        return getLookups().getOrDefault("SignatureAgents", Collections.emptyMap())
-            .get(match.group(1).toLowerCase(Locale.ROOT));
-    }
-
-    private void applySignatureAgent(MutableUserAgent userAgent, String header) {
-        // DeviceClass is always available, even when the caller only requests AgentName.
-        if (!SIGNATURE_AGENT_DEVICES.contains(userAgent.getValue(DEVICE_CLASS))) {
-            return;
-        }
-        String identity = signatureAgentLookup(header);
-        if (identity == null) {
-            return;
-        }
-        String[] fields = identity.split("\\|", 3);
-        if (fields.length != 3) {
-            return;
-        }
-        long confidence = userAgent.getConfidence(DEVICE_CLASS) + 1;
-        userAgent.setForced(DEVICE_CLASS, "Robot", confidence);
-        userAgent.setForced(UserAgent.DEVICE_BRAND, fields[1], confidence);
-        userAgent.setForced(UserAgent.DEVICE_NAME, fields[2], confidence);
-        userAgent.setForced(UserAgent.AGENT_CLASS, fields[0], confidence);
-        userAgent.setForced(UserAgent.AGENT_NAME, fields[2], confidence);
-        // The browser version belongs to the browser, not the agent operating it.
-        userAgent.get(UserAgent.AGENT_VERSION).reset();
-        userAgent.get(UserAgent.AGENT_VERSION_MAJOR).reset();
-        userAgent.get(UserAgent.AGENT_NAME_VERSION).reset();
-        userAgent.get(UserAgent.AGENT_NAME_VERSION_MAJOR).reset();
     }
 
     public List<String> supportedClientHintHeaders() {
@@ -303,11 +256,7 @@ public abstract class AbstractUserAgentAnalyzerDirect implements Analyzer, Analy
                 USERAGENT_HEADER_SPEC,
                 USERAGENT_HEADER_FIELDNAME
             ));
-        addHeaderSpecification(new HeaderSpecification(
-            SIGNATURE_AGENT_HEADER,
-            "https://datatracker.ietf.org/doc/draft-ietf-webbotauth-httpsig-protocol/",
-            "The claimed signing agent. Yauaa does not verify signatures.",
-            "signatureAgent"));
+        addHeaderSpecification(ParseSignatureAgent         .getHeaderSpecification());
         addHeaderSpecification(ParseSecChUa                .getHeaderSpecification());
         addHeaderSpecification(ParseSecChUaArch            .getHeaderSpecification());
         addHeaderSpecification(ParseSecChUaBitness         .getHeaderSpecification());
