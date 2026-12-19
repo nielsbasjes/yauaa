@@ -29,6 +29,12 @@ services:
       - xpack.security.enabled=false
       - discovery.type=single-node
       - cluster.name=Yauaa-Testing-ES-Cluster
+      - node.processors=8
+      # Single node development testing instance ... Below 2GB disk space is a reason to complain.
+      - cluster.routing.allocation.disk.watermark.low.max_headroom=2GB
+      - cluster.routing.allocation.disk.watermark.high.max_headroom=2GB
+      - cluster.routing.allocation.disk.watermark.flood_stage.max_headroom=2GB
+      - cluster.routing.allocation.disk.watermark.flood_stage.frozen.max_headroom=2GB
     ulimits:
       memlock:
         soft: -1
