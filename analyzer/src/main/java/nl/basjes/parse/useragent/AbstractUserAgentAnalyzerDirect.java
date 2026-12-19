@@ -183,7 +183,7 @@ public abstract class AbstractUserAgentAnalyzerDirect implements Analyzer, Analy
 
     /**
      * Parses and analyzes the provided useragent string
-     * @param requestHeaders A map of all useful request Headers: the "User-Agent" and all Client Hints: "Sec-Ch-Ua"*
+     * @param requestHeaders A map of all useful request Headers: User-Agent, Client Hints and Signature-Agent
      * @return An ImmutableUserAgent record that holds all the results.
      */
     @NonNull
@@ -214,8 +214,12 @@ public abstract class AbstractUserAgentAnalyzerDirect implements Analyzer, Analy
             // Then we check to see what ClientHints are available
             ClientHints clientHints = clientHintsAnalyzer.parse(requestHeaders);
 
-            // Lastly we modify the parsed userAgent with the found clientHints
+            // Merge Client Hints before applying the claimed agent identity.
             userAgent = clientHintsAnalyzer.merge(this, userAgent, clientHints);
+            String signatureAgent = requestHeaders.get(ParseSignatureAgent.HEADER_FIELD);
+            if (signatureAgent != null) {
+                ParseSignatureAgent.merge(this, userAgent, signatureAgent);
+            }
         }
         userAgent = matchMaker.hardCodedPostProcessing(userAgent);
         return new ImmutableUserAgent(userAgent);
@@ -252,6 +256,7 @@ public abstract class AbstractUserAgentAnalyzerDirect implements Analyzer, Analy
                 USERAGENT_HEADER_SPEC,
                 USERAGENT_HEADER_FIELDNAME
             ));
+        addHeaderSpecification(ParseSignatureAgent         .getHeaderSpecification());
         addHeaderSpecification(ParseSecChUa                .getHeaderSpecification());
         addHeaderSpecification(ParseSecChUaArch            .getHeaderSpecification());
         addHeaderSpecification(ParseSecChUaBitness         .getHeaderSpecification());
