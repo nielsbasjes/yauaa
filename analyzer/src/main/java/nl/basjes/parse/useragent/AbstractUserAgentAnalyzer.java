@@ -35,9 +35,6 @@ import static nl.basjes.parse.useragent.UserAgent.USERAGENT_HEADER;
 
 @DefaultSerializer(AbstractUserAgentAnalyzer.KryoSerializer.class)
 public abstract class AbstractUserAgentAnalyzer extends AbstractUserAgentAnalyzerDirect implements Serializable {
-    // Preserve the generated ID from before the parse(String) override.
-    private static final long serialVersionUID = -4787438039705088828L;
-
     public static final int DEFAULT_PARSE_CACHE_SIZE = 10000;
 
     protected int cacheSize = DEFAULT_PARSE_CACHE_SIZE;
