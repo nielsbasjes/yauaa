@@ -192,6 +192,18 @@ public abstract class AbstractUserAgentAnalyzer extends AbstractUserAgentAnalyze
 
     @NonNull
     @Override
+    public ImmutableUserAgent parse(String userAgentString) {
+        Map<String, ImmutableUserAgent> cache = parseCache;
+        if (cache == null || userAgentString == null) {
+            return super.parse(userAgentString);
+        }
+
+        // The string is already the cache key. Only build the mutable fields on a miss.
+        return cache.computeIfAbsent(userAgentString, ua -> super.parse(new MutableUserAgent(ua, getWantedFieldNames())));
+    }
+
+    @NonNull
+    @Override
     public ImmutableUserAgent parse(MutableUserAgent userAgent) {
         // Many caching implementations do not allow null keys and/or values
         if (userAgent == null || userAgent.getUserAgentString() == null) {

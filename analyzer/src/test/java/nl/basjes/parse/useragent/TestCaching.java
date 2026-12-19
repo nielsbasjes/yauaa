@@ -125,6 +125,29 @@ class TestCaching {
     }
 
     @Test
+    void testStringAndHeaderCacheKeys() {
+        UserAgentAnalyzer uaa = UserAgentAnalyzer.newBuilder().withCache(10).withField("AgentName").build();
+        Analyzer analyzer = uaa;
+        Map<String, String> headers = Map.of("User-Agent", USER_AGENT);
+        UserAgent first = analyzer.parse(USER_AGENT);
+        assertEquals("Chrome", first.getValue("AgentName"));
+        assertSame(first, analyzer.parse(headers));
+        assertNotSame(first, analyzer.parse(Map.of("User-Agent", USER_AGENT, "Sec-CH-UA-Mobile", "?1")));
+        assertSame(first, analyzer.parse(USER_AGENT));
+
+        uaa.clearCache();
+        UserAgent afterClear = analyzer.parse(headers);
+        assertNotSame(first, afterClear);
+        assertEquals(first, afterClear);
+        assertSame(afterClear, analyzer.parse(USER_AGENT));
+
+        UserAgent nullAgent = analyzer.parse((String) null);
+        uaa.disableCaching();
+        assertNotSame(afterClear, analyzer.parse(USER_AGENT));
+        assertSame(nullAgent, analyzer.parse((String) null));
+    }
+
+    @Test
     void testResultFromCacheMustBeIdentical() {
         UserAgentAnalyzer uaa = UserAgentAnalyzer
             .newBuilder()
