@@ -77,7 +77,7 @@ class TestSignatureAgent {
                 - lookup:
                     name: 'SignatureAgents'
                     map:
-                      'https://agent.example': 'AI Agent|Example'
+                      'https://agent.example': 'Example|AI Agent'
                 """)
             .build();
         UserAgent agent = analyzer.parse(Map.of("User-Agent", CHROME, "Signature-Agent", "\"https://agent.example\""));

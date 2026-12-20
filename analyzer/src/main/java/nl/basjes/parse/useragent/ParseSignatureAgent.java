@@ -70,12 +70,15 @@ public final class ParseSignatureAgent {
         if (fields.length != 3) {
             return;
         }
+        String deviceBrand = fields[0].trim();
+        String agentClass  = fields[1].trim();
+        String agentName   = fields[2].trim();
         long confidence = userAgent.getConfidence(DEVICE_CLASS) + 1;
         userAgent.setForced(DEVICE_CLASS, "Robot", confidence);
-        userAgent.setForced(UserAgent.DEVICE_BRAND, fields[1], confidence);
-        userAgent.setForced(UserAgent.DEVICE_NAME, fields[2], confidence);
-        userAgent.setForced(UserAgent.AGENT_CLASS, fields[0], confidence);
-        userAgent.setForced(UserAgent.AGENT_NAME, fields[2], confidence);
+        userAgent.setForced(UserAgent.DEVICE_BRAND, deviceBrand, confidence);
+        userAgent.setForced(UserAgent.DEVICE_NAME, agentName, confidence);
+        userAgent.setForced(UserAgent.AGENT_CLASS, agentClass, confidence);
+        userAgent.setForced(UserAgent.AGENT_NAME, agentName, confidence);
         // The browser version belongs to the browser, not the agent operating it.
         userAgent.get(UserAgent.AGENT_VERSION).reset();
         userAgent.get(UserAgent.AGENT_VERSION_MAJOR).reset();
