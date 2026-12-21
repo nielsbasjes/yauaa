@@ -66,7 +66,7 @@ class TestYauaaProcessor {
 
         UserAgentAnalyzer userAgentAnalyzer = UserAgentAnalyzer.newBuilder().build();
         YauaaProcessor      processor = new YauaaProcessor("tag", "description", fieldToHeaderMapping, TARGET_FIELD, userAgentAnalyzer);
-        Map<String, Object> data      = processor.execute(ingestDocument).getSourceAndMetadata();
+        Map<String, Object> data      = processor.execute(ingestDocument).getCtxMap();
 
         MatcherAssert.assertThat(data, hasKey(TARGET_FIELD));
 
@@ -126,7 +126,7 @@ class TestYauaaProcessor {
             .addYamlRule("config:\n- matcher:\n    extract:\n      - 'FirstProductName     : 1 :agent.(1)product.(1)name'\n")
             .build();
         YauaaProcessor      processor = new YauaaProcessor("tag", "description", fieldToHeaderMapping, TARGET_FIELD, userAgentAnalyzer);
-        Map<String, Object> data      = processor.execute(ingestDocument).getSourceAndMetadata();
+        Map<String, Object> data      = processor.execute(ingestDocument).getCtxMap();
 
         MatcherAssert.assertThat(data, hasKey(TARGET_FIELD));
 
@@ -200,7 +200,7 @@ class TestYauaaProcessor {
                 "Chrome/53.0.2785.124 Mobile Safari/537.36");
         IngestDocument ingestDocument = new IngestDocument("index", "id", 42L, "Somewhere", VersionType.EXTERNAL, document);
 
-        Map<String, Object> data      = processor.execute(ingestDocument).getSourceAndMetadata();
+        Map<String, Object> data      = processor.execute(ingestDocument).getCtxMap();
 
         MatcherAssert.assertThat(data, hasKey(TARGET_FIELD));
 
