@@ -45,6 +45,9 @@ data class LogRecord(
     @set:Field("HTTP.HEADER:request.header.sec-ch-ua-platform")             var secChUaPlatform             : String? = null,
     @set:Field("HTTP.HEADER:request.header.sec-ch-ua-platform-version")     var secChUaPlatformVersion      : String? = null,
     @set:Field("HTTP.HEADER:request.header.sec-ch-ua-wow64")                var secChUaWow64                : String? = null,
+    @set:Field("HTTP.HEADER:request.header.Signature-Agent")                var signatureAgent              : String? = null,
+//    @set:Field("HTTP.HEADER:request.header.Signature-Input")                var signatureInput              : String? = null,
+//    @set:Field("HTTP.HEADER:request.header.Signature")                      var signature                   : String? = null,
 ) : Comparable<LogRecord> {
     fun asHeadersMap(): Map<String, String> = TreeMap<String, String>().apply {
         userAgent               ?.let { put("User-Agent",                   it) }
@@ -59,6 +62,9 @@ data class LogRecord(
         secChUaPlatform         ?.let { put("Sec-Ch-Ua-Platform",           it) }
         secChUaPlatformVersion  ?.let { put("Sec-Ch-Ua-Platform-Version",   it) }
         secChUaWow64            ?.let { put("Sec-Ch-Ua-Wow64",              it) }
+        signatureAgent          ?.let { put("Signature-Agent",              it) }
+//        signatureInput          ?.let { put("Signature-Input",              it) }
+//        signature               ?.let { put("Signature",                    it) }
     }
 
     override fun compareTo(other: LogRecord): Int = compareValuesBy(
@@ -76,6 +82,9 @@ data class LogRecord(
         LogRecord::secChUaPlatform,
         LogRecord::secChUaPlatformVersion,
         LogRecord::secChUaWow64,
+        LogRecord::signatureAgent,
+//        LogRecord::signatureInput,
+//        LogRecord::signature,
     )
 }
 
