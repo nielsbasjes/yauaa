@@ -97,7 +97,7 @@ public class AnalyzeUseragentFunction extends ScalarFunction {
             extractedFields.addAll(userAgentAnalyzer.getAllPossibleFieldNamesSorted());
         }
         allAllowedHeaders.add(USERAGENT_HEADER);
-        allAllowedHeaders.addAll(userAgentAnalyzer.supportedClientHintHeaders());
+        allAllowedHeaders.addAll(userAgentAnalyzer.supportedExtraHeaders());
     }
 
     public Map<String, String> eval(String userAgentString) {

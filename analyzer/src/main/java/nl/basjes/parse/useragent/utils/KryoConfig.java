@@ -81,10 +81,10 @@ import nl.basjes.parse.useragent.calculate.FieldCalculator;
 import nl.basjes.parse.useragent.calculate.MacOSXMajorVersionCalculator;
 import nl.basjes.parse.useragent.calculate.MajorVersionCalculator;
 import nl.basjes.parse.useragent.calculate.VersionCleanupCalculator;
-import nl.basjes.parse.useragent.clienthints.ClientHintsAnalyzer;
 import nl.basjes.parse.useragent.config.AnalyzerConfig;
 import nl.basjes.parse.useragent.config.MatcherConfig;
 import nl.basjes.parse.useragent.config.TestCase;
+import nl.basjes.parse.useragent.extraheaders.ExtraHeadersAnalyzer;
 import nl.basjes.parse.useragent.parse.UserAgentTreeFlattener;
 import nl.basjes.parse.useragent.utils.springframework.util.LinkedCaseInsensitiveMap;
 
@@ -137,7 +137,7 @@ public final class KryoConfig {
         // This class
         kryo.register(AbstractUserAgentAnalyzerDirect.class);
 
-        ClientHintsAnalyzer.configureKryo(kryo);
+        ExtraHeadersAnalyzer.configureKryo(kryo);
 
         // The config classes
         kryo.register(MatcherConfig.class);

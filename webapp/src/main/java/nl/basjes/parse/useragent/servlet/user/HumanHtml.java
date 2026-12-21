@@ -182,7 +182,7 @@ public class HumanHtml {
                     sb.append("<tr><th>Usable header</th><th>Value</th></tr>");
                     List<String> showHeaders = new ArrayList<>();
                     showHeaders.add(USERAGENT_HEADER);
-                    showHeaders.addAll(parseService.getUserAgentAnalyzer().supportedClientHintHeaders());
+                    showHeaders.addAll(parseService.getUserAgentAnalyzer().supportedExtraHeaders());
                     for (String header : showHeaders) {
                         String value = requestHeaders.get(header);
                         if (value != null) {

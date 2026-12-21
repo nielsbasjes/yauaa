@@ -33,7 +33,7 @@ import static nl.basjes.parse.useragent.nifi.ParseUserAgent.HEADER_PREFIX;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 // CHECKSTYLE.OFF: ParenPad
-class TestParseUserAgentClientHints {
+class TestParseUserAgentParsedExtraHeaders {
 
     private TestRunner runner;
 

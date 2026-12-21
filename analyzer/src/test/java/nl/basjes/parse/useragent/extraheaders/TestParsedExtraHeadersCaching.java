@@ -15,7 +15,7 @@
  * limitations under the License.
  */
 
-package nl.basjes.parse.useragent.clienthints;
+package nl.basjes.parse.useragent.extraheaders;
 
 import nl.basjes.parse.useragent.UserAgent;
 import nl.basjes.parse.useragent.UserAgentAnalyzer;
@@ -35,9 +35,9 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @TestMethodOrder(MethodOrderer.MethodName.class)
-class TestClientHintsCaching {
+class TestParsedExtraHeadersCaching {
 
-    private static final Logger LOG = LogManager.getLogger(TestClientHintsCaching.class);
+    private static final Logger LOG = LogManager.getLogger(TestParsedExtraHeadersCaching.class);
 
     // ------------------------------------------
 
@@ -119,14 +119,14 @@ class TestClientHintsCaching {
 
     @Test
     void testCachingInitialization() {
-        ClientHintsHeadersParser parser = new ClientHintsHeadersParser();
+        ExtraHeadersParser parser = new ExtraHeadersParser();
         parser.setCacheSize(1);
         parser.initializeCache();
 
         assertEquals(1, parser.getCacheSize());
 
 
-        parser = new ClientHintsHeadersParser();
+        parser = new ExtraHeadersParser();
         parser.setCacheSize(0);
         parser.initializeCache();
 
@@ -135,7 +135,7 @@ class TestClientHintsCaching {
 
     @Test
     void testToString() {
-        ClientHintsHeadersParser parser = new ClientHintsHeadersParser();
+        ExtraHeadersParser parser = new ExtraHeadersParser();
         LOG.info("{}", parser);
 
         Map<String, String> requestHeaders = new TreeMap<>();
@@ -151,8 +151,8 @@ class TestClientHintsCaching {
         requestHeaders.put("SEC-CH-UA-Full-Version-List", "\" Not A;Brand\";v=\"99.0.0.0\", \"Chromium\";v=\"100.0.4896.75\", \"Google Chrome\";v=\"100.0.4896.75\"");
         requestHeaders.put("SEC-CH-UA-Platform", "\"Windows\"");
 
-        ClientHints clientHints = parser.parse(requestHeaders);
-        LOG.info("{}", clientHints);
-        assertTrue(clientHints.toString().contains("ClientHints.Brand(name=Google Chrome, version=100.0.4896.75)"));
+        ParsedExtraHeaders parsedExtraHeaders = parser.parse(requestHeaders);
+        LOG.info("{}", parsedExtraHeaders);
+        assertTrue(parsedExtraHeaders.toString().contains("ParsedExtraHeaders.Brand(name=Google Chrome, version=100.0.4896.75)"));
     }
 }

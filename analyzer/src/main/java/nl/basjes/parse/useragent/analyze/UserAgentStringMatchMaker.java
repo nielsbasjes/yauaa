@@ -94,7 +94,7 @@ import static nl.basjes.parse.useragent.UserAgent.WEBVIEW_APP_NAME_VERSION;
 import static nl.basjes.parse.useragent.UserAgent.WEBVIEW_APP_NAME_VERSION_MAJOR;
 import static nl.basjes.parse.useragent.UserAgent.WEBVIEW_APP_VERSION;
 import static nl.basjes.parse.useragent.UserAgent.WEBVIEW_APP_VERSION_MAJOR;
-import static nl.basjes.parse.useragent.clienthints.ClientHintsAnalyzer.extraDependenciesNeededByClientCalculator;
+import static nl.basjes.parse.useragent.extraheaders.ExtraHeadersAnalyzer.extraDependenciesNeededByClientCalculator;
 import static nl.basjes.parse.useragent.utils.YauaaVersion.logVersion;
 
 @DefaultSerializer(UserAgentStringMatchMaker.KryoSerializer.class)

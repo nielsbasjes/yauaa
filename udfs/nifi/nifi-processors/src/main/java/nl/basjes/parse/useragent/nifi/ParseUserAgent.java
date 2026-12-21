@@ -73,7 +73,7 @@ public class ParseUserAgent extends AbstractProcessor {
 
     private UserAgentAnalyzer uaa = null;
 
-    private static final List<String>             ALL_CLIENT_HINT_HEADERS_NAMES = new ArrayList<>();
+    private static final List<String>             ALL_EXTRA_HEADER_NAMES        = new ArrayList<>();
     private static final List<String>             ALL_FIELD_NAMES               = new ArrayList<>();
     private final        List<PropertyDescriptor> supportedPropertyDescriptors  = new ArrayList<>();
     private final        Map<String, String>      requestHeadersProperties      = new LinkedHashMap<>(); // Map<RequestHeaderProperty, RequestHeaderName>
@@ -93,7 +93,7 @@ public class ParseUserAgent extends AbstractProcessor {
                     .dropTests()
                     .build();
 
-                ALL_CLIENT_HINT_HEADERS_NAMES.addAll(analyzer.supportedClientHintHeaders());
+                ALL_EXTRA_HEADER_NAMES.addAll(analyzer.supportedExtraHeaders());
                 ALL_FIELD_NAMES.addAll(analyzer.getAllPossibleFieldNamesSorted());
             }
         }
@@ -104,7 +104,7 @@ public class ParseUserAgent extends AbstractProcessor {
         this.relationships = Collections.unmodifiableSet(relationshipsSet);
 
         requestHeadersProperties.put(HEADER_PREFIX + USERAGENT_HEADER.replaceAll("[^a-zA-Z0-9]", ""), USERAGENT_HEADER);
-        for (String headerName: ALL_CLIENT_HINT_HEADERS_NAMES) {
+        for (String headerName: ALL_EXTRA_HEADER_NAMES) {
             requestHeadersProperties.put(HEADER_PREFIX + headerName.replaceAll("[^a-zA-Z0-9]", ""), headerName);
         }
 

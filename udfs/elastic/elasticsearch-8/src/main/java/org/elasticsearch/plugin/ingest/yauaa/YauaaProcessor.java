@@ -116,7 +116,7 @@ public class YauaaProcessor extends AbstractProcessor {
 
             UserAgentAnalyzer userAgentAnalyzer = builder.build();
 
-            List<String> supportedHeaders = new ArrayList<>(userAgentAnalyzer.supportedClientHintHeaders());
+            List<String> supportedHeaders = new ArrayList<>(userAgentAnalyzer.supportedExtraHeaders());
             supportedHeaders.add(USERAGENT_HEADER);
             Map<String, String> fieldToHeaderMapping = new TreeMap<>();
             if (fieldToHeaderMappingConfig != null) {

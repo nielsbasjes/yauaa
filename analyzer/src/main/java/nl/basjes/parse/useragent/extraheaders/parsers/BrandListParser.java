@@ -15,10 +15,10 @@
  * limitations under the License.
  */
 
-package nl.basjes.parse.useragent.clienthints.parsers;
+package nl.basjes.parse.useragent.extraheaders.parsers;
 
 import lombok.Getter;
-import nl.basjes.parse.useragent.clienthints.ClientHints.Brand;
+import nl.basjes.parse.useragent.extraheaders.ParsedExtraHeaders.Brand;
 import nl.basjes.parse.useragent.parser.ClientHintsLexer;
 import nl.basjes.parse.useragent.parser.ClientHintsParser;
 import nl.basjes.parse.useragent.parser.ClientHintsParser.BrandContext;

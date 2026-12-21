@@ -15,15 +15,15 @@
  * limitations under the License.
  */
 
-package nl.basjes.parse.useragent.clienthints.parsers;
+package nl.basjes.parse.useragent.extraheaders.parsers;
 
 import nl.basjes.parse.useragent.AbstractUserAgentAnalyzerDirect.HeaderSpecification;
-import nl.basjes.parse.useragent.clienthints.ClientHints;
-
+import nl.basjes.parse.useragent.extraheaders.ParsedExtraHeaders;
 import org.jspecify.annotations.NonNull;
+
 import java.util.Map;
 
-public class ParseSecChUaWoW64 implements CHParser {
+public class ParseSecChUaWoW64 implements HeaderParser {
 
     public static final String HEADER_FIELD       = "Sec-CH-UA-WoW64";
     public static final String HEADER_SPEC_URL    = "https://wicg.github.io/ua-client-hints/#sec-ch-ua-wow64";
@@ -43,16 +43,16 @@ public class ParseSecChUaWoW64 implements CHParser {
 
     @NonNull
     @Override
-    public ClientHints parse(@NonNull Map<String, String> clientHintsHeaders, @NonNull ClientHints clientHints, @NonNull String headerName) {
-        String input = clientHintsHeaders.get(headerName);
+    public ParsedExtraHeaders parse(@NonNull Map<String, String> requestHeaders, @NonNull ParsedExtraHeaders extraHeaders, @NonNull String headerName) {
+        String input = requestHeaders.get(headerName);
         if (input == null) {
-            return clientHints;
+            return extraHeaders;
         }
         Boolean parsedBoolean = parseBoolean(input);
         if (parsedBoolean != null) {
-            clientHints.setWow64(parsedBoolean);
+            extraHeaders.setWow64(parsedBoolean);
         }
-        return clientHints;
+        return extraHeaders;
     }
 
     @NonNull

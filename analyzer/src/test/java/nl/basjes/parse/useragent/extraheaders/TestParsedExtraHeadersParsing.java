@@ -15,21 +15,21 @@
  * limitations under the License.
  */
 
-package nl.basjes.parse.useragent.clienthints;
+package nl.basjes.parse.useragent.extraheaders;
 
-import nl.basjes.parse.useragent.clienthints.ClientHints.Brand;
-import nl.basjes.parse.useragent.clienthints.parsers.CHParser;
-import nl.basjes.parse.useragent.clienthints.parsers.ParseSecChUa;
-import nl.basjes.parse.useragent.clienthints.parsers.ParseSecChUaArch;
-import nl.basjes.parse.useragent.clienthints.parsers.ParseSecChUaBitness;
-import nl.basjes.parse.useragent.clienthints.parsers.ParseSecChUaFormFactors;
-import nl.basjes.parse.useragent.clienthints.parsers.ParseSecChUaFullVersion;
-import nl.basjes.parse.useragent.clienthints.parsers.ParseSecChUaFullVersionList;
-import nl.basjes.parse.useragent.clienthints.parsers.ParseSecChUaMobile;
-import nl.basjes.parse.useragent.clienthints.parsers.ParseSecChUaModel;
-import nl.basjes.parse.useragent.clienthints.parsers.ParseSecChUaPlatform;
-import nl.basjes.parse.useragent.clienthints.parsers.ParseSecChUaPlatformVersion;
-import nl.basjes.parse.useragent.clienthints.parsers.ParseSecChUaWoW64;
+import nl.basjes.parse.useragent.extraheaders.ParsedExtraHeaders.Brand;
+import nl.basjes.parse.useragent.extraheaders.parsers.HeaderParser;
+import nl.basjes.parse.useragent.extraheaders.parsers.ParseSecChUa;
+import nl.basjes.parse.useragent.extraheaders.parsers.ParseSecChUaArch;
+import nl.basjes.parse.useragent.extraheaders.parsers.ParseSecChUaBitness;
+import nl.basjes.parse.useragent.extraheaders.parsers.ParseSecChUaFormFactors;
+import nl.basjes.parse.useragent.extraheaders.parsers.ParseSecChUaFullVersion;
+import nl.basjes.parse.useragent.extraheaders.parsers.ParseSecChUaFullVersionList;
+import nl.basjes.parse.useragent.extraheaders.parsers.ParseSecChUaMobile;
+import nl.basjes.parse.useragent.extraheaders.parsers.ParseSecChUaModel;
+import nl.basjes.parse.useragent.extraheaders.parsers.ParseSecChUaPlatform;
+import nl.basjes.parse.useragent.extraheaders.parsers.ParseSecChUaPlatformVersion;
+import nl.basjes.parse.useragent.extraheaders.parsers.ParseSecChUaWoW64;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.jspecify.annotations.NonNull;
@@ -50,16 +50,16 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @TestMethodOrder(MethodOrderer.MethodName.class)
-class TestClientHintsParsing {
+class TestParsedExtraHeadersParsing {
 
-    private static final Logger LOG = LogManager.getFormatterLogger(TestClientHintsParsing.class);
+    private static final Logger LOG = LogManager.getFormatterLogger(TestParsedExtraHeadersParsing.class);
     private static final Random RANDOM = new Random(42); // Repeatable random !
 
-    private static final CHParser DUMMY_PARSER = new CHParser() {
+    private static final HeaderParser DUMMY_PARSER = new HeaderParser() {
         @NonNull
         @Override
-        public ClientHints parse(@NonNull Map<String, String> clientHintsHeaders, @NonNull ClientHints clientHints, @NonNull String headerName) {
-            return new ClientHints();
+        public ParsedExtraHeaders parse(@NonNull Map<String, String> requestHeaders, @NonNull ParsedExtraHeaders extraHeaders, @NonNull String headerName) {
+            return new ParsedExtraHeaders();
         }
 
         @NonNull
@@ -84,8 +84,8 @@ class TestClientHintsParsing {
 
     @Test
     void testSecChUa1() {
-        ClientHints clientHints = parse(SEC_CH_UA, "\" Not A;Brand\";v=\"99\", \"Chromium\";v=\"99\", \"Google Chrome\";v=\"99\"");
-        List<Brand> brands = clientHints.getBrands();
+        ParsedExtraHeaders parsedExtraHeaders = parse(SEC_CH_UA, "\" Not A;Brand\";v=\"99\", \"Chromium\";v=\"99\", \"Google Chrome\";v=\"99\"");
+        List<Brand> brands = parsedExtraHeaders.getBrands();
         assertNotNull(brands);
         assertEquals(2, brands.size());
         assertEquals("Chromium",        brands.get(0).getName());
@@ -96,8 +96,8 @@ class TestClientHintsParsing {
 
     @Test
     void testSecChUa2() {
-        ClientHints clientHints = parse(SEC_CH_UA, "\"\\Not;A Brand\";v=\"99\", \"Google Chrome\";v=\"85\", \"Chromium\";v=\"85\"");
-        List<Brand> brands = clientHints.getBrands();
+        ParsedExtraHeaders parsedExtraHeaders = parse(SEC_CH_UA, "\"\\Not;A Brand\";v=\"99\", \"Google Chrome\";v=\"85\", \"Chromium\";v=\"85\"");
+        List<Brand> brands = parsedExtraHeaders.getBrands();
         assertNotNull(brands);
         assertEquals(2, brands.size());
         assertEquals("Google Chrome",   brands.get(0).getName());
@@ -108,8 +108,8 @@ class TestClientHintsParsing {
 
     @Test
     void testSecChUa3() {
-        ClientHints clientHints = parse(SEC_CH_UA, "\"Chrome\"; v=\"73\", \"(Not;Browser\"; v=\"12\"");
-        List<Brand> brands = clientHints.getBrands();
+        ParsedExtraHeaders parsedExtraHeaders = parse(SEC_CH_UA, "\"Chrome\"; v=\"73\", \"(Not;Browser\"; v=\"12\"");
+        List<Brand> brands = parsedExtraHeaders.getBrands();
         assertNotNull(brands);
         assertEquals(1, brands.size());
         assertEquals("Chrome",          brands.get(0).getName());
@@ -118,8 +118,8 @@ class TestClientHintsParsing {
 
     @Test
     void testSecChUa4() {
-        ClientHints clientHints = parse(SEC_CH_UA, "\"Chrome\"; v=\"73\", \"(Not;Browser\"; v=\"12\", \"Chromium\"; v=\"74\"");
-        List<Brand> brands = clientHints.getBrands();
+        ParsedExtraHeaders parsedExtraHeaders = parse(SEC_CH_UA, "\"Chrome\"; v=\"73\", \"(Not;Browser\"; v=\"12\", \"Chromium\"; v=\"74\"");
+        List<Brand> brands = parsedExtraHeaders.getBrands();
         assertNotNull(brands);
         assertEquals(2, brands.size());
         assertEquals("Chrome",          brands.get(0).getName());
@@ -130,8 +130,8 @@ class TestClientHintsParsing {
 
     @Test
     void testSecChUa5() {
-        ClientHints clientHints = parse(SEC_CH_UA, "\"(Not;Browser\"; v=\"12\", \"Chromium\"; v=\"73\"");
-        List<Brand> brands = clientHints.getBrands();
+        ParsedExtraHeaders parsedExtraHeaders = parse(SEC_CH_UA, "\"(Not;Browser\"; v=\"12\", \"Chromium\"; v=\"73\"");
+        List<Brand> brands = parsedExtraHeaders.getBrands();
         assertNotNull(brands);
         assertEquals(1, brands.size());
         assertEquals("Chromium",        brands.get(0).getName());
@@ -140,8 +140,8 @@ class TestClientHintsParsing {
 
     @Test
     void testSecChUa6() {
-        ClientHints clientHints = parse(SEC_CH_UA, "\"Chrome\"; v=\"73\", \"Xwebs mega\"; v=\"60\", \"Chromium\"; v=\"73\", \"(Not;Browser\"; v=\"12\"");
-        List<Brand> brands = clientHints.getBrands();
+        ParsedExtraHeaders parsedExtraHeaders = parse(SEC_CH_UA, "\"Chrome\"; v=\"73\", \"Xwebs mega\"; v=\"60\", \"Chromium\"; v=\"73\", \"(Not;Browser\"; v=\"12\"");
+        List<Brand> brands = parsedExtraHeaders.getBrands();
         assertNotNull(brands);
         assertEquals(3, brands.size());
         assertEquals("Chrome",          brands.get(0).getName());
@@ -155,8 +155,8 @@ class TestClientHintsParsing {
     @Test
     void testSecChUa7() {
         // From https://wicg.github.io/ua-client-hints/#examples
-        ClientHints clientHints = parse(SEC_CH_UA, "\"Examplary Browser\"; v=\"73\", \";Not?A.Brand\"; v=\"27\"");
-        List<Brand> brands = clientHints.getBrands();
+        ParsedExtraHeaders parsedExtraHeaders = parse(SEC_CH_UA, "\"Examplary Browser\"; v=\"73\", \";Not?A.Brand\"; v=\"27\"");
+        List<Brand> brands = parsedExtraHeaders.getBrands();
         assertNotNull(brands);
         assertEquals(1, brands.size());
         assertEquals("Examplary Browser",   brands.get(0).getName());
@@ -165,8 +165,8 @@ class TestClientHintsParsing {
 
     @Test
     void testSecChUa8() {
-        ClientHints clientHints = parse(SEC_CH_UA, "\"Examplary Browser\"; v=\"73\"");
-        List<Brand> brands = clientHints.getBrands();
+        ParsedExtraHeaders parsedExtraHeaders = parse(SEC_CH_UA, "\"Examplary Browser\"; v=\"73\"");
+        List<Brand> brands = parsedExtraHeaders.getBrands();
         assertNotNull(brands);
         assertEquals(1, brands.size());
         assertEquals("Examplary Browser",   brands.get(0).getName());
@@ -204,8 +204,8 @@ class TestClientHintsParsing {
 
     @Test
     void testSecChUaArch() {
-        ClientHints clientHints = parse(SEC_CH_UA_ARCH, "\"x86\"");
-        String architecture = clientHints.getArchitecture();
+        ParsedExtraHeaders parsedExtraHeaders = parse(SEC_CH_UA_ARCH, "\"x86\"");
+        String architecture = parsedExtraHeaders.getArchitecture();
         assertNotNull(architecture);
         assertEquals("x86", architecture);
     }
@@ -240,8 +240,8 @@ class TestClientHintsParsing {
 
     @Test
     void testSecChUaBitness() {
-        ClientHints clientHints = parse(SEC_CH_UA_BITNESS, "\"64\"");
-        String bitnessitecture = clientHints.getBitness();
+        ParsedExtraHeaders parsedExtraHeaders = parse(SEC_CH_UA_BITNESS, "\"64\"");
+        String bitnessitecture = parsedExtraHeaders.getBitness();
         assertNotNull(bitnessitecture);
         assertEquals("64", bitnessitecture);
     }
@@ -277,8 +277,8 @@ class TestClientHintsParsing {
 
     @Test
     void testSecChUaFormfactor() {
-        ClientHints clientHints = parse(SEC_CH_UA_FORMFACTORS, "\"Mobile\", \"EInk\"");
-        List<String> formFactors = clientHints.getFormFactors();
+        ParsedExtraHeaders parsedExtraHeaders = parse(SEC_CH_UA_FORMFACTORS, "\"Mobile\", \"EInk\"");
+        List<String> formFactors = parsedExtraHeaders.getFormFactors();
         assertNotNull(formFactors);
         assertTrue(formFactors.contains("Mobile"));
         assertTrue(formFactors.contains("EInk"));
@@ -315,8 +315,8 @@ class TestClientHintsParsing {
 
     @Test
     void testSecChUaFullVersion() {
-        ClientHints clientHints = parse(SEC_CH_UA_FULL_VERSION, "\"100.0.4896.75\"");
-        String architecture = clientHints.getFullVersion();
+        ParsedExtraHeaders parsedExtraHeaders = parse(SEC_CH_UA_FULL_VERSION, "\"100.0.4896.75\"");
+        String architecture = parsedExtraHeaders.getFullVersion();
         assertEquals("100.0.4896.75", architecture);
     }
 
@@ -341,8 +341,8 @@ class TestClientHintsParsing {
 
     @Test
     void testSecChUaFullVersionList() {
-        ClientHints clientHints = parse(SEC_CH_UA_FULL_VERSION_LIST, "\" Not A;Brand\";v=\"99.0.0.0\", \"Chromium\";v=\"99.0.4844.51\", \"Google Chrome\";v=\"99.0.4844.51\"");
-        List<Brand> brands = clientHints.getFullVersionList();
+        ParsedExtraHeaders parsedExtraHeaders = parse(SEC_CH_UA_FULL_VERSION_LIST, "\" Not A;Brand\";v=\"99.0.0.0\", \"Chromium\";v=\"99.0.4844.51\", \"Google Chrome\";v=\"99.0.4844.51\"");
+        List<Brand> brands = parsedExtraHeaders.getFullVersionList();
         assertNotNull(brands);
         assertEquals(2, brands.size());
         assertEquals("Chromium",        brands.get(0).getName());
@@ -353,21 +353,21 @@ class TestClientHintsParsing {
 
     @Test
     void testSecChUaFullVersionListMajorOnly() {
-        ClientHints clientHints = parse(SEC_CH_UA_FULL_VERSION_LIST, "\" Not A;Brand\";v=\"2\", \"Chromium\";v=\"2\", \"Google Chrome\";v=\"3\"");
-        List<Brand> brands = clientHints.getFullVersionList();
+        ParsedExtraHeaders parsedExtraHeaders = parse(SEC_CH_UA_FULL_VERSION_LIST, "\" Not A;Brand\";v=\"2\", \"Chromium\";v=\"2\", \"Google Chrome\";v=\"3\"");
+        List<Brand> brands = parsedExtraHeaders.getFullVersionList();
         assertNotNull(brands);
         assertEquals(2, brands.size());
         assertEquals("Chromium",        brands.get(0).getName());
         assertEquals("2",               brands.get(0).getVersion());
         assertEquals("Google Chrome",   brands.get(1).getName());
         assertEquals("3",               brands.get(1).getVersion());
-        LOG.info("%s", clientHints);
+        LOG.info("%s", parsedExtraHeaders);
     }
 
     @Test
     void testSecChUaFullVersionListExtraSpaces() {
-        ClientHints clientHints = parse(SEC_CH_UA_FULL_VERSION_LIST, "  \" Not A;Brand\"  ;   v=\"99.0.0.0\"  ,   \"Chromium\"  ;  v  =  \"99.0.4844.51\"   ,    \"Google Chrome\"   ;   v  =  \"99.0.4844.51\"   ");
-        List<Brand> brands = clientHints.getFullVersionList();
+        ParsedExtraHeaders parsedExtraHeaders = parse(SEC_CH_UA_FULL_VERSION_LIST, "  \" Not A;Brand\"  ;   v=\"99.0.0.0\"  ,   \"Chromium\"  ;  v  =  \"99.0.4844.51\"   ,    \"Google Chrome\"   ;   v  =  \"99.0.4844.51\"   ");
+        List<Brand> brands = parsedExtraHeaders.getFullVersionList();
         assertNotNull(brands);
         assertEquals(2, brands.size());
         assertEquals("Chromium",        brands.get(0).getName());
@@ -378,8 +378,8 @@ class TestClientHintsParsing {
 
     @Test
     void testSecChUaFullVersionListTinyVersion() {
-        ClientHints clientHints = parse(SEC_CH_UA_FULL_VERSION_LIST, "\"x\";v=\"x\"");
-        List<Brand> brands = clientHints.getFullVersionList();
+        ParsedExtraHeaders parsedExtraHeaders = parse(SEC_CH_UA_FULL_VERSION_LIST, "\"x\";v=\"x\"");
+        List<Brand> brands = parsedExtraHeaders.getFullVersionList();
         assertNotNull(brands);
         assertEquals(1, brands.size());
         assertEquals("x",               brands.get(0).getName());
@@ -399,8 +399,8 @@ class TestClientHintsParsing {
     @Test
     void testSecChUaFullVersionListOneQuoteVersion() {
         // The parser is a tad too forgiving and still accepts this.
-        ClientHints clientHints = parse(SEC_CH_UA_FULL_VERSION_LIST, "\"x\";v=\"x");
-        List<Brand> brands = clientHints.getFullVersionList();
+        ParsedExtraHeaders parsedExtraHeaders = parse(SEC_CH_UA_FULL_VERSION_LIST, "\"x\";v=\"x");
+        List<Brand> brands = parsedExtraHeaders.getFullVersionList();
         assertNotNull(brands);
         assertEquals(1, brands.size());
         assertEquals("x",               brands.get(0).getName());
@@ -443,15 +443,15 @@ class TestClientHintsParsing {
 
     @Test
     void testSecChUaMobileT() {
-        ClientHints clientHints = parse(SEC_CH_UA_MOBILE, "?1");
-        Boolean mobile = clientHints.getMobile();
+        ParsedExtraHeaders parsedExtraHeaders = parse(SEC_CH_UA_MOBILE, "?1");
+        Boolean mobile = parsedExtraHeaders.getMobile();
         assertEquals(TRUE, mobile);
     }
 
     @Test
     void testSecChUaMobileF() {
-        ClientHints clientHints = parse(SEC_CH_UA_MOBILE, "?0");
-        Boolean mobile = clientHints.getMobile();
+        ParsedExtraHeaders parsedExtraHeaders = parse(SEC_CH_UA_MOBILE, "?0");
+        Boolean mobile = parsedExtraHeaders.getMobile();
         assertEquals(FALSE, mobile);
     }
 
@@ -476,8 +476,8 @@ class TestClientHintsParsing {
 
     @Test
     void testSecChUaModel() {
-        ClientHints clientHints = parse(SEC_CH_UA_MODEL, "\"Nokia 7.2\"");
-        String model = clientHints.getModel();
+        ParsedExtraHeaders parsedExtraHeaders = parse(SEC_CH_UA_MODEL, "\"Nokia 7.2\"");
+        String model = parsedExtraHeaders.getModel();
         assertEquals("Nokia 7.2", model);
     }
 
@@ -517,15 +517,15 @@ class TestClientHintsParsing {
 
     @Test
     void testSecChUaPlatform() {
-        ClientHints clientHints = parse(SEC_CH_UA_PLATFORM, "\"Android\"");
-        String platform = clientHints.getPlatform();
+        ParsedExtraHeaders parsedExtraHeaders = parse(SEC_CH_UA_PLATFORM, "\"Android\"");
+        String platform = parsedExtraHeaders.getPlatform();
         assertEquals("Android", platform);
     }
 
     @Test
     void testSecChUaPlatformEmpty() {
-        ClientHints clientHints = parse(SEC_CH_UA_PLATFORM, "\"\"");
-        String platform = clientHints.getPlatform();
+        ParsedExtraHeaders parsedExtraHeaders = parse(SEC_CH_UA_PLATFORM, "\"\"");
+        String platform = parsedExtraHeaders.getPlatform();
         assertNull(platform);
     }
 
@@ -546,8 +546,8 @@ class TestClientHintsParsing {
 
     @Test
     void testSecChUaPlatformNull() {
-        ClientHints clientHints = parse(SEC_CH_UA_PLATFORM, null);
-        String platform = clientHints.getPlatform();
+        ParsedExtraHeaders parsedExtraHeaders = parse(SEC_CH_UA_PLATFORM, null);
+        String platform = parsedExtraHeaders.getPlatform();
         assertNull(platform);
     }
 
@@ -557,15 +557,15 @@ class TestClientHintsParsing {
 
     @Test
     void testSecChUaPlatformVersion() {
-        ClientHints clientHints = parse(SEC_CH_UA_PLATFORM_VERSION, "\"11\"");
-        String platform = clientHints.getPlatformVersion();
+        ParsedExtraHeaders parsedExtraHeaders = parse(SEC_CH_UA_PLATFORM_VERSION, "\"11\"");
+        String platform = parsedExtraHeaders.getPlatformVersion();
         assertEquals("11", platform);
     }
 
     @Test
     void testSecChUaPlatformVersionEmpty() {
-        ClientHints clientHints = parse(SEC_CH_UA_PLATFORM_VERSION, "\"\"");
-        String platform = clientHints.getPlatformVersion();
+        ParsedExtraHeaders parsedExtraHeaders = parse(SEC_CH_UA_PLATFORM_VERSION, "\"\"");
+        String platform = parsedExtraHeaders.getPlatformVersion();
         assertNull(platform);
     }
 
@@ -586,8 +586,8 @@ class TestClientHintsParsing {
 
     @Test
     void testSecChUaPlatformVersionNull() {
-        ClientHints clientHints = parse(SEC_CH_UA_PLATFORM_VERSION, null);
-        String platform = clientHints.getPlatformVersion();
+        ParsedExtraHeaders parsedExtraHeaders = parse(SEC_CH_UA_PLATFORM_VERSION, null);
+        String platform = parsedExtraHeaders.getPlatformVersion();
         assertNull(platform);
     }
 
@@ -597,15 +597,15 @@ class TestClientHintsParsing {
 
     @Test
     void testSecChUaWoW64T() {
-        ClientHints clientHints = parse(SEC_CH_UA_WOW64, "?1");
-        Boolean wow64 = clientHints.getWow64();
+        ParsedExtraHeaders parsedExtraHeaders = parse(SEC_CH_UA_WOW64, "?1");
+        Boolean wow64 = parsedExtraHeaders.getWow64();
         assertEquals(TRUE, wow64);
     }
 
     @Test
     void testSecChUaWoW64F() {
-        ClientHints clientHints = parse(SEC_CH_UA_WOW64, "?0");
-        Boolean wow64 = clientHints.getWow64();
+        ParsedExtraHeaders parsedExtraHeaders = parse(SEC_CH_UA_WOW64, "?0");
+        Boolean wow64 = parsedExtraHeaders.getWow64();
         assertEquals(FALSE, wow64);
     }
 
@@ -626,10 +626,9 @@ class TestClientHintsParsing {
 
 
     // ------------------------------------------
-
-    private ClientHints parse(Object headerobj, String value) {
+    private ParsedExtraHeaders parse(Object headerobj, String value) {
         String header = headerobj.toString();
-        ClientHintsHeadersParser parser = new ClientHintsHeadersParser();
+        ExtraHeadersParser parser = new ExtraHeadersParser();
         parser.initializeCache();
         Map<String, String> headers = new TreeMap<>();
         headers.put(header, value);

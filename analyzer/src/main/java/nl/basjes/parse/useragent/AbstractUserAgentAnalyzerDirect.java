@@ -31,23 +31,24 @@ import nl.basjes.parse.useragent.analyze.Matcher;
 import nl.basjes.parse.useragent.analyze.MatcherList;
 import nl.basjes.parse.useragent.analyze.MatchesList;
 import nl.basjes.parse.useragent.analyze.UserAgentStringMatchMaker;
-import nl.basjes.parse.useragent.clienthints.ClientHints;
-import nl.basjes.parse.useragent.clienthints.ClientHintsAnalyzer;
-import nl.basjes.parse.useragent.clienthints.parsers.ParseSecChUa;
-import nl.basjes.parse.useragent.clienthints.parsers.ParseSecChUaArch;
-import nl.basjes.parse.useragent.clienthints.parsers.ParseSecChUaBitness;
-import nl.basjes.parse.useragent.clienthints.parsers.ParseSecChUaFormFactors;
-import nl.basjes.parse.useragent.clienthints.parsers.ParseSecChUaFullVersion;
-import nl.basjes.parse.useragent.clienthints.parsers.ParseSecChUaFullVersionList;
-import nl.basjes.parse.useragent.clienthints.parsers.ParseSecChUaMobile;
-import nl.basjes.parse.useragent.clienthints.parsers.ParseSecChUaModel;
-import nl.basjes.parse.useragent.clienthints.parsers.ParseSecChUaPlatform;
-import nl.basjes.parse.useragent.clienthints.parsers.ParseSecChUaPlatformVersion;
-import nl.basjes.parse.useragent.clienthints.parsers.ParseSecChUaWoW64;
 import nl.basjes.parse.useragent.config.AnalyzerConfig;
 import nl.basjes.parse.useragent.config.AnalyzerConfigHolder;
 import nl.basjes.parse.useragent.config.ConfigLoader;
 import nl.basjes.parse.useragent.config.TestCase;
+import nl.basjes.parse.useragent.extraheaders.ExtraHeadersAnalyzer;
+import nl.basjes.parse.useragent.extraheaders.ParsedExtraHeaders;
+import nl.basjes.parse.useragent.extraheaders.parsers.ParseSecChUa;
+import nl.basjes.parse.useragent.extraheaders.parsers.ParseSecChUaArch;
+import nl.basjes.parse.useragent.extraheaders.parsers.ParseSecChUaBitness;
+import nl.basjes.parse.useragent.extraheaders.parsers.ParseSecChUaFormFactors;
+import nl.basjes.parse.useragent.extraheaders.parsers.ParseSecChUaFullVersion;
+import nl.basjes.parse.useragent.extraheaders.parsers.ParseSecChUaFullVersionList;
+import nl.basjes.parse.useragent.extraheaders.parsers.ParseSecChUaMobile;
+import nl.basjes.parse.useragent.extraheaders.parsers.ParseSecChUaModel;
+import nl.basjes.parse.useragent.extraheaders.parsers.ParseSecChUaPlatform;
+import nl.basjes.parse.useragent.extraheaders.parsers.ParseSecChUaPlatformVersion;
+import nl.basjes.parse.useragent.extraheaders.parsers.ParseSecChUaWoW64;
+import nl.basjes.parse.useragent.extraheaders.parsers.ParseSignatureAgent;
 import nl.basjes.parse.useragent.utils.KryoConfig;
 import nl.basjes.parse.useragent.utils.springframework.util.LinkedCaseInsensitiveMap;
 import org.jspecify.annotations.NonNull;
@@ -69,10 +70,11 @@ import static nl.basjes.parse.useragent.UserAgent.USERAGENT_HEADER_SPEC;
 import static nl.basjes.parse.useragent.UserAgent.USERAGENT_HEADER_SPEC_URL;
 import static nl.basjes.parse.useragent.config.ConfigLoader.DEFAULT_RESOURCES;
 import static nl.basjes.parse.useragent.utils.YauaaVersion.logVersion;
+
 @DefaultSerializer(AbstractUserAgentAnalyzerDirect.KryoSerializer.class)
 public abstract class AbstractUserAgentAnalyzerDirect implements Analyzer, AnalyzerConfigHolder, AnalyzerPreHeater, Serializable {
 
-    protected ClientHintsAnalyzer clientHintsAnalyzer = new ClientHintsAnalyzer();
+    protected ExtraHeadersAnalyzer extraHeadersAnalyzer = new ExtraHeadersAnalyzer();
     private UserAgentStringMatchMaker matchMaker;
 
     private AnalyzerConfig        analyzerConfig;
@@ -211,26 +213,30 @@ public abstract class AbstractUserAgentAnalyzerDirect implements Analyzer, Analy
 
         Map<String, String> requestHeaders = inputUserAgent.getHeaders();
         if (requestHeaders.size() > 1) {
-            // Then we check to see what ClientHints are available
-            ClientHints clientHints = clientHintsAnalyzer.parse(requestHeaders);
+            // Then we check to see what extra headers (like ClientHints) are available
+            ParsedExtraHeaders parsedExtraHeaders = extraHeadersAnalyzer.parse(requestHeaders);
 
-            // Merge Client Hints before applying the claimed agent identity.
-            userAgent = clientHintsAnalyzer.merge(this, userAgent, clientHints);
-            String signatureAgent = requestHeaders.get(ParseSignatureAgent.HEADER_FIELD);
-            if (signatureAgent != null) {
-                ParseSignatureAgent.merge(this, userAgent, signatureAgent);
-            }
+            // Merge insights from the extra headers before applying the claimed agent identity.
+            userAgent = extraHeadersAnalyzer.merge(this, userAgent, parsedExtraHeaders);
         }
         userAgent = matchMaker.hardCodedPostProcessing(userAgent);
         return new ImmutableUserAgent(userAgent);
     }
 
     public List<String> supportedClientHintHeaders() {
-        return clientHintsAnalyzer.supportedClientHintHeaders();
+        return extraHeadersAnalyzer.supportedClientHintHeaders();
     }
 
     public boolean isSupportedClientHintHeader(String header) {
-        return clientHintsAnalyzer.isSupportedClientHintHeader(header);
+        return extraHeadersAnalyzer.isSupportedClientHintHeader(header);
+    }
+
+    public List<String> supportedExtraHeaders() {
+        return extraHeadersAnalyzer.supportedExtraHeaders();
+    }
+
+    public boolean isSupportedExtraHeader(String header) {
+        return extraHeadersAnalyzer.isSupportedExtraHeader(header);
     }
 
     @AllArgsConstructor
@@ -292,6 +298,7 @@ public abstract class AbstractUserAgentAnalyzerDirect implements Analyzer, Analy
             pAnalyzerConfig,
             pShowMatcherStats,
             pDelayInitialization);
+        extraHeadersAnalyzer.initialize(analyzerConfig);
     }
 
     public <T extends AbstractUserAgentAnalyzerDirect> T cloneWithSharedAnalyzerConfig(boolean showMatcherStats, boolean delayInitialization) {
@@ -613,7 +620,7 @@ public abstract class AbstractUserAgentAnalyzerDirect implements Analyzer, Analy
     @Override
     public String toString() {
         return "AbstractUserAgentAnalyzerDirect{" +
-            "clientHintsAnalyzer=" + clientHintsAnalyzer +
+            "extraHeadersAnalyzer=" + extraHeadersAnalyzer +
             ", matchMaker=" + matchMaker +
             ", analyzerConfig=" + analyzerConfig +
             '}';

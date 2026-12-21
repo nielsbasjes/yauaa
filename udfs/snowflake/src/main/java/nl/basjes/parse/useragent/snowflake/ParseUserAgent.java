@@ -37,7 +37,7 @@ public class ParseUserAgent {
         ANALYZER = UserAgentAnalyzer.newBuilder().dropTests().immediateInitialization().build();
         ALL_ALLOWED_HEADERS = new ArrayList<>();
         ALL_ALLOWED_HEADERS.add(USERAGENT_HEADER);
-        ALL_ALLOWED_HEADERS.addAll(ANALYZER.supportedClientHintHeaders());
+        ALL_ALLOWED_HEADERS.addAll(ANALYZER.supportedExtraHeaders());
         ALL_ALLOWED_FIELDS = new ArrayList<>();
         ALL_ALLOWED_FIELDS.addAll(ANALYZER.getAllPossibleFieldNamesSorted());
     }

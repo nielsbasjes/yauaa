@@ -15,18 +15,18 @@
  * limitations under the License.
  */
 
-package nl.basjes.parse.useragent.clienthints.parsers;
+package nl.basjes.parse.useragent.extraheaders.parsers;
 
 import nl.basjes.parse.useragent.AbstractUserAgentAnalyzer.ClientHintsCacheInstantiator;
 import nl.basjes.parse.useragent.AbstractUserAgentAnalyzerDirect.HeaderSpecification;
-import nl.basjes.parse.useragent.clienthints.ClientHints;
-import nl.basjes.parse.useragent.clienthints.ClientHints.Brand;
-
+import nl.basjes.parse.useragent.extraheaders.ParsedExtraHeaders;
+import nl.basjes.parse.useragent.extraheaders.ParsedExtraHeaders.Brand;
 import org.jspecify.annotations.NonNull;
+
 import java.util.ArrayList;
 import java.util.Map;
 
-public class ParseSecChUaFullVersionList implements CHParser {
+public class ParseSecChUaFullVersionList implements HeaderParser {
 
     public static final String HEADER_FIELD       = "Sec-CH-UA-Full-Version-List";
     public static final String HEADER_SPEC_URL    = "https://wicg.github.io/ua-client-hints/#sec-ch-ua-full-version-list";
@@ -34,10 +34,6 @@ public class ParseSecChUaFullVersionList implements CHParser {
     public static final String FIELD_NAME         = "secChUaFullVersionList";
 
     private transient Map<String, ArrayList<Brand>> cache;
-
-    public ParseSecChUaFullVersionList() {
-        // Nothing to do right now
-    }
 
     @Override
     @SuppressWarnings("unchecked")
@@ -73,10 +69,10 @@ public class ParseSecChUaFullVersionList implements CHParser {
 
     @NonNull
     @Override
-    public ClientHints parse(@NonNull Map<String, String> clientHintsHeaders, @NonNull ClientHints clientHints, @NonNull String headerName) {
-        String input = clientHintsHeaders.get(headerName);
+    public ParsedExtraHeaders parse(@NonNull Map<String, String> requestHeaders, @NonNull ParsedExtraHeaders extraHeaders, @NonNull String headerName) {
+        String input = requestHeaders.get(headerName);
         if (input == null) {
-            return clientHints;
+            return extraHeaders;
         }
         // " Not A;Brand";v="99.0.0.0", "Chromium";v="99.0.4844.51", "Google Chrome";v="99.0.4844.51"
         ArrayList<Brand> brands;
@@ -88,9 +84,9 @@ public class ParseSecChUaFullVersionList implements CHParser {
         }
 
         if (!brands.isEmpty()) {
-            clientHints.setFullVersionList(brands);
+            extraHeaders.setFullVersionList(brands);
         }
-        return clientHints;
+        return extraHeaders;
     }
 
     @NonNull

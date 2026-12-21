@@ -15,15 +15,15 @@
  * limitations under the License.
  */
 
-package nl.basjes.parse.useragent.clienthints.parsers;
+package nl.basjes.parse.useragent.extraheaders.parsers;
 
 import nl.basjes.parse.useragent.AbstractUserAgentAnalyzerDirect.HeaderSpecification;
-import nl.basjes.parse.useragent.clienthints.ClientHints;
-
+import nl.basjes.parse.useragent.extraheaders.ParsedExtraHeaders;
 import org.jspecify.annotations.NonNull;
+
 import java.util.Map;
 
-public class ParseSecChUaFullVersion implements CHParser {
+public class ParseSecChUaFullVersion implements HeaderParser {
 
     public static final String HEADER_FIELD       = "Sec-CH-UA-Full-Version";
     public static final String HEADER_SPEC_URL    = "https://wicg.github.io/ua-client-hints/#sec-ch-ua-full-version";
@@ -46,13 +46,13 @@ public class ParseSecChUaFullVersion implements CHParser {
 
     @NonNull
     @Override
-    public ClientHints parse(@NonNull Map<String, String> clientHintsHeaders, @NonNull ClientHints clientHints, @NonNull String headerName) {
-        String input = clientHintsHeaders.get(headerName);
+    public ParsedExtraHeaders parse(@NonNull Map<String, String> requestHeaders, @NonNull ParsedExtraHeaders extraHeaders, @NonNull String headerName) {
+        String input = requestHeaders.get(headerName);
         String value = parseSfString(input);
         if (value != null && !value.isEmpty()) {
-            clientHints.setFullVersion(value);
+            extraHeaders.setFullVersion(value);
         }
-        return clientHints;
+        return extraHeaders;
     }
 
     @NonNull

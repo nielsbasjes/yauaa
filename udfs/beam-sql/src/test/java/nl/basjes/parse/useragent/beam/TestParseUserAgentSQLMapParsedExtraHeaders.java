@@ -46,9 +46,9 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 @Category(ValidatesRunner.class)
-public class TestParseUserAgentSQLMapClientHints implements Serializable {
+public class TestParseUserAgentSQLMapParsedExtraHeaders implements Serializable {
 
-    private static final Logger LOG = LogManager.getLogger(TestParseUserAgentSQLMapClientHints.class);
+    private static final Logger LOG = LogManager.getLogger(TestParseUserAgentSQLMapParsedExtraHeaders.class);
 
     @Rule
     public final transient TestPipeline pipeline = TestPipeline.create();

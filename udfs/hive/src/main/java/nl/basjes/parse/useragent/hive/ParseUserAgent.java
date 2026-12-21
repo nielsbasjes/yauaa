@@ -116,7 +116,7 @@ public class ParseUserAgent extends GenericUDF {
         fieldNames = userAgentAnalyzer.getAllPossibleFieldNamesSorted();
         allHeaders = new ArrayList<>();
         allHeaders.add(USERAGENT_HEADER);
-        allHeaders.addAll(userAgentAnalyzer.supportedClientHintHeaders());
+        allHeaders.addAll(userAgentAnalyzer.supportedExtraHeaders());
 
         // ================================
         // Define the output

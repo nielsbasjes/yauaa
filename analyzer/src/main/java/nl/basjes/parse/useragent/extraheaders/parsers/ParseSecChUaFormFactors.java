@@ -15,25 +15,21 @@
  * limitations under the License.
  */
 
-package nl.basjes.parse.useragent.clienthints.parsers;
+package nl.basjes.parse.useragent.extraheaders.parsers;
 
 import nl.basjes.parse.useragent.AbstractUserAgentAnalyzerDirect.HeaderSpecification;
-import nl.basjes.parse.useragent.clienthints.ClientHints;
-
+import nl.basjes.parse.useragent.extraheaders.ParsedExtraHeaders;
 import org.jspecify.annotations.NonNull;
+
 import java.util.ArrayList;
 import java.util.Map;
 
-public class ParseSecChUaFormFactors implements CHParser {
+public class ParseSecChUaFormFactors implements HeaderParser {
 
     public static final String HEADER_FIELD       = "Sec-CH-UA-Form-Factors";
     public static final String HEADER_SPEC_URL    = "https://wicg.github.io/ua-client-hints/#sec-ch-ua-form-factors";
     public static final String HEADER_SPEC        = "The Sec-CH-UA-Form-Factor request header field gives a server information about the user agent's form-factor.";
     public static final String FIELD_NAME         = "secChUaFormFactors";
-
-    public ParseSecChUaFormFactors() {
-        // Nothing to do right now
-    }
 
     //   From https://wicg.github.io/ua-client-hints/#http-ua-hints
     //
@@ -70,18 +66,18 @@ public class ParseSecChUaFormFactors implements CHParser {
 
     @NonNull
     @Override
-    public ClientHints parse(@NonNull Map<String, String> clientHintsHeaders, @NonNull ClientHints clientHints, @NonNull String headerName) {
-        String input = clientHintsHeaders.get(headerName);
+    public ParsedExtraHeaders parse(@NonNull Map<String, String> requestHeaders, @NonNull ParsedExtraHeaders extraHeaders, @NonNull String headerName) {
+        String input = requestHeaders.get(headerName);
         if (input == null) {
-            return clientHints;
+            return extraHeaders;
         }
         // "Mobile", "EInk"
         ArrayList<String> formFactors = parseSfList(input);
 
         if (!formFactors.isEmpty()) {
-            clientHints.setFormFactors(formFactors);
+            extraHeaders.setFormFactors(formFactors);
         }
-        return clientHints;
+        return extraHeaders;
     }
 
     @NonNull

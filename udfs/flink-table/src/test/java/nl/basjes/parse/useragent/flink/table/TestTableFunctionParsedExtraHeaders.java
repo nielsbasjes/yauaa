@@ -40,7 +40,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-class TestTableFunctionClientHints {
+class TestTableFunctionParsedExtraHeaders {
 
     public static DataStreamSource<Tuple6<String, String, String, String, String, String>> getTestAgentStream(StreamExecutionEnvironment env) {
         // Useragent, Expected DeviceClass, Expected AgentNameVersionMajor

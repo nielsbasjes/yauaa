@@ -15,7 +15,7 @@
  * limitations under the License.
  */
 
-package nl.basjes.parse.useragent.clienthints;
+package nl.basjes.parse.useragent.extraheaders;
 
 import com.esotericsoftware.kryo.Kryo;
 import lombok.AllArgsConstructor;
@@ -25,11 +25,11 @@ import nl.basjes.collections.prefixmap.StringPrefixMap;
 import nl.basjes.parse.useragent.AgentField.MutableAgentField;
 import nl.basjes.parse.useragent.UserAgent;
 import nl.basjes.parse.useragent.UserAgent.MutableUserAgent;
-import nl.basjes.parse.useragent.clienthints.ClientHints.Brand;
 import nl.basjes.parse.useragent.config.AnalyzerConfigHolder;
 import nl.basjes.parse.useragent.utils.VersionSplitter;
-
+import nl.basjes.parse.useragent.extraheaders.ParsedExtraHeaders.Brand;
 import org.jspecify.annotations.NonNull;
+
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -85,10 +85,11 @@ import static nl.basjes.parse.useragent.classify.DeviceClass.DESKTOP;
 import static nl.basjes.parse.useragent.classify.DeviceClass.MOBILE;
 import static nl.basjes.parse.useragent.classify.DeviceClass.PHONE;
 import static nl.basjes.parse.useragent.classify.DeviceClass.TABLET;
+import static nl.basjes.parse.useragent.extraheaders.parsers.ParseSignatureAgent.improveUsingRobotSignature;
 
-public class ClientHintsAnalyzer extends ClientHintsHeadersParser {
+public class ExtraHeadersAnalyzer extends ExtraHeadersParser {
 
-    public ClientHintsAnalyzer() {
+    public ExtraHeadersAnalyzer() {
         super();
     }
 
@@ -101,8 +102,8 @@ public class ClientHintsAnalyzer extends ClientHintsHeadersParser {
      */
     public static void configureKryo(Object kryoInstance) {
         Kryo kryo = (Kryo) kryoInstance;
-        kryo.register(ClientHintsAnalyzer.class);
-        ClientHintsHeadersParser.configureKryo(kryoInstance);
+        kryo.register(ExtraHeadersAnalyzer.class);
+        ExtraHeadersParser.configureKryo(kryoInstance);
     }
 
     // https://docs.microsoft.com/en-us/microsoft-edge/web-platform/how-to-detect-win11
@@ -156,26 +157,28 @@ public class ClientHintsAnalyzer extends ClientHintsHeadersParser {
         WINDOWS_VERSION_MAPPING.put("26",  new OSFields("Windows NT", "11",  "11", "Windows 11",  "Windows 11"));
     }
 
-    public MutableUserAgent merge(AnalyzerConfigHolder config, MutableUserAgent userAgent, ClientHints clientHints) {
-        setCHBrandVersionsList(userAgent, UACLIENT_HINT_BRANDS,             clientHints.getBrands());
-        setCHString(userAgent,            UACLIENT_HINT_ARCHITECTURE,       clientHints.getArchitecture());
-        setCHString(userAgent,            UACLIENT_HINT_BITNESS,            clientHints.getBitness());
-        setCHStringList(userAgent,        UACLIENT_HINT_FORMFACTORS,        clientHints.getFormFactors());
-        setCHString(userAgent,            UACLIENT_HINT_FULL_VERSION,       clientHints.getFullVersion());
-        setCHBrandVersionsList(userAgent, UACLIENT_HINT_FULL_VERSION_LIST,  clientHints.getFullVersionList());
-        setCHBoolean(userAgent,           UACLIENT_HINT_MOBILE,             clientHints.getMobile());
-        setCHString(userAgent,            UACLIENT_HINT_MODEL,              clientHints.getModel());
-        setCHString(userAgent,            UACLIENT_HINT_PLATFORM,           clientHints.getPlatform());
-        setCHString(userAgent,            UACLIENT_HINT_PLATFORM_VERSION,   clientHints.getPlatformVersion());
-        setCHBoolean(userAgent,           UACLIENT_HINT_WOW_64,             clientHints.getWow64());
+    public MutableUserAgent merge(AnalyzerConfigHolder config, MutableUserAgent userAgent, ParsedExtraHeaders parsedExtraHeaders) {
+        setCHBrandVersionsList(userAgent, UACLIENT_HINT_BRANDS,             parsedExtraHeaders.getBrands());
+        setCHString(userAgent,            UACLIENT_HINT_ARCHITECTURE,       parsedExtraHeaders.getArchitecture());
+        setCHString(userAgent,            UACLIENT_HINT_BITNESS,            parsedExtraHeaders.getBitness());
+        setCHStringList(userAgent,        UACLIENT_HINT_FORMFACTORS,        parsedExtraHeaders.getFormFactors());
+        setCHString(userAgent,            UACLIENT_HINT_FULL_VERSION,       parsedExtraHeaders.getFullVersion());
+        setCHBrandVersionsList(userAgent, UACLIENT_HINT_FULL_VERSION_LIST,  parsedExtraHeaders.getFullVersionList());
+        setCHBoolean(userAgent,           UACLIENT_HINT_MOBILE,             parsedExtraHeaders.getMobile());
+        setCHString(userAgent,            UACLIENT_HINT_MODEL,              parsedExtraHeaders.getModel());
+        setCHString(userAgent,            UACLIENT_HINT_PLATFORM,           parsedExtraHeaders.getPlatform());
+        setCHString(userAgent,            UACLIENT_HINT_PLATFORM_VERSION,   parsedExtraHeaders.getPlatformVersion());
+        setCHBoolean(userAgent,           UACLIENT_HINT_WOW_64,             parsedExtraHeaders.getWow64());
 
-        improveOperatingSystem(userAgent, clientHints);
-        improveMobileDeviceClass(userAgent, clientHints);
-        improveDeviceBrandName(userAgent, clientHints);
-        improveDeviceCPU(userAgent, clientHints);
-        improveLayoutEngineAndAgentInfo(config, userAgent, clientHints);
+        improveOperatingSystem(userAgent, parsedExtraHeaders);
+        improveMobileDeviceClass(userAgent, parsedExtraHeaders);
+        improveDeviceBrandName(userAgent, parsedExtraHeaders);
+        improveDeviceCPU(userAgent, parsedExtraHeaders);
+        improveLayoutEngineAndAgentInfo(config, userAgent, parsedExtraHeaders);
 
-        improveUsingBrandLookups(config, userAgent, clientHints);
+        improveUsingBrandLookups(config, userAgent, parsedExtraHeaders);
+
+        improveUsingRobotSignature(userAgent, parsedExtraHeaders);
 
         return userAgent;
     }
@@ -214,12 +217,12 @@ public class ClientHintsAnalyzer extends ClientHintsHeadersParser {
     }
 
 
-    public void improveMobileDeviceClass(MutableUserAgent userAgent, ClientHints clientHints) {
+    public void improveMobileDeviceClass(MutableUserAgent userAgent, ParsedExtraHeaders parsedExtraHeaders) {
         // Improve the Device Class if it is the vague "Mobile" thing.
-        if (clientHints.getMobile() != null) {
+        if (parsedExtraHeaders.getMobile() != null) {
             MutableAgentField deviceClass = userAgent.get(UserAgent.DEVICE_CLASS);
             if (MOBILE.getValue().equals(deviceClass.getValue())) {
-                if (TRUE.equals(clientHints.getMobile())) {
+                if (TRUE.equals(parsedExtraHeaders.getMobile())) {
                     deviceClass.setValue(PHONE.getValue(), deviceClass.getConfidence() + 1);
                 } else {
                     deviceClass.setValue(TABLET.getValue(), deviceClass.getConfidence() + 1);
@@ -244,21 +247,21 @@ public class ClientHintsAnalyzer extends ClientHintsHeadersParser {
         "Samsung Tablet"
     );
 
-    public void improveDeviceBrandName(MutableUserAgent userAgent, ClientHints clientHints) {
+    public void improveDeviceBrandName(MutableUserAgent userAgent, ParsedExtraHeaders parsedExtraHeaders) {
         // Improve the Device Brand/Name if it is unknown.
-        if (clientHints.getModel() != null) {
+        if (parsedExtraHeaders.getModel() != null) {
             MutableAgentField deviceName = userAgent.get(DEVICE_NAME);
             if (GENERIC_DEVICE_NAMES.contains(deviceName.getValue())) {
-                overrideValue(deviceName, clientHints.getModel());
+                overrideValue(deviceName, parsedExtraHeaders.getModel());
                 overrideValue(userAgent.get(DEVICE_BRAND), NULL_VALUE); // There is a calculator for the device brand
             }
         }
     }
 
-    public void improveDeviceCPU(MutableUserAgent userAgent, ClientHints clientHints) {
+    public void improveDeviceCPU(MutableUserAgent userAgent, ParsedExtraHeaders parsedExtraHeaders) {
         // Improve the Device CPU has a better value.
-        String architecture = clientHints.getArchitecture();
-        String bitness = clientHints.getBitness();
+        String architecture = parsedExtraHeaders.getArchitecture();
+        String bitness = parsedExtraHeaders.getBitness();
 
         if (bitness != null && !bitness.isEmpty()) {
             overrideValue(userAgent.get(DEVICE_CPU_BITS), bitness);
@@ -287,7 +290,7 @@ public class ClientHintsAnalyzer extends ClientHintsHeadersParser {
     }
 
 
-    public void improveOperatingSystem(MutableUserAgent userAgent, ClientHints clientHints) {
+    public void improveOperatingSystem(MutableUserAgent userAgent, ParsedExtraHeaders parsedExtraHeaders) {
         // Improve the OS info.
         // https://wicg.github.io/ua-client-hints/#sec-ch-ua-platform
         // The Sec-CH-UA-Platform request header field gives a server information about the platform on which
@@ -300,8 +303,8 @@ public class ClientHintsAnalyzer extends ClientHintsHeadersParser {
         // - "macOS"
         // - "Windows"
         // - "Unknown"
-        String platform = clientHints.getPlatform();
-        String platformVersion = clientHints.getPlatformVersion();
+        String platform = parsedExtraHeaders.getPlatform();
+        String platformVersion = parsedExtraHeaders.getPlatformVersion();
         if (platform != null && platformVersion != null && !platform.trim().isEmpty() && !platformVersion.trim().isEmpty()) {
 //            MutableAgentField osName    = (MutableAgentField) userAgent.get(UserAgent.OPERATING_SYSTEM_NAME);
             String majorVersion = VersionSplitter.getInstance().getSingleSplit(platformVersion, 1);
@@ -433,11 +436,11 @@ public class ClientHintsAnalyzer extends ClientHintsHeadersParser {
         CHROMIUMNAMES.add("Chrome");
     }
 
-    public void improveLayoutEngineAndAgentInfo(AnalyzerConfigHolder config, MutableUserAgent userAgent, ClientHints clientHints) {
+    public void improveLayoutEngineAndAgentInfo(AnalyzerConfigHolder config, MutableUserAgent userAgent, ParsedExtraHeaders parsedExtraHeaders) {
         // Improve the Agent info.
-        List<Brand> versionList = clientHints.getFullVersionList();
+        List<Brand> versionList = parsedExtraHeaders.getFullVersionList();
         if (versionList == null) {
-            versionList = clientHints.getBrands();
+            versionList = parsedExtraHeaders.getBrands();
         }
 
         if (versionList == null) {
@@ -661,8 +664,8 @@ public class ClientHintsAnalyzer extends ClientHintsHeadersParser {
         }
     }
 
-    public void improveUsingBrandLookups(AnalyzerConfigHolder config, MutableUserAgent userAgent, ClientHints clientHints) {
-        String model = clientHints.getModel();
+    public void improveUsingBrandLookups(AnalyzerConfigHolder config, MutableUserAgent userAgent, ParsedExtraHeaders parsedExtraHeaders) {
+        String model = parsedExtraHeaders.getModel();
         if (model == null || model.isEmpty()) {
             return;
         }
@@ -696,6 +699,9 @@ public class ClientHintsAnalyzer extends ClientHintsHeadersParser {
 
     public static Set<String> extraDependenciesNeededByClientCalculator(@NonNull Set<String> wantedFieldNames) {
         HashSet<String> result = new HashSet<>();
+
+        // ParseSignatureAgent always requires DEVICE_CLASS
+        result.add(DEVICE_CLASS);
 
         for (String wantedFieldName : wantedFieldNames) {
             Set<String> extraDependencies = EXTRA_FIELD_DEPENDENCIES.get(wantedFieldName);

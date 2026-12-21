@@ -15,7 +15,7 @@
  * limitations under the License.
  */
 
-package nl.basjes.parse.useragent.clienthints;
+package nl.basjes.parse.useragent.extraheaders;
 
 import nl.basjes.parse.useragent.Analyzer;
 import nl.basjes.parse.useragent.UserAgent.ImmutableUserAgent;
@@ -34,9 +34,9 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.fail;
 
 @TestMethodOrder(MethodOrderer.MethodName.class)
-class TestClientHintsAnalysis {
+class TestParsedExtraHeadersAnalysis {
 
-    private static final Logger LOG = LogManager.getLogger(TestClientHintsAnalysis.class);
+    private static final Logger LOG = LogManager.getLogger(TestParsedExtraHeadersAnalysis.class);
 
     public void assertValid(TestCase testCase, String testVariantName) {
         LOG.info("Checking \"{}\" ({})", testCase.getTestName(), testVariantName);

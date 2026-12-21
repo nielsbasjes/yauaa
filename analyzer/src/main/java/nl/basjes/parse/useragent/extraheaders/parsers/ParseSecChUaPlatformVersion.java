@@ -15,38 +15,42 @@
  * limitations under the License.
  */
 
-package nl.basjes.parse.useragent.clienthints.parsers;
+package nl.basjes.parse.useragent.extraheaders.parsers;
 
 import nl.basjes.parse.useragent.AbstractUserAgentAnalyzerDirect.HeaderSpecification;
-import nl.basjes.parse.useragent.clienthints.ClientHints;
-
+import nl.basjes.parse.useragent.extraheaders.ParsedExtraHeaders;
 import org.jspecify.annotations.NonNull;
+
 import java.util.Map;
 
-public class ParseSecChUaArch implements CHParser {
+public class ParseSecChUaPlatformVersion implements HeaderParser {
 
-    public static final String HEADER_FIELD       = "Sec-CH-UA-Arch";
-    public static final String HEADER_SPEC_URL    = "https://wicg.github.io/ua-client-hints/#sec-ch-ua-arch";
-    public static final String HEADER_SPEC        = "The Sec-CH-UA-Arch request header field gives a server information about the architecture of the platform on which a given user agent is executing.";
-    public static final String FIELD_NAME         = "secChUaArch";
+    public static final String HEADER_FIELD       = "Sec-CH-UA-Platform-Version";
+    public static final String HEADER_SPEC_URL    = "https://wicg.github.io/ua-client-hints/#sec-ch-ua-platform-version";
+    public static final String HEADER_SPEC        = "The Sec-CH-UA-Platform-Version request header field gives a server information about the platform version on which a given user agent is executing.";
+    public static final String FIELD_NAME         = "secChUaPlatformVersion";
 
     //   From https://wicg.github.io/ua-client-hints/#http-ua-hints
     //
-    //   3.2. The 'Sec-CH-UA-Arch' Header Field
-    //   The Sec-CH-UA-Arch request header field gives a server information about the architecture of the platform
+    //   3.9. The 'Sec-CH-UA-Platform-Version' Header Field
+    //   The Sec-CH-UA-Platform-Version request header field gives a server information about the platform version
     //   on which a given user agent is executing. It is a Structured Header whose value MUST be a string [RFC8941].
+    //
+    //   ...
+    //
     //   The header’s ABNF is:
-    //         Sec-CH-UA-Arch = sf-string
+    //
+    //   Sec-CH-UA-Platform-Version = sf-string
 
     @NonNull
     @Override
-    public ClientHints parse(@NonNull Map<String, String> clientHintsHeaders, @NonNull ClientHints clientHints, @NonNull String headerName) {
-        String input = clientHintsHeaders.get(headerName);
+    public ParsedExtraHeaders parse(@NonNull Map<String, String> requestHeaders, @NonNull ParsedExtraHeaders extraHeaders, @NonNull String headerName) {
+        String input = requestHeaders.get(headerName);
         String value = parseSfString(input);
         if (value != null && !value.isEmpty()) {
-            clientHints.setArchitecture(value);
+            extraHeaders.setPlatformVersion(value);
         }
-        return clientHints;
+        return extraHeaders;
     }
 
     @NonNull

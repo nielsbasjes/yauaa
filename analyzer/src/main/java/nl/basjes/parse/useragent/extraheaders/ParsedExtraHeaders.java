@@ -15,12 +15,13 @@
  * limitations under the License.
  */
 
-package nl.basjes.parse.useragent.clienthints;
+package nl.basjes.parse.useragent.extraheaders;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+import nl.basjes.parse.useragent.extraheaders.parsers.ParseSignatureAgent.SignatureMapping;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -29,7 +30,7 @@ import java.util.ArrayList;
 @Getter
 @Setter
 @ToString
-public class ClientHints implements Serializable {
+public class ParsedExtraHeaders implements Serializable {
     // See: https://wicg.github.io/ua-client-hints/#interface
     private ArrayList<Brand> brands = null;                 // 3.1 https://wicg.github.io/ua-client-hints/#sec-ch-ua
     private String architecture = null;                     // 3.2 https://wicg.github.io/ua-client-hints/#sec-ch-ua-arch
@@ -43,6 +44,8 @@ public class ClientHints implements Serializable {
     private String platformVersion = null;                  // 3.9 https://wicg.github.io/ua-client-hints/#sec-ch-ua-platform-version
     private Boolean wow64 = null;                           // 3.10 https://wicg.github.io/ua-client-hints/#sec-ch-ua-wow64
 
+    private SignatureMapping signatureMapping = null;       // https://datatracker.ietf.org/doc/draft-ietf-webbotauth-httpsig-protocol/
+
     @AllArgsConstructor
     @Getter
     @Setter
@@ -53,4 +56,3 @@ public class ClientHints implements Serializable {
     }
 
 }
-

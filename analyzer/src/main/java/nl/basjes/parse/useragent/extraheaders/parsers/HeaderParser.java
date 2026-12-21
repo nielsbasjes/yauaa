@@ -15,12 +15,13 @@
  * limitations under the License.
  */
 
-package nl.basjes.parse.useragent.clienthints.parsers;
+package nl.basjes.parse.useragent.extraheaders.parsers;
 
 import nl.basjes.parse.useragent.AbstractUserAgentAnalyzer.ClientHintsCacheInstantiator;
-import nl.basjes.parse.useragent.clienthints.ClientHints;
-
+import nl.basjes.parse.useragent.config.AnalyzerConfig;
+import nl.basjes.parse.useragent.extraheaders.ParsedExtraHeaders;
 import org.jspecify.annotations.NonNull;
+
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -33,25 +34,29 @@ import java.util.stream.Collectors;
 import static java.lang.Boolean.FALSE;
 import static java.lang.Boolean.TRUE;
 
-public interface CHParser extends Serializable {
+public interface HeaderParser extends Serializable {
     /**
-     * Parses the provided Client Hints request Headers and updates the provided ClientHints instance
+     * Parses the provided request Headers and updates the provided ParsedExtraHeaders instance
      *
-     * @param clientHintsHeaders The map of request headers that at least contains one of the supported fields
-     * @param clientHints        The instance that is to be updated
-     * @param headerName         The actual name of the header (must do case-insensitive compare!)
-     * @return The same instance as the provided clientHints parameter.
+     * @param requestHeaders The map of request headers that at least contains one of the supported fields
+     * @param extraHeaders   The instance that is to be updated
+     * @param headerName     The actual name of the header (must do case-insensitive compare!)
+     * @return The same instance as the provided extraHeaders parameter.
      */
     @NonNull
-    ClientHints parse(@NonNull Map<String, String> clientHintsHeaders, @NonNull ClientHints clientHints, @NonNull String headerName);
+    ParsedExtraHeaders parse(@NonNull Map<String, String> requestHeaders, @NonNull ParsedExtraHeaders extraHeaders, @NonNull String headerName);
 
     /**
-     * What Client Hint can this parser do something with?
+     * What request header can this parser do something with?
      *
      * @return The nonnull header name this parser can handle.
      */
     @NonNull
     String inputField();
+
+    default void initialize(AnalyzerConfig analyzerConfig) {
+        // Nothing to do
+    }
 
     /**
      * Determines if the provided value is a sf-boolean.

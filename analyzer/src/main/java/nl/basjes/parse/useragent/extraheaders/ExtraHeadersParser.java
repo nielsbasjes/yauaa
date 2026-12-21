@@ -15,24 +15,26 @@
  * limitations under the License.
  */
 
-package nl.basjes.parse.useragent.clienthints;
+package nl.basjes.parse.useragent.extraheaders;
 
 import com.esotericsoftware.kryo.Kryo;
 import nl.basjes.parse.useragent.AbstractUserAgentAnalyzer.ClientHintsCacheInstantiator;
 import nl.basjes.parse.useragent.cache.DefaultClientHintsCacheInstantiator;
-import nl.basjes.parse.useragent.clienthints.parsers.BrandListParser;
-import nl.basjes.parse.useragent.clienthints.parsers.CHParser;
-import nl.basjes.parse.useragent.clienthints.parsers.ParseSecChUa;
-import nl.basjes.parse.useragent.clienthints.parsers.ParseSecChUaArch;
-import nl.basjes.parse.useragent.clienthints.parsers.ParseSecChUaBitness;
-import nl.basjes.parse.useragent.clienthints.parsers.ParseSecChUaFormFactors;
-import nl.basjes.parse.useragent.clienthints.parsers.ParseSecChUaFullVersion;
-import nl.basjes.parse.useragent.clienthints.parsers.ParseSecChUaFullVersionList;
-import nl.basjes.parse.useragent.clienthints.parsers.ParseSecChUaMobile;
-import nl.basjes.parse.useragent.clienthints.parsers.ParseSecChUaModel;
-import nl.basjes.parse.useragent.clienthints.parsers.ParseSecChUaPlatform;
-import nl.basjes.parse.useragent.clienthints.parsers.ParseSecChUaPlatformVersion;
-import nl.basjes.parse.useragent.clienthints.parsers.ParseSecChUaWoW64;
+import nl.basjes.parse.useragent.config.AnalyzerConfig;
+import nl.basjes.parse.useragent.extraheaders.parsers.BrandListParser;
+import nl.basjes.parse.useragent.extraheaders.parsers.HeaderParser;
+import nl.basjes.parse.useragent.extraheaders.parsers.ParseSecChUa;
+import nl.basjes.parse.useragent.extraheaders.parsers.ParseSecChUaArch;
+import nl.basjes.parse.useragent.extraheaders.parsers.ParseSecChUaBitness;
+import nl.basjes.parse.useragent.extraheaders.parsers.ParseSecChUaFormFactors;
+import nl.basjes.parse.useragent.extraheaders.parsers.ParseSecChUaFullVersion;
+import nl.basjes.parse.useragent.extraheaders.parsers.ParseSecChUaFullVersionList;
+import nl.basjes.parse.useragent.extraheaders.parsers.ParseSecChUaMobile;
+import nl.basjes.parse.useragent.extraheaders.parsers.ParseSecChUaModel;
+import nl.basjes.parse.useragent.extraheaders.parsers.ParseSecChUaPlatform;
+import nl.basjes.parse.useragent.extraheaders.parsers.ParseSecChUaPlatformVersion;
+import nl.basjes.parse.useragent.extraheaders.parsers.ParseSecChUaWoW64;
+import nl.basjes.parse.useragent.extraheaders.parsers.ParseSignatureAgent;
 import nl.basjes.parse.useragent.utils.springframework.util.LinkedCaseInsensitiveMap;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -44,13 +46,16 @@ import java.util.stream.Collectors;
 
 import static java.lang.Boolean.TRUE;
 
-public class ClientHintsHeadersParser implements Serializable {
-    public static final Logger LOG = LogManager.getFormatterLogger("CHParser");
+public class ExtraHeadersParser implements Serializable {
+    public static final Logger LOG = LogManager.getFormatterLogger("ExtraHeadersParser");
 
-    private final Map<String, CHParser> parsers;
+    private final Map<String, HeaderParser> parsers;
     private final List<String> supportedClientHintHeaders;
     private final Map<String, Boolean> isSupportedClientHintHeader;
-    public ClientHintsHeadersParser() {
+
+    private final List<String> supportedExtraHeaders;
+    private final Map<String, Boolean> isSupportedExtraHeader;
+    public ExtraHeadersParser() {
         parsers = new LinkedCaseInsensitiveMap<>();
         addParser(new ParseSecChUa()); // Ordering matters: this and the "Full version list" write to the same fields.
         addParser(new ParseSecChUaArch());
@@ -66,10 +71,28 @@ public class ClientHintsHeadersParser implements Serializable {
         // We can parse this, yet we do not have any use for it right now.
         addParser(new ParseSecChUaWoW64());
 
-        supportedClientHintHeaders = parsers.values().stream().map(CHParser::inputField).distinct().collect(Collectors.toList());
+        supportedClientHintHeaders = parsers.values().stream().map(HeaderParser::inputField).distinct().collect(Collectors.toList());
         isSupportedClientHintHeader = new LinkedCaseInsensitiveMap<>();
         for (String header : supportedClientHintHeaders) {
             isSupportedClientHintHeader.put(header, TRUE);
+        }
+
+        addParser(new ParseSignatureAgent());
+
+        supportedExtraHeaders = parsers.values().stream().map(HeaderParser::inputField).distinct().collect(Collectors.toList());
+        isSupportedExtraHeader = new LinkedCaseInsensitiveMap<>();
+        for (String header : supportedExtraHeaders) {
+            isSupportedExtraHeader.put(header, TRUE);
+        }
+    }
+
+    /**
+     * Some of the parsers read parts of the config.
+     * @param analyzerConfig The config to use to initialize the parsers
+     */
+    public void initialize(AnalyzerConfig analyzerConfig) {
+        for (HeaderParser headerParser : parsers.values()) {
+            headerParser.initialize(analyzerConfig);
         }
     }
 
@@ -81,7 +104,15 @@ public class ClientHintsHeadersParser implements Serializable {
         return isSupportedClientHintHeader.containsKey(header);
     }
 
-    private void addParser(CHParser parser) {
+    public List<String> supportedExtraHeaders() {
+        return supportedExtraHeaders;
+    }
+
+    public boolean isSupportedExtraHeader(String header) {
+        return isSupportedExtraHeader.containsKey(header);
+    }
+
+    private void addParser(HeaderParser parser) {
         String field = parser.inputField();
 //        if (parsers.containsKey(field)) {
 //            throw new IllegalStateException("We have two parsers for the same field (" + field + "): " +
@@ -101,11 +132,11 @@ public class ClientHintsHeadersParser implements Serializable {
      */
     public static void configureKryo(Object kryoInstance) {
         Kryo kryo = (Kryo) kryoInstance;
-        kryo.register(ClientHintsHeadersParser.class);
+        kryo.register(ExtraHeadersParser.class);
         kryo.register(DefaultClientHintsCacheInstantiator.class);
-        kryo.register(ClientHints.class);
+        kryo.register(ParsedExtraHeaders.class);
         kryo.register(BrandListParser.class);
-        kryo.register(CHParser.class);
+        kryo.register(HeaderParser.class);
         kryo.register(ParseSecChUa.class);
         kryo.register(ParseSecChUaArch.class);
         kryo.register(ParseSecChUaBitness.class);
@@ -117,24 +148,25 @@ public class ClientHintsHeadersParser implements Serializable {
         kryo.register(ParseSecChUaPlatform.class);
         kryo.register(ParseSecChUaPlatformVersion.class);
         kryo.register(ParseSecChUaWoW64.class);
+        ParseSignatureAgent.configureKryo(kryo);
     }
 
     /**
-     * Tries to find as much usefull information from the client Headers as possible.
-     * @param requestHeaders The full list of available request headers that may contain some useable Client Hints.
+     * Tries to find as much useful information from the client Headers as possible.
+     * @param requestHeaders The full list of available request headers that may contain some usable Client Hints.
      * @return An instance of ClientHints. Possibly without anything in it.
      */
-    public ClientHints parse(Map<String, String> requestHeaders) {
-        ClientHints clientHints = new ClientHints();
+    public ParsedExtraHeaders parse(Map<String, String> requestHeaders) {
+        ParsedExtraHeaders parsedExtraHeaders = new ParsedExtraHeaders();
 
         for (Map.Entry<String, String> headerEntry : requestHeaders.entrySet()) {
             String headerName = headerEntry.getKey();
-            CHParser parser = parsers.get(headerName);
+            HeaderParser parser = parsers.get(headerName);
             if (parser != null) {
-                parser.parse(requestHeaders, clientHints, headerName);
+                parser.parse(requestHeaders, parsedExtraHeaders, headerName);
             }
         }
-        return clientHints;
+        return parsedExtraHeaders;
     }
 
     @Override
@@ -167,6 +199,6 @@ public class ClientHintsHeadersParser implements Serializable {
     }
 
     public synchronized void clearCache() {
-        parsers.values().forEach(CHParser::clearCache);
+        parsers.values().forEach(HeaderParser::clearCache);
     }
 }

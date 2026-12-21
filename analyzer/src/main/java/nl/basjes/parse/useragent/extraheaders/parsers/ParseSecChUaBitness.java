@@ -15,40 +15,39 @@
  * limitations under the License.
  */
 
-package nl.basjes.parse.useragent.clienthints.parsers;
+package nl.basjes.parse.useragent.extraheaders.parsers;
 
 import nl.basjes.parse.useragent.AbstractUserAgentAnalyzerDirect.HeaderSpecification;
-import nl.basjes.parse.useragent.clienthints.ClientHints;
-
+import nl.basjes.parse.useragent.extraheaders.ParsedExtraHeaders;
 import org.jspecify.annotations.NonNull;
+
 import java.util.Map;
 
-public class ParseSecChUaModel implements CHParser {
+public class ParseSecChUaBitness implements HeaderParser {
 
-    public static final String HEADER_FIELD       = "Sec-CH-UA-Model";
-    public static final String HEADER_SPEC_URL    = "https://wicg.github.io/ua-client-hints/#sec-ch-ua-model";
-    public static final String HEADER_SPEC        = "The Sec-CH-UA-Model request header field gives a server information about the device on which a given user agent is executing.";
-    public static final String FIELD_NAME         = "secChUaModel";
+    public static final String HEADER_FIELD       = "Sec-CH-UA-Bitness";
+    public static final String HEADER_SPEC_URL    = "https://wicg.github.io/ua-client-hints/#sec-ch-ua-bitness";
+    public static final String HEADER_SPEC        = "The Sec-CH-UA-Bitness request header field gives a server information about the bitness of the architecture of the platform on which a given user agent is executing.";
+    public static final String FIELD_NAME         = "secChUaBitness";
 
     //   From https://wicg.github.io/ua-client-hints/#http-ua-hints
     //
-    //   3.7. The 'Sec-CH-UA-Model' Header Field
-    //   The Sec-CH-UA-Model request header field gives a server information about the device on which a given
-    //   user agent is executing. It is a Structured Header whose value MUST be a string [RFC8941].
-    //
+    //   3.3. The 'Sec-CH-UA-Bitness' Header Field
+    //   The Sec-CH-UA-Bitness request header field gives a server information about the bitness of the architecture
+    //   of the platform on which a given user agent is executing.
+    //   It is a Structured Header whose value MUST be a string [RFC8941].
     //   The header’s ABNF is:
-    //
-    //   Sec-CH-UA-Model = sf-string
+    //      Sec-CH-UA-Bitness = sf-string
 
     @NonNull
     @Override
-    public ClientHints parse(@NonNull Map<String, String> clientHintsHeaders, @NonNull ClientHints clientHints, @NonNull String headerName) {
-        String input = clientHintsHeaders.get(headerName);
+    public ParsedExtraHeaders parse(@NonNull Map<String, String> requestHeaders, @NonNull ParsedExtraHeaders extraHeaders, @NonNull String headerName) {
+        String input = requestHeaders.get(headerName);
         String value = parseSfString(input);
         if (value != null && !value.isEmpty()) {
-            clientHints.setModel(value);
+            extraHeaders.setBitness(value);
         }
-        return clientHints;
+        return extraHeaders;
     }
 
     @NonNull

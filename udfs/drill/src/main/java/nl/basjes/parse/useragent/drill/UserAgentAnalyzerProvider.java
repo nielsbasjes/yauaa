@@ -46,7 +46,7 @@ public class UserAgentAnalyzerProvider {
         if (allHeaders == null) {
             allHeaders = new ArrayList<>();
             allHeaders.add(USERAGENT_HEADER);
-            allHeaders.addAll(getInstance().supportedClientHintHeaders());
+            allHeaders.addAll(getInstance().supportedExtraHeaders());
         }
         return allHeaders;
     }

@@ -117,7 +117,7 @@ public abstract class AbstractUserAgentAnalyzer extends AbstractUserAgentAnalyze
         if (parseCache != null) {
             parseCache.clear();
         }
-        clientHintsAnalyzer.clearCache();
+        extraHeadersAnalyzer.clearCache();
     }
 
     public void setCacheInstantiator(CacheInstantiator newCacheInstantiator) {
@@ -133,7 +133,7 @@ public abstract class AbstractUserAgentAnalyzer extends AbstractUserAgentAnalyze
         } else {
             parseCache = null;
         }
-        clientHintsAnalyzer.initializeCache();
+        extraHeadersAnalyzer.initializeCache();
     }
 
     public interface CacheInstantiator extends Serializable {
@@ -161,17 +161,17 @@ public abstract class AbstractUserAgentAnalyzer extends AbstractUserAgentAnalyze
      * @param newCacheSize The size of the new LRU cache. As size of 0 will disable caching.
      */
     public void setClientHintsCacheSize(int newCacheSize) {
-        clientHintsAnalyzer.setCacheSize(newCacheSize);
+        extraHeadersAnalyzer.setCacheSize(newCacheSize);
     }
 
     public int getClientHintsCacheSize() {
-        return clientHintsAnalyzer.getCacheSize();
+        return extraHeadersAnalyzer.getCacheSize();
     }
 
     public void setClientHintsCacheInstantiator(ClientHintsCacheInstantiator<?> clientHintsCacheInstantiator) {
-        clientHintsAnalyzer.setCacheInstantiator(clientHintsCacheInstantiator);
+        extraHeadersAnalyzer.setCacheInstantiator(clientHintsCacheInstantiator);
         if (wasBuilt) {
-            clientHintsAnalyzer.initializeCache();
+            extraHeadersAnalyzer.initializeCache();
         }
     }
 
