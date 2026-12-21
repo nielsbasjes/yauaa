@@ -19,6 +19,7 @@ NEXT RELEASE
   - The Google "user triggered fetchers" are classified as Robots.
   - Some more Google Common and Special case crawlers.
   - Recognize known Signature-Agent claims (by [Ana DuCristea](https://github.com/AnaCoda)).
+  - Avoid building mutable fields on User-Agent cache hits (by [Ana DuCristea](https://github.com/AnaCoda)).
 
 v8.3.0
 ===
