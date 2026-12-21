@@ -85,6 +85,7 @@ class TestCaching {
     @Test
     void testCache() throws IllegalAccessException {
         String uuid = "11111111-2222-3333-4444-555555555555";
+        String cacheKey = "{User-Agent=11111111-2222-3333-4444-555555555555}";
         String fieldName = "AgentUuid";
 
         UserAgentAnalyzer uaa = UserAgentAnalyzer
@@ -95,24 +96,27 @@ class TestCaching {
             .showMinimalVersion()
             .build();
 
-        UserAgent agent;
-
         assertEquals(1, uaa.getCacheSize());
 
-        agent = uaa.parse(uuid);
-        assertEquals(uuid, agent.get(fieldName).getValue());
-        assertEquals(agent, getCache(uaa).get(uuid));
+        UserAgent agent1 = uaa.parse(uuid);
+        assertEquals(uuid, agent1.get(fieldName).getValue());
+        assertEquals(agent1, getCache(uaa).get(cacheKey));
 
-        agent = uaa.parse(uuid);
-        assertEquals(uuid, agent.get(fieldName).getValue());
-        assertEquals(agent, getCache(uaa).get(uuid));
+        UserAgent agent2 = uaa.parse(uuid);
+        assertEquals(uuid, agent2.get(fieldName).getValue());
+        assertEquals(agent2, getCache(uaa).get(cacheKey));
+
+        assertSame(agent1, agent2);
 
         uaa.disableCaching();
         assertEquals(0, uaa.getCacheSize());
 
-        agent = uaa.parse(uuid);
-        assertEquals(uuid, agent.get(fieldName).getValue());
+        UserAgent agent3 = uaa.parse(uuid);
+        assertEquals(uuid, agent3.get(fieldName).getValue());
         assertNull(getCache(uaa));
+
+        assertNotSame(agent1, agent3);
+        assertNotSame(agent2, agent3);
     }
 
     private Map<?, ?> getCache(UserAgentAnalyzer uaa) throws IllegalAccessException {
@@ -319,6 +323,52 @@ class TestCaching {
 
         // Both should be the same
         assertEquals(agent1, agent2);
+    }
+
+    @Test
+    void cacheIgnoredUnrelatedRequestHeaders() {
+        UserAgentAnalyzer uaa = UserAgentAnalyzer
+            .newBuilder()
+            .withCacheInstantiator(new TestingCacheInstantiator())
+            .withCache(10)
+            .hideMatcherLoadStats()
+            .build();
+
+        // First time
+        UserAgent agent1 = uaa.parse(USER_AGENT);
+
+        // Second should come from cache
+        UserAgent agent2 = uaa.parse(Map.of(
+            "uSeR-AgEnT", USER_AGENT,
+            "Unrelated", "Request Header"
+        ));
+
+        assertSame(agent1, agent2, "These should have come from the cache");
+    }
+
+    @Test
+    void cacheIgnoredUnrelatedRequestHeadersWithExtraHeader() {
+        UserAgentAnalyzer uaa = UserAgentAnalyzer
+            .newBuilder()
+            .withCacheInstantiator(new TestingCacheInstantiator())
+            .withCache(10)
+            .hideMatcherLoadStats()
+            .build();
+
+        // First time
+        UserAgent agent1 = uaa.parse(Map.of(
+            "User-Agent",       USER_AGENT,
+            "Sec-CH-UA-Arch",   "AMD64"
+        ));
+
+        // Second should come from cache (messing with request header name case and an extra unsupported header)
+        UserAgent agent2 = uaa.parse(Map.of(
+            "uSeR-AgEnT",       USER_AGENT,
+            "sEc-cH-uA-aRcH",   "AMD64",
+            "Unrelated", "Request Header"
+        ));
+
+        assertSame(agent1, agent2, "These should have come from the cache");
     }
 
 }

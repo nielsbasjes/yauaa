@@ -208,23 +208,19 @@ public abstract class AbstractUserAgentAnalyzer extends AbstractUserAgentAnalyze
             return super.parse(userAgent);
         }
 
-        String cachingKey = userAgent.getUserAgentString();
-
-        if (userAgent.getHeaders().size() > 1) {
-            // We must sanitise all client headers because these are the caching key.
-            Map<String, String> cleanedHeaders = new TreeMap<>(); // Ordered --> predicatable
-            cleanedHeaders.put(USERAGENT_HEADER, userAgent.getUserAgentString());
+        // We must sanitize all client headers because these are the caching key.
+        Map<String, String> cleanedHeaders = new TreeMap<>(); // Ordered --> predicatable
+        cleanedHeaders.put(USERAGENT_HEADER, userAgent.getUserAgentString());
+        if (userAgent.getHeaders().size() > 1) { // No need to loop if there is only the user-agent header.
             for (Map.Entry<String, String> entry : userAgent.getHeaders().entrySet()) {
                 String headerName = entry.getKey();
-                if (isSupportedClientHintHeader(headerName) ||
-                    (ParseSignatureAgent.HEADER_FIELD.equalsIgnoreCase(headerName) &&
-                        ParseSignatureAgent.lookup(this, entry.getValue()) != null)) {
+                if (isSupportedExtraHeader(headerName)) {
                     cleanedHeaders.put(headerName.toLowerCase(Locale.ROOT), entry.getValue());
                 }
             }
-            userAgent.setHeaders(cleanedHeaders);
-            cachingKey = userAgent.getHeaders().toString();
         }
+        userAgent.setHeaders(cleanedHeaders);
+        String cachingKey = userAgent.getHeaders().toString();
 
         // As the parse result is immutable it can safely be cached and returned as is
         return parseCache.computeIfAbsent(cachingKey, ua -> super.parse(userAgent));
