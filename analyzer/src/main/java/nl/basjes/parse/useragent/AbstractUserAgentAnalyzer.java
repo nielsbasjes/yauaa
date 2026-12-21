@@ -25,8 +25,10 @@ import nl.basjes.parse.useragent.UserAgent.ImmutableUserAgent;
 import nl.basjes.parse.useragent.UserAgent.MutableUserAgent;
 import nl.basjes.parse.useragent.cache.DefaultCacheInstantiator;
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 import java.io.Serializable;
+import java.util.Collections;
 import java.util.Locale;
 import java.util.Map;
 import java.util.TreeMap;
@@ -40,7 +42,6 @@ public abstract class AbstractUserAgentAnalyzer extends AbstractUserAgentAnalyze
     protected int cacheSize = DEFAULT_PARSE_CACHE_SIZE;
     private transient Map<String, ImmutableUserAgent> parseCache;
     private CacheInstantiator cacheInstantiator = new DefaultCacheInstantiator();
-    private transient ImmutableUserAgent nullAgent = null;
     protected boolean wasBuilt = false;
 
     protected AbstractUserAgentAnalyzer() {
@@ -190,6 +191,45 @@ public abstract class AbstractUserAgentAnalyzer extends AbstractUserAgentAnalyze
 
     // =========================================================
 
+    /**
+     * Computes the cachingKey for a bare User-Agent string.
+     * @param userAgentString The User-Agent header value
+     * @return The caching key we will use.
+     */
+    public @NonNull String computeCacheKey(@Nullable String userAgentString) {
+        if (userAgentString == null) {
+            return "||>>>User-Agent value is null<<<||";
+        }
+        return userAgentString;
+    }
+
+    /**
+     * Computes the cachingKey for a bare User-Agent string.
+     * @param userAgent The UserAgent instance
+     * @return The caching key we will use.
+     */
+    public @NonNull String computeCacheKey(@NonNull UserAgent userAgent) {
+        String userAgentString = userAgent.getUserAgentString();
+
+        Map<String, String> allHeaders = userAgent.getHeaders();
+        if (allHeaders.size() > 1) { // No need to loop if there is only the user-agent header.
+            // We must sanitize all client headers because these are the caching key.
+            Map<String, String> cleanedHeaders = new TreeMap<>(); // Ordered --> predicatable
+
+            for (Map.Entry<String, String> entry : allHeaders.entrySet()) {
+                String headerName = entry.getKey();
+                if (isSupportedExtraHeader(headerName)) {
+                    cleanedHeaders.put(headerName.toLowerCase(Locale.ROOT), entry.getValue());
+                }
+            }
+            if (!cleanedHeaders.isEmpty()) {
+                cleanedHeaders.put(USERAGENT_HEADER, computeCacheKey(userAgentString)); // Handle the null case better
+                return cleanedHeaders.toString();
+            }
+        }
+        return computeCacheKey(userAgentString);
+    }
+
     @NonNull
     @Override
     public ImmutableUserAgent parse(String userAgentString) {
@@ -199,43 +239,21 @@ public abstract class AbstractUserAgentAnalyzer extends AbstractUserAgentAnalyze
         }
 
         // The string is already the cache key. Only build the mutable fields on a miss.
-        return cache.computeIfAbsent(userAgentString, ua -> super.parse(new MutableUserAgent(ua, getWantedFieldNames())));
+        return cache.computeIfAbsent(
+            computeCacheKey(userAgentString),
+            key -> super.parse(new MutableUserAgent(userAgentString, getWantedFieldNames())));
     }
 
     @NonNull
     @Override
     public ImmutableUserAgent parse(MutableUserAgent userAgent) {
-        // Many caching implementations do not allow null keys and/or values
-        if (userAgent == null || userAgent.getUserAgentString() == null) {
-            synchronized (this) {
-                if (nullAgent == null) {
-                    nullAgent = super.parse(new MutableUserAgent((String) null));
-                }
-                return nullAgent;
-            }
-        }
-
         // Do we even have a cache?
         if (parseCache == null) {
             return super.parse(userAgent);
         }
 
-        // We must sanitize all client headers because these are the caching key.
-        Map<String, String> cleanedHeaders = new TreeMap<>(); // Ordered --> predicatable
-        cleanedHeaders.put(USERAGENT_HEADER, userAgent.getUserAgentString());
-        if (userAgent.getHeaders().size() > 1) { // No need to loop if there is only the user-agent header.
-            for (Map.Entry<String, String> entry : userAgent.getHeaders().entrySet()) {
-                String headerName = entry.getKey();
-                if (isSupportedExtraHeader(headerName)) {
-                    cleanedHeaders.put(headerName.toLowerCase(Locale.ROOT), entry.getValue());
-                }
-            }
-        }
-        userAgent.setHeaders(cleanedHeaders);
-        String cachingKey = userAgent.getHeaders().toString();
-
         // As the parse result is immutable it can safely be cached and returned as is
-        return parseCache.computeIfAbsent(cachingKey, ua -> super.parse(userAgent));
+        return parseCache.computeIfAbsent(computeCacheKey(userAgent), ua -> super.parse(userAgent));
     }
 
     @SuppressWarnings("unchecked") // For all the casts of 'this' to 'B'

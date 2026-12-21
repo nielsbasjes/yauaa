@@ -20,6 +20,7 @@ package nl.basjes.parse.useragent;
 import nl.basjes.parse.useragent.AbstractUserAgentAnalyzer.CacheInstantiator;
 import nl.basjes.parse.useragent.AbstractUserAgentAnalyzer.ClientHintsCacheInstantiator;
 import nl.basjes.parse.useragent.UserAgent.ImmutableUserAgent;
+import nl.basjes.parse.useragent.UserAgent.MutableUserAgent;
 import org.apache.commons.collections4.map.LRUMap;
 import org.apache.commons.lang3.reflect.FieldUtils;
 import org.apache.logging.log4j.LogManager;
@@ -30,7 +31,9 @@ import java.io.Serializable;
 import java.util.Collections;
 import java.util.Map;
 
+import static nl.basjes.parse.useragent.UserAgent.DEVICE_CLASS;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -85,7 +88,6 @@ class TestCaching {
     @Test
     void testCache() throws IllegalAccessException {
         String uuid = "11111111-2222-3333-4444-555555555555";
-        String cacheKey = "{User-Agent=11111111-2222-3333-4444-555555555555}";
         String fieldName = "AgentUuid";
 
         UserAgentAnalyzer uaa = UserAgentAnalyzer
@@ -95,6 +97,8 @@ class TestCaching {
             .withField(fieldName)
             .showMinimalVersion()
             .build();
+
+        String cacheKey = uaa.computeCacheKey(uuid);
 
         assertEquals(1, uaa.getCacheSize());
 
@@ -128,27 +132,54 @@ class TestCaching {
         return actualCache;
     }
 
+
+    private void assertUserAgentCacheKeyVariations(UserAgentAnalyzer analyzer, String userAgentString) {
+        // Using the String method
+        String cacheKey = analyzer.computeCacheKey(userAgentString);
+
+        // Using the UserAgent method
+        MutableUserAgent userAgent1 = new MutableUserAgent(userAgentString);
+        String cacheKey1 = analyzer.computeCacheKey(userAgent1);
+
+        assertEquals(cacheKey, cacheKey1, "Cachekey 1 should MATCH");
+
+        // Using the UserAgent method with UNUSED header
+        MutableUserAgent userAgent2 = new MutableUserAgent(userAgentString);
+        userAgent2.addHeader("Unused-Header", "Something");
+        String cacheKey2 = analyzer.computeCacheKey(userAgent2);
+
+        assertEquals(cacheKey, cacheKey2, "Cachekey 2 should MATCH");
+
+        // Using the UserAgent method with USED header
+        MutableUserAgent userAgent3 = new MutableUserAgent(userAgentString);
+        userAgent3.addHeader("Sec-CH-UA-Mobile", "?1");
+        String cacheKey3 = analyzer.computeCacheKey(userAgent3);
+
+        assertNotEquals(cacheKey, cacheKey3, "Cachekey 3 should MISMATCH");
+
+        LOG.info("Caching keys for: \"{}\"", userAgentString);
+        LOG.info("- String        : \"{}\"", cacheKey);
+        LOG.info("- UserAgent     : \"{}\"", cacheKey1);
+        LOG.info("- Bad Header    : \"{}\"", cacheKey2);
+        LOG.info("- Good Header   : \"{}\"", cacheKey3);
+        LOG.info("");
+    }
+
     @Test
     void testStringAndHeaderCacheKeys() {
-        UserAgentAnalyzer uaa = UserAgentAnalyzer.newBuilder().withCache(10).withField("AgentName").build();
-        Analyzer analyzer = uaa;
-        Map<String, String> headers = Map.of("User-Agent", USER_AGENT);
-        UserAgent first = analyzer.parse(USER_AGENT);
-        assertEquals("Chrome", first.getValue("AgentName"));
-        assertSame(first, analyzer.parse(headers));
-        assertNotSame(first, analyzer.parse(Map.of("User-Agent", USER_AGENT, "Sec-CH-UA-Mobile", "?1")));
-        assertSame(first, analyzer.parse(USER_AGENT));
+        UserAgentAnalyzer analyzer = UserAgentAnalyzer.newBuilder().withFields(DEVICE_CLASS).build();
 
-        uaa.clearCache();
-        UserAgent afterClear = analyzer.parse(headers);
-        assertNotSame(first, afterClear);
-        assertEquals(first, afterClear);
-        assertSame(afterClear, analyzer.parse(USER_AGENT));
+        // Normal
+        assertUserAgentCacheKeyVariations(analyzer, USER_AGENT);
 
-        UserAgent nullAgent = analyzer.parse((String) null);
-        uaa.disableCaching();
-        assertNotSame(afterClear, analyzer.parse(USER_AGENT));
-        assertSame(nullAgent, analyzer.parse((String) null));
+        // Empty
+        assertUserAgentCacheKeyVariations(analyzer, "");
+
+        // Null
+        assertUserAgentCacheKeyVariations(analyzer, null);
+
+        // Null and Empty are different
+        assertNotEquals(analyzer.computeCacheKey(""), analyzer.computeCacheKey((String)null));
     }
 
     @Test
@@ -168,7 +199,7 @@ class TestCaching {
         UserAgent agent2 = uaa.parse(USER_AGENT);
 
         // Both should be the same
-        assertEquals(agent1, agent2);
+        assertSame(agent1, agent2);
     }
 
     @Test
@@ -204,7 +235,7 @@ class TestCaching {
         UserAgent agent2 = uaa.parse(USER_AGENT);
 
         // Both should be the same
-        assertEquals(agent1, agent2);
+        assertSame(agent1, agent2);
     }
 
     @Test
