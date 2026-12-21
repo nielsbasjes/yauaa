@@ -207,7 +207,10 @@ public abstract class AbstractUserAgentAnalyzer extends AbstractUserAgentAnalyze
      * @param userAgent The UserAgent instance
      * @return The caching key we will use.
      */
-    public @NonNull String computeCacheKey(@NonNull UserAgent userAgent) {
+    public @NonNull String computeCacheKey(UserAgent userAgent) {
+        if (userAgent == null) {
+            return "||>>>User-Agent instance is null<<<||";
+        }
         String userAgentString = userAgent.getUserAgentString();
 
         Map<String, String> allHeaders = userAgent.getHeaders();
