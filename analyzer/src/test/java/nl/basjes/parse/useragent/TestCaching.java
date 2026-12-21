@@ -166,6 +166,22 @@ class TestCaching {
     }
 
     @Test
+    void parseNullMutableUserAgentDoesNotThrowWithCacheEnabled() {
+        UserAgentAnalyzer uaa = UserAgentAnalyzer
+            .newBuilder()
+            .withCache(10)
+            .hideMatcherLoadStats()
+            .build();
+
+        UserAgent fromString = uaa.parse((String) null);
+        UserAgent fromMutable = uaa.parse((MutableUserAgent) null);
+        assertEquals(fromString, fromMutable);
+
+        UserAgent fromMutableAgain = uaa.parse((MutableUserAgent) null);
+        assertEquals(fromString, fromMutableAgain);
+    }
+
+    @Test
     void testStringAndHeaderCacheKeys() {
         UserAgentAnalyzer analyzer = UserAgentAnalyzer.newBuilder().withFields(DEVICE_CLASS).build();
 

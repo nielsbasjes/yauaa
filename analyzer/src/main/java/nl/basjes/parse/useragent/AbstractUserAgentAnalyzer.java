@@ -240,19 +240,23 @@ public abstract class AbstractUserAgentAnalyzer extends AbstractUserAgentAnalyze
         // The string is already the cache key. Only build the mutable fields on a miss.
         return cache.computeIfAbsent(
             computeCacheKey(userAgentString),
-            key -> super.parse(new MutableUserAgent(userAgentString, getWantedFieldNames())));
+            key -> super.parse(new MutableUserAgent(key, getWantedFieldNames())));
     }
 
     @NonNull
     @Override
     public ImmutableUserAgent parse(MutableUserAgent userAgent) {
-        // Do we even have a cache?
-        if (parseCache == null) {
+        if (userAgent == null) {
+            return parse((String) null);
+        }
+
+        Map<String, ImmutableUserAgent> cache = parseCache;
+        if (cache == null) {
             return super.parse(userAgent);
         }
 
         // As the parse result is immutable it can safely be cached and returned as is
-        return parseCache.computeIfAbsent(computeCacheKey(userAgent), ua -> super.parse(userAgent));
+        return cache.computeIfAbsent(computeCacheKey(userAgent), ua -> super.parse(userAgent));
     }
 
     @SuppressWarnings("unchecked") // For all the casts of 'this' to 'B'
