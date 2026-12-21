@@ -22,7 +22,6 @@ import nl.basjes.parse.useragent.analyze.treewalker.steps.Step;
 import nl.basjes.parse.useragent.analyze.treewalker.steps.WalkList.WalkResult;
 import nl.basjes.parse.useragent.utils.ListSplitter;
 import org.antlr.v4.runtime.tree.ParseTree;
-
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 

@@ -20,8 +20,8 @@ import nl.basjes.parse.useragent.utils.springframework.util.Assert;
 import nl.basjes.parse.useragent.utils.springframework.util.ClassUtils;
 import nl.basjes.parse.useragent.utils.springframework.util.ResourceUtils;
 import nl.basjes.parse.useragent.utils.springframework.util.StringUtils;
-
 import org.jspecify.annotations.Nullable;
+
 import java.net.MalformedURLException;
 import java.net.URL;
 import java.util.Collection;

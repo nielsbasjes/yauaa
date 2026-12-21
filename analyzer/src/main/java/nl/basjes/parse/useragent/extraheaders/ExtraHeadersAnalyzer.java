@@ -26,8 +26,8 @@ import nl.basjes.parse.useragent.AgentField.MutableAgentField;
 import nl.basjes.parse.useragent.UserAgent;
 import nl.basjes.parse.useragent.UserAgent.MutableUserAgent;
 import nl.basjes.parse.useragent.config.AnalyzerConfigHolder;
-import nl.basjes.parse.useragent.utils.VersionSplitter;
 import nl.basjes.parse.useragent.extraheaders.ParsedExtraHeaders.Brand;
+import nl.basjes.parse.useragent.utils.VersionSplitter;
 import org.jspecify.annotations.NonNull;
 
 import java.io.Serializable;

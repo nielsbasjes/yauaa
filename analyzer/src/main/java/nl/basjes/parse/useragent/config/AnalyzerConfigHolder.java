@@ -18,6 +18,7 @@
 package nl.basjes.parse.useragent.config;
 
 import org.jspecify.annotations.NonNull;
+
 import java.util.List;
 import java.util.Map;
 import java.util.Set;

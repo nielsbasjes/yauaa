@@ -20,8 +20,8 @@ import nl.basjes.parse.useragent.utils.springframework.core.SerializableTypeWrap
 import nl.basjes.parse.useragent.utils.springframework.util.ConcurrentReferenceHashMap;
 import nl.basjes.parse.useragent.utils.springframework.util.ObjectUtils;
 import nl.basjes.parse.useragent.utils.springframework.util.StringUtils;
-
 import org.jspecify.annotations.Nullable;
+
 import java.io.Serializable;
 import java.lang.reflect.Array;
 import java.lang.reflect.GenericArrayType;

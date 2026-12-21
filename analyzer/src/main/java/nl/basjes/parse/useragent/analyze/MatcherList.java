@@ -21,8 +21,8 @@ import com.esotericsoftware.kryo.Kryo;
 import com.esotericsoftware.kryo.io.Input;
 import com.esotericsoftware.kryo.io.Output;
 import com.esotericsoftware.kryo.serializers.FieldSerializer;
-
 import org.jspecify.annotations.NonNull;
+
 import java.io.Serializable;
 import java.util.Arrays;
 import java.util.Collection;

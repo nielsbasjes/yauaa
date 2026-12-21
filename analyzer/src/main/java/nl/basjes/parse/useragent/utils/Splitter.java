@@ -20,8 +20,8 @@ package nl.basjes.parse.useragent.utils;
 import nl.basjes.parse.useragent.analyze.WordRangeVisitor.Range;
 import org.apache.commons.lang3.tuple.ImmutablePair;
 import org.apache.commons.lang3.tuple.Pair;
-
 import org.jspecify.annotations.NonNull;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;

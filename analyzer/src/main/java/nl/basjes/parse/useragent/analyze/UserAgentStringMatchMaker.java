@@ -44,8 +44,8 @@ import nl.basjes.parse.useragent.utils.KryoConfig;
 import org.antlr.v4.runtime.tree.ParseTree;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-
 import org.jspecify.annotations.NonNull;
+
 import java.io.IOException;
 import java.io.Serializable;
 import java.util.ArrayList;

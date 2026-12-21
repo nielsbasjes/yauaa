@@ -25,9 +25,9 @@ import org.antlr.v4.runtime.tree.ParseTree;
 import org.antlr.v4.runtime.tree.TerminalNode;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
+
 import java.io.Serializable;
 
 import static nl.basjes.parse.useragent.utils.AntlrUtils.getSourceText;
@@ -140,5 +140,3 @@ public abstract class Step implements Serializable {
         return nextStep;
     }
 }
-
-

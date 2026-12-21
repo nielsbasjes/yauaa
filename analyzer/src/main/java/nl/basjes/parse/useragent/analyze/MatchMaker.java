@@ -21,8 +21,8 @@ import nl.basjes.parse.useragent.analyze.WordRangeVisitor.Range;
 import nl.basjes.parse.useragent.config.AnalyzerConfig;
 import nl.basjes.parse.useragent.config.AnalyzerConfigHolder;
 import org.antlr.v4.runtime.tree.ParseTree;
-
 import org.jspecify.annotations.NonNull;
+
 import java.util.Collections;
 import java.util.Set;
 

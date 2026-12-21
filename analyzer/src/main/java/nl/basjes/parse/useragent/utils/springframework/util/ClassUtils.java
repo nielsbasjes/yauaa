@@ -17,6 +17,7 @@
 package nl.basjes.parse.useragent.utils.springframework.util;
 
 import org.jspecify.annotations.Nullable;
+
 import java.io.Closeable;
 import java.io.Externalizable;
 import java.io.Serializable;

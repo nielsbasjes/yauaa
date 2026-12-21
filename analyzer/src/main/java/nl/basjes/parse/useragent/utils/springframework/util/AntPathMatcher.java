@@ -17,6 +17,7 @@
 package nl.basjes.parse.useragent.utils.springframework.util;
 
 import org.jspecify.annotations.Nullable;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;

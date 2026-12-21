@@ -18,9 +18,9 @@ package nl.basjes.parse.useragent.utils.springframework.core.io;
 
 import nl.basjes.parse.useragent.utils.springframework.util.Assert;
 import nl.basjes.parse.useragent.utils.springframework.util.StringUtils;
-
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
+
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;

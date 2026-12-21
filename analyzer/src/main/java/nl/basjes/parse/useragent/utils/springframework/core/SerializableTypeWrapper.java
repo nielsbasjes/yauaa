@@ -19,8 +19,8 @@ package nl.basjes.parse.useragent.utils.springframework.core;
 import nl.basjes.parse.useragent.utils.springframework.util.ConcurrentReferenceHashMap;
 import nl.basjes.parse.useragent.utils.springframework.util.ObjectUtils;
 import nl.basjes.parse.useragent.utils.springframework.util.ReflectionUtils;
-
 import org.jspecify.annotations.Nullable;
+
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.Serializable;

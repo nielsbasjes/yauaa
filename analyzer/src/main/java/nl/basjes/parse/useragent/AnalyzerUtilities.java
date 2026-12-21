@@ -19,8 +19,8 @@ package nl.basjes.parse.useragent;
 
 import lombok.Getter;
 import lombok.Setter;
-
 import org.jspecify.annotations.NonNull;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;

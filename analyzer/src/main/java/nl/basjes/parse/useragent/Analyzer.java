@@ -19,8 +19,8 @@ package nl.basjes.parse.useragent;
 
 import nl.basjes.parse.useragent.UserAgent.ImmutableUserAgent;
 import nl.basjes.parse.useragent.UserAgent.MutableUserAgent;
-
 import org.jspecify.annotations.NonNull;
+
 import java.io.Serializable;
 import java.util.Collections;
 import java.util.Map;

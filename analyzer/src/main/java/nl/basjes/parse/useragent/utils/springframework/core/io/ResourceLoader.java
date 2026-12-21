@@ -17,7 +17,6 @@
 package nl.basjes.parse.useragent.utils.springframework.core.io;
 
 import nl.basjes.parse.useragent.utils.springframework.util.ResourceUtils;
-
 import org.jspecify.annotations.Nullable;
 
 /**

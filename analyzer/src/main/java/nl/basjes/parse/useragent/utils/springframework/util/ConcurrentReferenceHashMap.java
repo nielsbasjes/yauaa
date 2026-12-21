@@ -17,6 +17,7 @@
 package nl.basjes.parse.useragent.utils.springframework.util;
 
 import org.jspecify.annotations.Nullable;
+
 import java.lang.ref.ReferenceQueue;
 import java.lang.ref.SoftReference;
 import java.lang.ref.WeakReference;

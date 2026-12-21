@@ -27,6 +27,7 @@
 package nl.basjes.parse.useragent.utils.publicsuffixlist;
 
 import org.jspecify.annotations.NonNull;
+
 import java.net.IDN;
 import java.util.Collection;
 import java.util.List;
