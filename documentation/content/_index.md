@@ -19,6 +19,10 @@ These are only the highlights for the last few releases, the full changelog can 
 
 ### NEXT RELEASE
 - New/improved detections:
+  - ...
+
+### Version v8.4.0
+- New/improved detections:
   - Debian/Ubuntu APT
   - Apps with `Scan` are not always robots (by [Ana DuCristea](https://github.com/AnaCoda)).
   - Recognize Claude-User and Perplexity-User retrieval agents (by [Ana DuCristea](https://github.com/AnaCoda)).
