@@ -36,6 +36,7 @@ These are only the highlights for the last few releases, the full changelog can 
   - Recognize known Signature-Agent claims (by [Ana DuCristea](https://github.com/AnaCoda)).
   - Avoid building mutable fields on User-Agent cache hits (by [Ana DuCristea](https://github.com/AnaCoda)).
   - Ignore the psi-exam-extension (browser plugin)
+  - Recognize Tibber, Playwright
 
 ### Version v8.3.0
 - Analyzer:

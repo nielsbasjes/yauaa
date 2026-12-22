@@ -519,6 +519,16 @@ config:
 
 - matcher:
     extract:
+      - 'DeviceClass                         :       11 :"Desktop"'
+      - 'DeviceBrand                         :       10 :"Apple"'
+      - 'OperatingSystemClass                :        1 :"Desktop"'
+      - 'OperatingSystemName                 :        1 :"Mac OS"'
+      - 'OperatingSystemVersion              :       20 :CleanVersion[agent.(1-5)product.(1)comments.entry.(1-2)product.name="macOS"^.version]'
+
+- matcher:
+    extract:
+    - 'DeviceClass                         :        1 :"Mobile"'
+    - 'DeviceBrand                         :       10 :"Apple"'
     - 'OperatingSystemClass                :       20 :"Mobile"'
     - 'OperatingSystemName                 :       20 :"iOS"'
     - 'OperatingSystemVersion              :       20 :CleanVersion[agent.(1-5)product.(1)comments.entry.(1-2)product.name="iOS"^.version]'
@@ -2019,3 +2029,59 @@ config:
       AgentNameVersion                     : '_LBANK_LBANK iOS'
       AgentNameVersionMajor                : '_LBANK_LBANK iOS'
 
+
+# https://apps.apple.com/no/app/tibber-smarter-power/id1127805969
+- test:
+    input:
+      User-Agent                           : 'Tibber/26.34.0 (com.tibber.tibber-swift-ios; build:4; iOS 26.6.1)'
+    expected:
+      DeviceClass                          : 'Mobile'
+      DeviceName                           : 'Unknown'
+      DeviceBrand                          : 'Apple'
+      OperatingSystemClass                 : 'Mobile'
+      OperatingSystemName                  : 'iOS'
+      OperatingSystemVersion               : '26.6.1'
+      OperatingSystemVersionMajor          : '26'
+      OperatingSystemNameVersion           : 'iOS 26.6.1'
+      OperatingSystemNameVersionMajor      : 'iOS 26'
+      LayoutEngineClass                    : 'Unknown'
+      LayoutEngineName                     : 'Unknown'
+      LayoutEngineVersion                  : '??'
+      LayoutEngineVersionMajor             : '??'
+      LayoutEngineNameVersion              : 'Unknown ??'
+      LayoutEngineNameVersionMajor         : 'Unknown ??'
+      AgentClass                           : 'Special'
+      AgentName                            : 'Tibber'
+      AgentVersion                         : '26.34.0'
+      AgentVersionMajor                    : '26'
+      AgentNameVersion                     : 'Tibber 26.34.0'
+      AgentNameVersionMajor                : 'Tibber 26'
+
+# https://playwright.dev/
+- test:
+    input:
+      User-Agent                           : 'Playwright/1.60.0 (arm64; macOS 27.0) node/26.8'
+    expected:
+      DeviceClass                          : 'Desktop'
+      DeviceName                           : 'Unknown'
+      DeviceBrand                          : 'Apple'
+      DeviceCpu                            : 'ARM64'
+      DeviceCpuBits                        : '64'
+      OperatingSystemClass                 : 'Desktop'
+      OperatingSystemName                  : 'Mac OS'
+      OperatingSystemVersion               : '27.0'
+      OperatingSystemVersionMajor          : '27'
+      OperatingSystemNameVersion           : 'Mac OS 27.0'
+      OperatingSystemNameVersionMajor      : 'Mac OS 27'
+      LayoutEngineClass                    : 'Unknown'
+      LayoutEngineName                     : 'Unknown'
+      LayoutEngineVersion                  : '??'
+      LayoutEngineVersionMajor             : '??'
+      LayoutEngineNameVersion              : 'Unknown ??'
+      LayoutEngineNameVersionMajor         : 'Unknown ??'
+      AgentClass                           : 'Special'
+      AgentName                            : 'Playwright'
+      AgentVersion                         : '1.60.0'
+      AgentVersionMajor                    : '1'
+      AgentNameVersion                     : 'Playwright 1.60.0'
+      AgentNameVersionMajor                : 'Playwright 1'
