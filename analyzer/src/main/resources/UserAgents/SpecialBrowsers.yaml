@@ -4411,6 +4411,7 @@ config:
     - 'AskTb'     # Ask Toolbar
     - '2345Explorer'
     - 'ZemanaAID' # https://zemana.com/us/antimalware.html
+    - 'psi-exam-extension' # https://www.psiexams.com/
 
 - set:
     name: 'GenericUnwantedNames'
@@ -7006,3 +7007,93 @@ config:
       AgentNameVersion                     : 'HeyTapBrowser 40.10.2.1'
       AgentNameVersionMajor                : 'HeyTapBrowser 40'
       RemarkablePattern                    : 'X11 and Windows'
+
+
+  # A highly invasive extension for Chrome for doing online exams
+  # https://chromewebstore.google.com/detail/psi-in-application-extens/leneiifcmnfminekdbgbofkdddlkhcep
+  # https://www.psiexams.com/
+- test:
+    input:
+      User-Agent                           : 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 psi-exam-extension/3.6.1.5'
+    expected:
+      DeviceClass                          : 'Desktop'
+      DeviceName                           : 'Desktop'
+      DeviceBrand                          : 'Unknown'
+      DeviceCpu                            : 'Intel x86_64'
+      DeviceCpuBits                        : '64'
+      OperatingSystemClass                 : 'Desktop'
+      OperatingSystemName                  : 'Windows NT'
+      OperatingSystemVersion               : '??'
+      OperatingSystemVersionMajor          : '??'
+      OperatingSystemNameVersion           : 'Windows NT ??'
+      OperatingSystemNameVersionMajor      : 'Windows NT ??'
+      LayoutEngineClass                    : 'Browser'
+      LayoutEngineName                     : 'Blink'
+      LayoutEngineVersion                  : '147'
+      LayoutEngineVersionMajor             : '147'
+      LayoutEngineNameVersion              : 'Blink 147'
+      LayoutEngineNameVersionMajor         : 'Blink 147'
+      AgentClass                           : 'Browser'
+      AgentName                            : 'Chrome'
+      AgentVersion                         : '147'
+      AgentVersionMajor                    : '147'
+      AgentNameVersion                     : 'Chrome 147'
+      AgentNameVersionMajor                : 'Chrome 147'
+
+
+- test:
+    input:
+      User-Agent                           : 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36 psi-exam-extension/3.7.0.0'
+    expected:
+      DeviceClass                          : 'Desktop'
+      DeviceName                           : 'Apple Macintosh'
+      DeviceBrand                          : 'Apple'
+      DeviceCpu                            : 'Intel'
+      DeviceCpuBits                        : '64'
+      OperatingSystemClass                 : 'Desktop'
+      OperatingSystemName                  : 'Mac OS'
+      OperatingSystemVersion               : '>=10.15.7'
+      OperatingSystemVersionMajor          : '>=10.15'
+      OperatingSystemNameVersion           : 'Mac OS >=10.15.7'
+      OperatingSystemNameVersionMajor      : 'Mac OS >=10.15'
+      LayoutEngineClass                    : 'Browser'
+      LayoutEngineName                     : 'Blink'
+      LayoutEngineVersion                  : '149'
+      LayoutEngineVersionMajor             : '149'
+      LayoutEngineNameVersion              : 'Blink 149'
+      LayoutEngineNameVersionMajor         : 'Blink 149'
+      AgentClass                           : 'Browser'
+      AgentName                            : 'Chrome'
+      AgentVersion                         : '149'
+      AgentVersionMajor                    : '149'
+      AgentNameVersion                     : 'Chrome 149'
+      AgentNameVersionMajor                : 'Chrome 149'
+
+
+- test:
+    input:
+      User-Agent                           : 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 psi-exam-extension/3.8.0.3'
+    expected:
+      DeviceClass                          : 'Desktop'
+      DeviceName                           : 'Linux Desktop'
+      DeviceBrand                          : 'Unknown'
+      DeviceCpu                            : 'Intel x86_64'
+      DeviceCpuBits                        : '64'
+      OperatingSystemClass                 : 'Desktop'
+      OperatingSystemName                  : 'Linux'
+      OperatingSystemVersion               : '??'
+      OperatingSystemVersionMajor          : '??'
+      OperatingSystemNameVersion           : 'Linux ??'
+      OperatingSystemNameVersionMajor      : 'Linux ??'
+      LayoutEngineClass                    : 'Browser'
+      LayoutEngineName                     : 'Blink'
+      LayoutEngineVersion                  : '158'
+      LayoutEngineVersionMajor             : '158'
+      LayoutEngineNameVersion              : 'Blink 158'
+      LayoutEngineNameVersionMajor         : 'Blink 158'
+      AgentClass                           : 'Browser'
+      AgentName                            : 'Chrome'
+      AgentVersion                         : '158'
+      AgentVersionMajor                    : '158'
+      AgentNameVersion                     : 'Chrome 158'
+      AgentNameVersionMajor                : 'Chrome 158'
