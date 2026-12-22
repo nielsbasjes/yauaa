@@ -130,12 +130,24 @@ config:
     - 'agent.product.(1)comments.entry[1-1]="Linux"'
     - 'IsNull[agent.product.(1)comments.entry[1-1]="Android"]'
     - 'IsNull[agent.product.(1)comments.entry[1-1]="Windows"]'
+    - 'IsNull[agent.product.(1)comments.entry[1-1]="Mobile"]'
     extract:
-    - 'DeviceClass                         :        4 :"Desktop"'
-    - 'DeviceName                          :        4 :"Linux Desktop"'
-    - 'OperatingSystemClass                :        3 :"Desktop"'
-    - 'OperatingSystemName                 :        3 :"Linux"'
+    - 'DeviceClass                         :        6 :"Desktop"'
+    - 'DeviceName                          :        6 :"Linux Desktop"'
+    - 'OperatingSystemClass                :        6 :"Desktop"'
+    - 'OperatingSystemName                 :        6 :"Linux"'
     - 'OperatingSystemVersion              :        3 :"<<<null>>>"'
+
+- matcher:
+    require:
+      - 'agent.product.(1)comments.entry[1-1]="Linux"'
+      - 'agent.product.(1)comments.entry[1-1]="Mobile"'
+    extract:
+      - 'DeviceClass                         :        6 :"Phone"'
+      - 'DeviceName                          :        6 :"Linux Mobile"'
+      - 'OperatingSystemClass                :        6 :"Mobile"'
+      - 'OperatingSystemName                 :        6 :"Linux"'
+      - 'OperatingSystemVersion              :        3 :"<<<null>>>"'
 
 - matcher:
     require:
@@ -1684,3 +1696,31 @@ config:
 #Opera/9.80 (X11; FreeBSD 8.1-RELEASE i386; Edition Next) Presto/2.12.388 Version/12.10
 #Opera/9.80 (X11; FreeBSD 8.4-RELEASE amd64) Presto/2.12.388 Version/12.16
 
+- test:
+    input:
+      User-Agent                           : 'Mozilla/5.0 (X11; Linux x86_64; Mobile; rv:153.0) Gecko/20100101 Firefox/153.0'
+    expected:
+      DeviceClass                          : 'Phone'
+      DeviceName                           : 'Linux Mobile'
+      DeviceBrand                          : 'Unknown'
+      DeviceCpu                            : 'Intel x86_64'
+      DeviceCpuBits                        : '64'
+      OperatingSystemClass                 : 'Mobile'
+      OperatingSystemName                  : 'Linux'
+      OperatingSystemVersion               : '??'
+      OperatingSystemVersionMajor          : '??'
+      OperatingSystemNameVersion           : 'Linux ??'
+      OperatingSystemNameVersionMajor      : 'Linux ??'
+      LayoutEngineClass                    : 'Browser'
+      LayoutEngineName                     : 'Gecko'
+      LayoutEngineVersion                  : '153.0'
+      LayoutEngineVersionMajor             : '153'
+      LayoutEngineNameVersion              : 'Gecko 153.0'
+      LayoutEngineNameVersionMajor         : 'Gecko 153'
+      LayoutEngineBuild                    : '20100101'
+      AgentClass                           : 'Browser'
+      AgentName                            : 'Firefox'
+      AgentVersion                         : '153.0'
+      AgentVersionMajor                    : '153'
+      AgentNameVersion                     : 'Firefox 153.0'
+      AgentNameVersionMajor                : 'Firefox 153'
