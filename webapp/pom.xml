@@ -541,6 +541,7 @@
                 <configuration>
                   <target>
                     <mkdir dir="target/native-image" />
+                    <mkdir dir="target/native-image/tmp" />
                   </target>
                 </configuration>
                 <goals>
@@ -562,15 +563,6 @@
                 </env>
               </image>
             </configuration>
-            <executions>
-              <execution>
-                <id>process-aot</id>
-                <phase>package</phase>
-                <goals>
-                  <goal>process-aot</goal>
-                </goals>
-              </execution>
-            </executions>
           </plugin>
 
           <plugin>
@@ -578,13 +570,18 @@
             <artifactId>native-maven-plugin</artifactId>
             <configuration>
               <classesDirectory>${project.build.outputDirectory}</classesDirectory>
+              <mainClass>${main.class}</mainClass>
+              <imageName>yauaa-webapp-native-${project.version}</imageName>
+              <outputDirectory>${project.build.directory}/native-image</outputDirectory>
               <metadataRepository>
                 <enabled>true</enabled>
               </metadataRepository>
               <buildArgs>
                 <buildArg>-march=x86-64-v1</buildArg>
+                <buildArg>--static</buildArg>
+                <buildArg>--libc=musl</buildArg>
+                <buildArg>--initialize-at-build-time=org.slf4j,ch.qos.logback</buildArg>
                 <buildArg>-H:+UnlockExperimentalVMOptions</buildArg>
-                <buildArg>-H:Name=${project.build.directory}/native-image/yauaa-webapp-native-${project.version}</buildArg>
               </buildArgs>
             </configuration>
             <executions>
@@ -594,14 +591,23 @@
                   <goal>add-reachability-metadata</goal>
                 </goals>
               </execution>
+            </executions>
+          </plugin>
+
+          <plugin>
+            <groupId>org.codehaus.mojo</groupId>
+            <artifactId>exec-maven-plugin</artifactId>
+            <executions>
               <execution>
-                <id>compile to native</id>
+                <id>Build native executable in a docker image</id>
                 <phase>package</phase>
                 <goals>
-                  <goal>compile</goal>
+                  <goal>exec</goal>
                 </goals>
+                <configuration>
+                  <executable>./build-native-webapp.sh</executable>
+                </configuration>
               </execution>
-
             </executions>
           </plugin>
 
@@ -620,8 +626,7 @@
                   <name>nielsbasjes/yauaa:${project.version}-native</name>
                   <build>
                     <maintainer>Niels Basjes</maintainer>
-                    <!-- <from>scratch</from> doesn't work because of dependence on shared libraries. -->
-                    <from>debian:13</from>
+                    <from>scratch</from>
                     <tags>
                       <tag>latest-native</tag>
                       <tag>${project.version}-native</tag>
@@ -643,13 +648,22 @@
                       <org.opencontainers.image.description>This is a java library that tries to parse and analyze the useragent string (and when available the User-Agent Client Hints) and extract as many relevant attributes as possible.</org.opencontainers.image.description>
                     </labels>
 
-                    <assembly>
+                    <assembly combine.self="override">
                       <targetDir>/</targetDir>
                       <inline>
                         <fileSets>
                           <fileSet>
                             <directory>${project.build.directory}/native-image</directory>
                             <outputDirectory>/</outputDirectory>
+                            <directoryMode>1777</directoryMode>
+                            <includes>
+                              <include>yauaa-webapp-native-${project.version}</include>
+                              <include>tmp/</include>
+                            </includes>
+                            <excludes>
+                              <exclude>META-INF</exclude>
+                              <exclude>META-INF/**</exclude>
+                            </excludes>
                           </fileSet>
                         </fileSets>
                       </inline>
@@ -701,7 +715,7 @@
 
             <executions>
               <execution>
-                <id>build-docker</id>
+                <id>build-docker-native</id>
                 <configuration>
                   <skip>${docker-based-tests.skip}</skip>
                   <removeMode>build</removeMode>
@@ -715,7 +729,7 @@
               </execution>
 
               <execution>
-                <id>start-docker-before-it</id>
+                <id>start-docker-before-it-native</id>
                 <phase>pre-integration-test</phase>
                 <configuration>
                   <skip>${docker-based-tests.skip}</skip>
@@ -727,7 +741,7 @@
               </execution>
 
               <execution>
-                <id>stop-docker-after-it</id>
+                <id>stop-docker-after-it-native</id>
                 <configuration>
                   <skip>${docker-based-tests.skip}</skip>
                 </configuration>
@@ -737,6 +751,41 @@
                 </goals>
               </execution>
 
+            </executions>
+          </plugin>
+
+        </plugins>
+      </build>
+    </profile>
+
+    <profile>
+      <id>native-image-in-container</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-maven-plugin</artifactId>
+            <executions>
+              <execution>
+                <id>process-aot</id>
+                <phase>package</phase>
+                <goals>
+                  <goal>process-aot</goal>
+                </goals>
+              </execution>
+            </executions>
+          </plugin>
+          <plugin>
+            <groupId>org.graalvm.buildtools</groupId>
+            <artifactId>native-maven-plugin</artifactId>
+            <executions>
+              <execution>
+                <id>compile-native-image</id>
+                <phase>package</phase>
+                <goals>
+                  <goal>compile-no-fork</goal>
+                </goals>
+              </execution>
             </executions>
           </plugin>
 
