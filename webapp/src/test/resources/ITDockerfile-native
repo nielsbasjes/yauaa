@@ -16,6 +16,4 @@
 #
 
 FROM nielsbasjes/yauaa:${project.version}-native
-RUN mkdir -p UserAgents-My-Custom-Rules
-ADD UserAgents-My-Custom-Rules /UserAgents-My-Custom-Rules/
-RUN ls -laF /
+COPY UserAgents-My-Custom-Rules /UserAgents-My-Custom-Rules/
