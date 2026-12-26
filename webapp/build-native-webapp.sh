@@ -23,13 +23,15 @@ USER_IMAGE="graalvm-native-image-${USER_NAME}"
 
 docker pull ${IMAGE}
 
-cat - > "${PROJECT_ROOT}/webapp/target/___UserSpecificDockerfile" << UserSpecificDocker
+USER_SPECIFIC_DOCKER_FILE="${PROJECT_ROOT}/webapp/target/___UserSpecificDockerfile"
+
+cat - > "${USER_SPECIFIC_DOCKER_FILE}" << UserSpecificDocker
 FROM ${IMAGE}
 RUN getent group  "${GROUP_ID}"  >/dev/null || groupadd --gid "${GROUP_ID}" "${USER_NAME}"
 RUN getent passwd "${USER_NAME}" >/dev/null || useradd --non-unique --uid "${USER_ID}" --gid "${GROUP_ID}" --home-dir "${HOME}" --shell /bin/bash "${USER_NAME}"
 UserSpecificDocker
 
-docker build -t "${USER_IMAGE}" -f "${TARGET_DIR}/___UserSpecificDockerfile" .
+docker build -t "${USER_IMAGE}" -f "${USER_SPECIFIC_DOCKER_FILE}" .
 
 buildStatus=$?
 
