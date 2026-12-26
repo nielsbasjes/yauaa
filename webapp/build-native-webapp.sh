@@ -23,7 +23,7 @@ USER_IMAGE="graalvm-native-image-${USER_NAME}"
 
 docker pull ${IMAGE}
 
-cat - > "${TARGET_DIR}/___UserSpecificDockerfile" << UserSpecificDocker
+cat - > "${PROJECT_ROOT}/webapp/target/___UserSpecificDockerfile" << UserSpecificDocker
 FROM ${IMAGE}
 RUN getent group  "${GROUP_ID}"  >/dev/null || groupadd --gid "${GROUP_ID}" "${USER_NAME}"
 RUN getent passwd "${USER_NAME}" >/dev/null || useradd --non-unique --uid "${USER_ID}" --gid "${GROUP_ID}" --home-dir "${HOME}" --shell /bin/bash "${USER_NAME}"
@@ -76,4 +76,3 @@ docker run --rm ${DOCKER_INTERACTIVE}         \
             -DskipTests \
             package
     '
-
