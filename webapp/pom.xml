@@ -572,19 +572,31 @@
                 </env>
               </image>
             </configuration>
+            <executions>
+              <execution>
+                <id>process-aot</id>
+                <phase>package</phase>
+                <goals>
+                  <goal>process-aot</goal>
+                </goals>
+              </execution>
+            </executions>
           </plugin>
 
           <plugin>
             <groupId>org.graalvm.buildtools</groupId>
             <artifactId>native-maven-plugin</artifactId>
             <configuration>
+              <!-- Because the native-image is run inside docker we need to disable the metadataRepository. -->
+              <nativeImageExecutable>./docker-native-image.sh</nativeImageExecutable>
+              <metadataRepository>
+                <enabled>false</enabled>
+              </metadataRepository>
+
               <classesDirectory>${project.build.outputDirectory}</classesDirectory>
               <mainClass>${main.class}</mainClass>
               <imageName>yauaa-webapp-native-${project.version}</imageName>
               <outputDirectory>${project.build.directory}/native-image</outputDirectory>
-              <metadataRepository>
-                <enabled>true</enabled>
-              </metadataRepository>
               <buildArgs>
                 <buildArg>-march=x86-64-v1</buildArg>
                 <buildArg>--static</buildArg>
@@ -600,22 +612,12 @@
                   <goal>add-reachability-metadata</goal>
                 </goals>
               </execution>
-            </executions>
-          </plugin>
-
-          <plugin>
-            <groupId>org.codehaus.mojo</groupId>
-            <artifactId>exec-maven-plugin</artifactId>
-            <executions>
               <execution>
-                <id>Build native executable in a docker image</id>
+                <id>compile-native-image</id>
                 <phase>package</phase>
                 <goals>
-                  <goal>exec</goal>
+                  <goal>compile-no-fork</goal>
                 </goals>
-                <configuration>
-                  <executable>./build-native-webapp.sh</executable>
-                </configuration>
               </execution>
             </executions>
           </plugin>
@@ -760,41 +762,6 @@
                 </goals>
               </execution>
 
-            </executions>
-          </plugin>
-
-        </plugins>
-      </build>
-    </profile>
-
-    <profile>
-      <id>native-image-in-container</id>
-      <build>
-        <plugins>
-          <plugin>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-maven-plugin</artifactId>
-            <executions>
-              <execution>
-                <id>process-aot</id>
-                <phase>package</phase>
-                <goals>
-                  <goal>process-aot</goal>
-                </goals>
-              </execution>
-            </executions>
-          </plugin>
-          <plugin>
-            <groupId>org.graalvm.buildtools</groupId>
-            <artifactId>native-maven-plugin</artifactId>
-            <executions>
-              <execution>
-                <id>compile-native-image</id>
-                <phase>package</phase>
-                <goals>
-                  <goal>compile-no-fork</goal>
-                </goals>
-              </execution>
             </executions>
           </plugin>
 
