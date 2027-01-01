@@ -29,6 +29,7 @@ import nl.basjes.parse.useragent.calculate.CalculateAgentEmail;
 import nl.basjes.parse.useragent.calculate.CalculateAgentName;
 import nl.basjes.parse.useragent.calculate.CalculateDeviceBrand;
 import nl.basjes.parse.useragent.calculate.CalculateDeviceName;
+import nl.basjes.parse.useragent.calculate.CalculateLayoutEngineName;
 import nl.basjes.parse.useragent.calculate.CalculateNetworkType;
 import nl.basjes.parse.useragent.calculate.ConcatNONDuplicatedCalculator;
 import nl.basjes.parse.useragent.calculate.FieldCalculator;
@@ -708,6 +709,7 @@ public class UserAgentStringMatchMaker implements MatchMaker, AnalyzerConfigHold
 
         registerFieldCalculator(new CalculateAgentClass());
         registerFieldCalculator(new CalculateAgentName());
+        registerFieldCalculator(new CalculateLayoutEngineName());
         registerFieldCalculator(new CalculateNetworkType());
         registerFieldCalculator(new CalculateDeviceName());
         registerFieldCalculator(new CalculateDeviceBrand(this));
