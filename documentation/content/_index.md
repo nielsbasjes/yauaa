@@ -19,7 +19,8 @@ These are only the highlights for the last few releases, the full changelog can 
 
 ### NEXT RELEASE
 - New/improved detections:
-  - ...
+  - LayoutEngineName cleanup when fully lowercase.
+  - Signature-Agent, more tests, better resilience.
 
 ### Version v8.4.0
 - New/improved detections:

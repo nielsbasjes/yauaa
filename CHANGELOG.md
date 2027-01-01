@@ -4,7 +4,8 @@ This is intended as an overview of the major changes
 NEXT RELEASE
 ===
 - New/improved detections:
-  - ...
+  - LayoutEngineName cleanup when fully lowercase.
+  - Signature-Agent, more tests, better resilience.
 
 v8.4.0
 ===

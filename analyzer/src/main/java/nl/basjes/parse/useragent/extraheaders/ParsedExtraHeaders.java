@@ -44,6 +44,7 @@ public class ParsedExtraHeaders implements Serializable {
     private String platformVersion = null;                  // 3.9 https://wicg.github.io/ua-client-hints/#sec-ch-ua-platform-version
     private Boolean wow64 = null;                           // 3.10 https://wicg.github.io/ua-client-hints/#sec-ch-ua-wow64
 
+    private String           signatureAgentUri = null;      // The raw Signature-Agent URI value
     private SignatureMapping signatureMapping = null;       // https://datatracker.ietf.org/doc/draft-ietf-webbotauth-httpsig-protocol/
 
     @AllArgsConstructor

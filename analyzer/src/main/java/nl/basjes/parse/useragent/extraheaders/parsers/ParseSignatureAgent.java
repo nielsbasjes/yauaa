@@ -23,7 +23,11 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
+import nl.basjes.collections.PrefixMap;
+import nl.basjes.collections.prefixmap.StringPrefixMap;
 import nl.basjes.parse.useragent.AbstractUserAgentAnalyzerDirect.HeaderSpecification;
+import nl.basjes.parse.useragent.AgentField;
+import nl.basjes.parse.useragent.AgentField.MutableAgentField;
 import nl.basjes.parse.useragent.UserAgent.MutableUserAgent;
 import nl.basjes.parse.useragent.analyze.InvalidParserConfigurationException;
 import nl.basjes.parse.useragent.config.AnalyzerConfig;
@@ -35,19 +39,18 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
-import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import static nl.basjes.parse.useragent.UserAgent.AGENT_CLASS;
 import static nl.basjes.parse.useragent.UserAgent.AGENT_NAME;
-import static nl.basjes.parse.useragent.UserAgent.AGENT_NAME_VERSION;
-import static nl.basjes.parse.useragent.UserAgent.AGENT_NAME_VERSION_MAJOR;
 import static nl.basjes.parse.useragent.UserAgent.AGENT_VERSION;
-import static nl.basjes.parse.useragent.UserAgent.AGENT_VERSION_MAJOR;
 import static nl.basjes.parse.useragent.UserAgent.DEVICE_BRAND;
 import static nl.basjes.parse.useragent.UserAgent.DEVICE_CLASS;
 import static nl.basjes.parse.useragent.UserAgent.DEVICE_NAME;
+import static nl.basjes.parse.useragent.UserAgent.LAYOUT_ENGINE_CLASS;
+import static nl.basjes.parse.useragent.UserAgent.LAYOUT_ENGINE_NAME;
+import static nl.basjes.parse.useragent.UserAgent.LAYOUT_ENGINE_VERSION;
 
 public final class ParseSignatureAgent implements HeaderParser {
 
@@ -89,9 +92,9 @@ public final class ParseSignatureAgent implements HeaderParser {
         }
     }
 
-    // A single quoted origin, optionally preceded by its signature label. Ignore ambiguous lists.
+    // A single quoted origin, optionally preceded by its signature label.
     private static final Pattern SIGNATURE_AGENT = Pattern.compile(
-        "[ \\t]*(?:[a-z*][a-z0-9_.*-]*=)?\"(https://[A-Za-z0-9.-]+)\"[ \\t]*");
+            "[ \\t]*(?:[a-z*][a-z0-9_.*-]*=)?\"(https://[A-Za-z0-9./-]+)\"[ \\t]*|(https://[A-Za-z0-9./-]+)");
 
     @NonNull
     @Override
@@ -100,41 +103,65 @@ public final class ParseSignatureAgent implements HeaderParser {
         if (input != null && input.length() < 256) {
             Matcher match = SIGNATURE_AGENT.matcher(input);
             if (match.matches()) {
-                String signatureAgentUri = match.group(1).toLowerCase(Locale.ROOT);
-
-                // We store the mapping here so the improveUsingRobotSignature can be static
-                extraHeaders.setSignatureMapping(signatureMappings.get(signatureAgentUri));
+                String signatureAgentUri = match.group(1);
+                if (signatureAgentUri == null) {
+                    signatureAgentUri = match.group(2);
+                }
+                if (signatureAgentUri != null) {
+                    signatureAgentUri = signatureAgentUri.toLowerCase(Locale.ROOT);
+                    extraHeaders.setSignatureAgentUri(signatureAgentUri);
+                    // We store the mapping here so the improveUsingRobotSignature can be static
+                    extraHeaders.setSignatureMapping(signatureMappings.get(signatureAgentUri));
+                }
             }
         }
         return extraHeaders;
     }
 
-    private static final Set<String> ELIGIBLE_DEVICES = Set.of("Desktop", "Mobile", "Phone", "Tablet");
+    private static final PrefixMap<Boolean> OVERRIDE_LAYOUT_ENGINE = new StringPrefixMap<>(false);
+    static {
+//        OVERRIDE_LAYOUT_ENGINE.put("Unknown", Boolean.TRUE);
+        OVERRIDE_LAYOUT_ENGINE.put("Mozilla", Boolean.TRUE);
+    }
+
+    private static boolean mustOverrideLayoutEngine(AgentField layoutEngineField) {
+        Boolean match = OVERRIDE_LAYOUT_ENGINE.getLongestMatch(layoutEngineField.getValue());
+        return match != null && match; // null or False -> False ; True -> True
+    }
 
     public static void improveUsingRobotSignature(MutableUserAgent userAgent, ParsedExtraHeaders parsedExtraHeaders) {
-        SignatureMapping signatureMapping = parsedExtraHeaders.getSignatureMapping();
-        if (signatureMapping == null) {
-            // Nothing to do here
-            return;
-        }
-
-        if (!ELIGIBLE_DEVICES.contains(userAgent.getValue(DEVICE_CLASS))) {
+        String signatureAgentUri = parsedExtraHeaders.getSignatureAgentUri();
+        if (signatureAgentUri == null) {
+            // Only continue if a Signature-Agent header with a sensible value was present.
             return;
         }
 
         long confidence = userAgent.getConfidence(DEVICE_CLASS) + 1;
-
+        // Has any Signature means it is a Robot
         userAgent.setForced(DEVICE_CLASS, "Robot", confidence);
-        userAgent.setForced(DEVICE_BRAND,   signatureMapping.brandName,     confidence);
-        userAgent.setForced(DEVICE_NAME,    signatureMapping.agentName,     confidence);
-        userAgent.setForced(AGENT_CLASS,    signatureMapping.agentClass,    confidence);
-        userAgent.setForced(AGENT_NAME,     signatureMapping.agentName,     confidence);
 
-        // The browser version belongs to the browser, not the agent operating it.
-        userAgent.get(AGENT_VERSION).reset();
-        userAgent.get(AGENT_VERSION_MAJOR).reset();
-        userAgent.get(AGENT_NAME_VERSION).reset();
-        userAgent.get(AGENT_NAME_VERSION_MAJOR).reset();
+        // Is it any of the known Agents?
+        SignatureMapping signatureMapping = parsedExtraHeaders.getSignatureMapping();
+        if (signatureMapping != null) {
+            userAgent.setForced(DEVICE_BRAND,           signatureMapping.brandName,         confidence);
+            userAgent.setForced(DEVICE_NAME,            signatureMapping.agentName,         confidence);
+            userAgent.setForced(LAYOUT_ENGINE_CLASS,    signatureMapping.agentClass,        confidence);
+            userAgent.setForced(LAYOUT_ENGINE_NAME,     signatureMapping.agentName,         confidence);
+            userAgent.setForced(AGENT_CLASS,            signatureMapping.agentClass,        confidence);
+            userAgent.setForced(AGENT_NAME,             signatureMapping.agentName,         confidence);
+            // We assume the Agent Version is good.
+            userAgent.setForced(LAYOUT_ENGINE_VERSION,  userAgent.getValue(AGENT_VERSION),  confidence);
+            return;
+        }
+
+        // Not a known Agent.
+        userAgent.setForced(LAYOUT_ENGINE_CLASS, "Robot", confidence);
+        MutableAgentField layoutEngineName = userAgent.get(LAYOUT_ENGINE_NAME);
+        if (layoutEngineName.getConfidence() <= 0 ||
+            mustOverrideLayoutEngine(layoutEngineName)) {
+            userAgent.setForced(LAYOUT_ENGINE_NAME,     userAgent.getValue(AGENT_NAME),     confidence);
+            userAgent.setForced(LAYOUT_ENGINE_VERSION,  userAgent.getValue(AGENT_VERSION),  confidence);
+        }
     }
 
     @NonNull
