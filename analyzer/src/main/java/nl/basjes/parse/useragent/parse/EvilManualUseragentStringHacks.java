@@ -255,6 +255,9 @@ public final class EvilManualUseragentStringHacks {
         result=replaceString(result, "CPUiPhoneOS", " CPU iPhone OS ");
         result=replaceString(result, "CPUiPadOS",   " CPU iPad OS ");
 
+        result=replaceString(result, "NetType/",    " NetType/");
+        result=replaceString(result, "Language/",   " Language/");
+
         result=replaceString(result, "x86_64",      " x86_64 ");
         result=replaceString(result, "i686",        " i686 ");
 

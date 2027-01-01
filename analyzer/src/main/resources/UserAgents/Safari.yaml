@@ -31,6 +31,8 @@ config:
       - 'Large Screen WebAppManager Safari'
 
 - matcher:
+    require:
+      - 'agent.(1)product.(1)name="Mozilla"'
     variable:
     - 'AppleWebKitVersion                  :agent.product.name="AppleWebKit"^.version'
     extract:
@@ -40,6 +42,20 @@ config:
     - 'AgentClass                          :       13 :"Browser"'
     - 'AgentName                           :       13 :"AppleWebKit"'
     - 'AgentVersion                        :       13 :@AppleWebKitVersion'
+
+- matcher:
+    require:
+      - 'agent.(1)product.(1)name!="Mozilla"'
+    variable:
+      - 'AppleWebKitVersion                  :agent.product.name="AppleWebKit"^.version'
+    extract:
+      - 'LayoutEngineClass                   :       12 :"Browser"'
+      - 'LayoutEngineName                    :       12 :"AppleWebKit"'
+      - 'LayoutEngineVersion                 :       12 :@AppleWebKitVersion'
+      - 'AgentClass                          :        2 :"Browser"'
+      - 'AgentName                           :        2 :"AppleWebKit"'
+      - 'AgentVersion                        :        2 :@AppleWebKitVersion'
+
 
 - matcher:
     variable:
@@ -907,4 +923,3 @@ config:
       WebviewAppVersionMajor               : '??'
       WebviewAppNameVersion                : 'Unknown Webview App ??'
       WebviewAppNameVersionMajor           : 'Unknown Webview App ??'
-

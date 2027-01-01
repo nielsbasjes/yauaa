@@ -808,6 +808,48 @@ config:
     - 'OperatingSystemClass                :     1000 :"Embedded"'
     - 'OperatingSystemName                 :        1 :"Proprietary"'
 
+
+- matcher:
+    require:
+      - 'agent.product.name="SmartTvA"'
+    extract:
+      - 'DeviceClass                         :       10 :"TV"'
+      - 'DeviceBrand                         :       10 :"Unspecified TV"'
+      - 'DeviceName                          :       10 :"Unspecified TV"'
+      - 'OperatingSystemClass                :     1000 :"Embedded"'
+      - 'OperatingSystemName                 :        1 :"Proprietary"'
+
+
+- matcher:
+    require:
+      - 'agent.product.name[2]="SmartTvA"'
+    extract:
+      - 'DeviceClass                         :       10 :"TV"'
+      - 'DeviceBrand                         :       10 :"Unspecified TV"'
+      - 'DeviceName                          :       10 :"Unspecified TV"'
+      - 'OperatingSystemClass                :     1000 :"Embedded"'
+      - 'OperatingSystemName                 :        1 :"Proprietary"'
+
+- matcher:
+    require:
+      - 'agent.product.name[3]="SmartTvA"'
+    extract:
+      - 'DeviceClass                         :       10 :"TV"'
+      - 'DeviceBrand                         :       10 :"Unspecified TV"'
+      - 'DeviceName                          :       10 :"Unspecified TV"'
+      - 'OperatingSystemClass                :     1000 :"Embedded"'
+      - 'OperatingSystemName                 :        1 :"Proprietary"'
+
+- matcher:
+    require:
+      - 'agent.(1)product.(1)comments.entry.(1)product.name="SmartTvA"'
+    extract:
+      - 'DeviceClass                         :       10 :"TV"'
+      - 'DeviceBrand                         :       10 :"Unspecified TV"'
+      - 'DeviceName                          :       10 :"Unspecified TV"'
+      - 'OperatingSystemClass                :     1000 :"Embedded"'
+      - 'OperatingSystemName                 :        1 :"Proprietary"'
+
 - matcher:
     require:
     - 'agent.product.name="PhilipsWebKit"'

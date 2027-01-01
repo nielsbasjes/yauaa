@@ -1080,47 +1080,6 @@ config:
       NetworkType                          : 'Wifi'
 
 
-# This happens quite often:
-#       NetType/WIFI Language/zh_CN
-#       NetType/cmnet Language/zh_CN
-# The effect is that the parse tree gets a bit messy because everything is text (no numbers)
-- matcher:
-    variable:
-    - 'AgentLanguageCode                   :agent.product[-3]="NetType/WIFI Language".(2)version'
-    - 'Language                            :LookUp[ISOLanguageCodes;@AgentLanguageCode]'
-    extract:
-    - 'AgentLanguageCode                   :     3000 :@Language[[1]]'
-    - 'AgentLanguage                       :     3000 :@Language[[2]]'
-
-- matcher:
-    variable:
-    - 'AgentLanguageCode                   :agent.product[-3]="NetType/WIFI Language">'
-    - 'Language                            :LookUp[ISOLanguageCodes;@AgentLanguageCode]'
-    require:
-    - 'IsNull[@AgentLanguageCode.(2)version]'
-    extract:
-    - 'AgentLanguageCode                   :     3000 :@Language[[1]]'
-    - 'AgentLanguage                       :     3000 :@Language[[2]]'
-
-- matcher:
-    variable:
-    - 'AgentLanguageCode                   :agent.product[-3]="NetType/cmnet Language".(2)version'
-    - 'Language                            :LookUp[ISOLanguageCodes;@AgentLanguageCode]'
-    extract:
-    - 'AgentLanguageCode                   :     3000 :@Language[[1]]'
-    - 'AgentLanguage                       :     3000 :@Language[[2]]'
-
-- matcher:
-    variable:
-    - 'AgentLanguageCode                   :agent.product[-3]="NetType/cmnet Language">'
-    - 'Language                            :LookUp[ISOLanguageCodes;@AgentLanguageCode]'
-    require:
-    - 'IsNull[@AgentLanguageCode.(2)version]'
-    extract:
-    - 'AgentLanguageCode                   :     3000 :@Language[[1]]'
-    - 'AgentLanguage                       :     3000 :@Language[[2]]'
-
-
 - test:
     input:
       user_agent_string: 'Mozilla/5.0 (Linux; U; Android 4.4.2; PE-TL20 Build/HuaweiPE-TL20) AppleWebKit/533.1 (KHTML, like Gecko)Version/4.0 MQQBrowser/5.4 TBS/025440 Mobile Safari/533.1 MicroMessenger/6.2.5.53_r2565f18.621 NetType/3G Language/zh_CN'
