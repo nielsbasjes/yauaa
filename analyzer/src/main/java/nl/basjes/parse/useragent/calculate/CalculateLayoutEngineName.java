@@ -21,10 +21,6 @@ import nl.basjes.parse.useragent.AgentField;
 import nl.basjes.parse.useragent.UserAgent.MutableUserAgent;
 import nl.basjes.parse.useragent.utils.Normalize;
 
-import java.util.Collections;
-import java.util.Set;
-
-import static nl.basjes.parse.useragent.UserAgent.DEVICE_BRAND;
 import static nl.basjes.parse.useragent.UserAgent.LAYOUT_ENGINE_NAME;
 import static nl.basjes.parse.useragent.utils.Normalize.isLowerCase;
 
@@ -47,8 +43,4 @@ public class CalculateLayoutEngineName extends FieldCalculator {
         return LAYOUT_ENGINE_NAME;
     }
 
-    @Override
-    public Set<String> getDependencies() {
-        return Collections.singleton(DEVICE_BRAND);
-    }
 }

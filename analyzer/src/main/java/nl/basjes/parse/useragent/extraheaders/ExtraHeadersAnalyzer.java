@@ -695,13 +695,18 @@ public class ExtraHeadersAnalyzer extends ExtraHeadersParser {
         EXTRA_FIELD_DEPENDENCIES.put(AGENT_NAME_VERSION,       setOfStrings(AGENT_NAME));
         EXTRA_FIELD_DEPENDENCIES.put(AGENT_VERSION_MAJOR,      setOfStrings(AGENT_NAME));
         EXTRA_FIELD_DEPENDENCIES.put(AGENT_NAME_VERSION_MAJOR, setOfStrings(AGENT_NAME));
+
+        // For the ParseSignatureAgent
+        EXTRA_FIELD_DEPENDENCIES.put(LAYOUT_ENGINE_NAME,    setOfStrings(AGENT_NAME, AGENT_VERSION));
+        EXTRA_FIELD_DEPENDENCIES.put(LAYOUT_ENGINE_VERSION, setOfStrings(AGENT_NAME, AGENT_VERSION, LAYOUT_ENGINE_NAME));
     }
 
     public static Set<String> extraDependenciesNeededByClientCalculator(@NonNull Set<String> wantedFieldNames) {
         HashSet<String> result = new HashSet<>();
 
-        // ParseSignatureAgent always requires DEVICE_CLASS
+        // ParseSignatureAgent always requires DEVICE_CLASS and AGENT_NAME
         result.add(DEVICE_CLASS);
+        result.add(AGENT_NAME);
 
         for (String wantedFieldName : wantedFieldNames) {
             Set<String> extraDependencies = EXTRA_FIELD_DEPENDENCIES.get(wantedFieldName);

@@ -538,6 +538,7 @@ class TestBuilder {
         );
 
         Set<String> expectedWantedFields = fields(
+            AGENT_NAME,
             DEVICE_CLASS,
             OPERATING_SYSTEM_NAME,
             OPERATING_SYSTEM_VERSION,
@@ -547,6 +548,7 @@ class TestBuilder {
 
         Set<String> expectedPossibleFields = fields(
             SYNTAX_ERROR,
+            AGENT_NAME,
             DEVICE_CLASS,
             OPERATING_SYSTEM_NAME,
             OPERATING_SYSTEM_VERSION,

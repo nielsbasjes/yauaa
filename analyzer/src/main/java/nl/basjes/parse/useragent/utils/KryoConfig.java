@@ -75,6 +75,7 @@ import nl.basjes.parse.useragent.calculate.CalculateAgentEmail;
 import nl.basjes.parse.useragent.calculate.CalculateAgentName;
 import nl.basjes.parse.useragent.calculate.CalculateDeviceBrand;
 import nl.basjes.parse.useragent.calculate.CalculateDeviceName;
+import nl.basjes.parse.useragent.calculate.CalculateLayoutEngineName;
 import nl.basjes.parse.useragent.calculate.CalculateNetworkType;
 import nl.basjes.parse.useragent.calculate.ConcatNONDuplicatedCalculator;
 import nl.basjes.parse.useragent.calculate.FieldCalculator;
@@ -173,6 +174,7 @@ public final class KryoConfig {
         kryo.register(CalculateAgentClass.class);
         kryo.register(CalculateDeviceBrand.class);
         kryo.register(CalculateDeviceName.class);
+        kryo.register(CalculateLayoutEngineName.class);
         kryo.register(CalculateNetworkType.class);
         kryo.register(ConcatNONDuplicatedCalculator.class);
         kryo.register(FieldCalculator.class);

@@ -721,8 +721,8 @@ public class UserAgentStringMatchMaker implements MatchMaker, AnalyzerConfigHold
         verifyCalculatorDependencyOrdering();
 
         if (this.wantedFieldNames != null && !this.wantedFieldNames.isEmpty()) {
-            this.wantedFieldNames.addAll(extraDependenciesNeededByClientCalculator(this.wantedFieldNames));
             this.wantedFieldNames.addAll(dependenciesNeededByCalculators);
+            this.wantedFieldNames.addAll(extraDependenciesNeededByClientCalculator(this.wantedFieldNames));
 
             // We have a tricky dependency between the DeviceBrand and the DeviceName.
             // If either one is wanted then we must always make them both wanted.

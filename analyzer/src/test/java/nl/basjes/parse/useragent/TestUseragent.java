@@ -29,6 +29,7 @@ import java.util.Map;
 import static nl.basjes.parse.useragent.UserAgent.AGENT_INFORMATION_EMAIL;
 import static nl.basjes.parse.useragent.UserAgent.AGENT_INFORMATION_URL;
 import static nl.basjes.parse.useragent.UserAgent.AGENT_NAME;
+import static nl.basjes.parse.useragent.UserAgent.AGENT_VERSION;
 import static nl.basjes.parse.useragent.UserAgent.DEVICE_BRAND;
 import static nl.basjes.parse.useragent.UserAgent.DEVICE_CLASS;
 import static nl.basjes.parse.useragent.UserAgent.NULL_VALUE;
@@ -519,14 +520,14 @@ class TestUseragent {
         assertEquals("Desktop", resultMap.get(DEVICE_CLASS));
 
         // Not requested and not needed so not present in the produced Map.
-        assertNull(resultMap.get(AGENT_NAME));
+        assertNull(resultMap.get(AGENT_VERSION));
 
-        // When retrieving directly from the UserAgent requesting a non-exsiting field will yield a Default answer.
-        assertFalse(result.getAvailableFieldNamesSorted().contains(AGENT_NAME));
-        AgentField agentField = result.get(AGENT_NAME);
-        assertTrue(agentField.isDefaultValue());
-        assertEquals("Unknown", agentField.getValue());
-        assertEquals(-1, agentField.getConfidence());
+        // When retrieving directly from the UserAgent requesting a non-existing field will yield a Default answer.
+        assertFalse(result.getAvailableFieldNamesSorted().contains(AGENT_VERSION));
+        AgentField agentVersion = result.get(AGENT_VERSION);
+        assertTrue(agentVersion.isDefaultValue());
+        assertEquals("??", agentVersion.getValue());
+        assertEquals(-1, agentVersion.getConfidence());
     }
 
     /**

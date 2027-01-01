@@ -44,7 +44,10 @@ import java.util.regex.Pattern;
 
 import static nl.basjes.parse.useragent.UserAgent.AGENT_CLASS;
 import static nl.basjes.parse.useragent.UserAgent.AGENT_NAME;
+import static nl.basjes.parse.useragent.UserAgent.AGENT_NAME_VERSION;
+import static nl.basjes.parse.useragent.UserAgent.AGENT_NAME_VERSION_MAJOR;
 import static nl.basjes.parse.useragent.UserAgent.AGENT_VERSION;
+import static nl.basjes.parse.useragent.UserAgent.AGENT_VERSION_MAJOR;
 import static nl.basjes.parse.useragent.UserAgent.DEVICE_BRAND;
 import static nl.basjes.parse.useragent.UserAgent.DEVICE_CLASS;
 import static nl.basjes.parse.useragent.UserAgent.DEVICE_NAME;
@@ -142,15 +145,30 @@ public final class ParseSignatureAgent implements HeaderParser {
 
         // Is it any of the known Agents?
         SignatureMapping signatureMapping = parsedExtraHeaders.getSignatureMapping();
+        String currentAgentName = userAgent.getValue(AGENT_NAME);
         if (signatureMapping != null) {
             userAgent.setForced(DEVICE_BRAND,           signatureMapping.brandName,         confidence);
             userAgent.setForced(DEVICE_NAME,            signatureMapping.agentName,         confidence);
             userAgent.setForced(LAYOUT_ENGINE_CLASS,    signatureMapping.agentClass,        confidence);
             userAgent.setForced(LAYOUT_ENGINE_NAME,     signatureMapping.agentName,         confidence);
             userAgent.setForced(AGENT_CLASS,            signatureMapping.agentClass,        confidence);
-            userAgent.setForced(AGENT_NAME,             signatureMapping.agentName,         confidence);
-            // We assume the Agent Version is good.
-            userAgent.setForced(LAYOUT_ENGINE_VERSION,  userAgent.getValue(AGENT_VERSION),  confidence);
+
+            // If we keep the AgentName we assume the AgentVersion is valid
+            // If we are actually changing the AgentName we assume the AgentVersion is not valid
+            if (signatureMapping.agentName.equalsIgnoreCase(currentAgentName)) {
+                // We assume the Agent Version is good.
+                userAgent.setForced(LAYOUT_ENGINE_VERSION, userAgent.getValue(AGENT_VERSION), confidence);
+            } else {
+                // The Agent Version belongs to the browser, not the agent operating it.
+                userAgent.get(AGENT_VERSION).reset();
+                userAgent.get(AGENT_VERSION_MAJOR).reset();
+                userAgent.get(AGENT_NAME_VERSION).reset();
+                userAgent.get(AGENT_NAME_VERSION_MAJOR).reset();
+            }
+
+            // Setting it to ensure the confidence is correct
+            userAgent.setForced(AGENT_NAME, signatureMapping.agentName, confidence);
+
             return;
         }
 
@@ -159,7 +177,7 @@ public final class ParseSignatureAgent implements HeaderParser {
         MutableAgentField layoutEngineName = userAgent.get(LAYOUT_ENGINE_NAME);
         if (layoutEngineName.getConfidence() <= 0 ||
             mustOverrideLayoutEngine(layoutEngineName)) {
-            userAgent.setForced(LAYOUT_ENGINE_NAME,     userAgent.getValue(AGENT_NAME),     confidence);
+            userAgent.setForced(LAYOUT_ENGINE_NAME, currentAgentName,     confidence);
             userAgent.setForced(LAYOUT_ENGINE_VERSION,  userAgent.getValue(AGENT_VERSION),  confidence);
         }
     }

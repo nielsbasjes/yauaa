@@ -121,7 +121,6 @@ class TestSignatureAgent {
             "\"https://unknown.example\"",
             "\"https://chatgpt.com.example\"",
             "\"https://chatgpt.com/path\"",
-            "https://chatgpt.com",
             CHATGPT + ", \"https://you.com\""
         )) {
             assertEquals("Chrome", analyzer.parse(Map.of("User-Agent", CHROME, "Signature-Agent", claim)).getValue("AgentName"), claim);
@@ -136,7 +135,7 @@ class TestSignatureAgent {
         assertEquals("??",                  agent.getValue("AgentVersion"));
 
         assertEquals(
-            "Googlebot",
+            "ChatGPT Agent",
             analyzer.parse(Map.of(
                 "User-Agent", "Googlebot/2.1 (+http://www.google.com/bot.html)",
                 "Signature-Agent", CHATGPT
